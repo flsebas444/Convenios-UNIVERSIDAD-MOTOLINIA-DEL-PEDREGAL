@@ -10,11 +10,11 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Sistema de Administración de Convenios de la Universidad Motolinía del Pedregal.">
+          content="Portal de Consulta de Convenios de la Universidad Motolinía del Pedregal">
 
     <meta name="robots" content="noindex, nofollow">
 
-    <title>Administración de Convenios | UMP</title>
+    <title>Consulta de Convenios | UMP</title>
 
     <!-- TIPOGRAFÍA -->
 
@@ -37,6 +37,10 @@
 
     <link rel="stylesheet" href="./style.css">
 
+    <!-- JAVASCRIPT -->
+
+    <script src="./script.js" defer></script>
+
 </head>
 
 <body>
@@ -53,9 +57,15 @@
 
                 <div class="logo-institucional">
 
-                    <img src="./img/logo-ump.png"
-                         alt="Universidad Motolinía del Pedregal"
-                         onerror="this.hidden=true">
+                    <img
+                        src="./img/logo-ump.png"
+                        alt="Logotipo Universidad Motolinía del Pedregal"
+                        onerror="this.hidden=true; this.nextElementSibling.hidden=false"
+                    >
+
+                    <i class="fa-solid fa-building-columns"
+                       hidden>
+                    </i>
 
                 </div>
 
@@ -63,7 +73,7 @@
 
                     <h2>UMP</h2>
 
-                    <p>Administración de Convenios</p>
+                    <p>Consulta de Convenios</p>
 
                 </div>
 
@@ -75,19 +85,28 @@
                  aria-label="Menú principal">
 
                 <span class="menu-titulo">
-                    ADMINISTRACIÓN
+
+                    PORTAL DE CONSULTA
+
                 </span>
 
-                <button class="menu-item activo"
-                        data-seccion="dashboard">
+                <!-- INICIO -->
 
-                    <i class="fa-solid fa-chart-pie"></i>
+                <button type="button"
+                        class="menu-item activo"
+                        data-seccion="dashboard"
+                        aria-current="page">
 
-                    <span>Dashboard</span>
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Inicio</span>
 
                 </button>
 
-                <button class="menu-item"
+                <!-- CONVENIOS -->
+
+                <button type="button"
+                        class="menu-item"
                         data-seccion="convenios">
 
                     <i class="fa-solid fa-handshake"></i>
@@ -96,25 +115,10 @@
 
                 </button>
 
-                <button class="menu-item"
-                        data-seccion="nuevo-convenio">
+                <!-- DOCUMENTOS -->
 
-                    <i class="fa-solid fa-circle-plus"></i>
-
-                    <span>Nuevo convenio</span>
-
-                </button>
-
-                <button class="menu-item"
-                        data-seccion="renovaciones">
-
-                    <i class="fa-solid fa-calendar-check"></i>
-
-                    <span>Renovaciones</span>
-
-                </button>
-
-                <button class="menu-item"
+                <button type="button"
+                        class="menu-item"
                         data-seccion="documentos">
 
                     <i class="fa-solid fa-folder-open"></i>
@@ -123,48 +127,17 @@
 
                 </button>
 
-                <span class="menu-titulo">
-                    HERRAMIENTAS
-                </span>
+                <!-- CONTACTO -->
 
-                <button class="menu-item"
-                        data-seccion="reportes">
+                <button type="button"
+                        class="menu-item"
+                        data-seccion="contacto">
 
-                    <i class="fa-solid fa-chart-column"></i>
+                    <i class="fa-solid fa-address-card"></i>
 
-                    <span>Reportes</span>
-
-                </button>
-
-                <button class="menu-item"
-                        data-seccion="base-datos">
-
-                    <i class="fa-solid fa-database"></i>
-
-                    <span>Base de datos</span>
+                    <span>Contacto</span>
 
                 </button>
-
-                <button class="menu-item"
-                        data-seccion="configuracion">
-
-                    <i class="fa-solid fa-gear"></i>
-
-                    <span>Configuración</span>
-
-                </button>
-
-                <a class="menu-item"
-                   id="enlace-portal-publico"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   hidden>
-
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-
-                    <span>Portal público</span>
-
-                </a>
 
             </nav>
 
@@ -176,7 +149,7 @@
 
                     <strong>Vinculación Institucional</strong>
 
-                    <small>Panel administrativo</small>
+                    <small>Portal de consulta</small>
 
                 </div>
 
@@ -196,7 +169,8 @@
 
                 <div class="barra-izquierda">
 
-                    <button class="btn-menu"
+                    <button type="button"
+                            class="btn-menu"
                             id="toggle-sidebar"
                             aria-label="Abrir menú"
                             aria-controls="sidebar"
@@ -209,11 +183,15 @@
                     <div>
 
                         <h1 id="titulo-pagina">
-                            Dashboard
+
+                            Inicio
+
                         </h1>
 
                         <p>
-                            Sistema de Administración de Convenios
+
+                            Portal de Consulta de Convenios
+
                         </p>
 
                     </div>
@@ -226,31 +204,19 @@
                           id="fecha-actual">
                     </span>
 
-                    <button class="btn-notificaciones"
-                            id="btn-notificaciones"
-                            aria-label="Notificaciones">
-
-                        <i class="fa-regular fa-bell"></i>
-
-                        <span id="contador-notificaciones">
-                            0
-                        </span>
-
-                    </button>
-
                     <div class="usuario">
 
                         <div class="avatar">
 
-                            <i class="fa-solid fa-user"></i>
+                            <i class="fa-solid fa-eye"></i>
 
                         </div>
 
                         <div class="usuario-info">
 
-                            <strong>Administrador</strong>
+                            <strong>Visitante</strong>
 
-                            <small>Vinculación UMP</small>
+                            <small>Solo consulta</small>
 
                         </div>
 
@@ -260,6 +226,8 @@
 
             </header>
 
+            <!-- MENSAJES DEL SISTEMA -->
+
             <div id="mensaje-sistema"
                  class="mensaje-sistema"
                  role="status"
@@ -267,49 +235,72 @@
                  hidden>
             </div>
 
+            <noscript>
+
+                <div class="mensaje-sistema error">
+
+                    Habilita JavaScript para consultar
+                    los convenios institucionales.
+
+                </div>
+
+            </noscript>
+
             <!-- =====================================
-                 1. DASHBOARD
+                 1. PÁGINA DE INICIO
             ====================================== -->
 
             <section class="seccion activo"
                      id="dashboard">
+
+                <!-- BANNER DE BIENVENIDA -->
 
                 <div class="bienvenida">
 
                     <div>
 
                         <span class="etiqueta">
-                            GESTIÓN INSTITUCIONAL
+
+                            VINCULACIÓN INSTITUCIONAL
+
                         </span>
 
                         <h2>
-                            Bienvenido al sistema de convenios
+
+                            Bienvenido al portal de convenios UMP
+
                         </h2>
 
                         <p>
 
-                            Administra, organiza y da seguimiento
-                            a los acuerdos institucionales de la
-                            Universidad Motolinía del Pedregal.
+                            Consulta los acuerdos, beneficios
+                            y oportunidades de colaboración
+                            de la Universidad Motolinía del Pedregal
+                            con empresas e instituciones.
 
                         </p>
 
                     </div>
 
-                    <button class="btn btn-primario"
-                            data-ir="nuevo-convenio">
+                    <button type="button"
+                            class="btn btn-primario"
+                            data-ir="convenios">
 
-                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-magnifying-glass"></i>
 
-                        Registrar convenio
+                        Consultar convenios
 
                     </button>
 
                 </div>
 
-                <!-- INDICADORES -->
+                <!-- =====================================
+                     INDICADORES GENERALES
+                ====================================== -->
 
                 <div class="estadisticas-grid">
+
+                    <!-- TOTAL DE CONVENIOS -->
 
                     <article class="tarjeta-estadistica total">
 
@@ -321,15 +312,15 @@
 
                         <div>
 
-                            <p>Total de convenios</p>
+                            <p>Convenios publicados</p>
 
-                            <h3 id="total-convenios">0</h3>
-
-                            <small>Registros institucionales</small>
+                            <h3 id="total-convenios">—</h3>
 
                         </div>
 
                     </article>
+
+                    <!-- CONVENIOS VIGENTES -->
 
                     <article class="tarjeta-estadistica vigente">
 
@@ -343,13 +334,13 @@
 
                             <p>Vigentes</p>
 
-                            <h3 id="total-vigentes">0</h3>
-
-                            <small>Convenios activos</small>
+                            <h3 id="total-vigentes">—</h3>
 
                         </div>
 
                     </article>
+
+                    <!-- CONVENIOS POR VENCER -->
 
                     <article class="tarjeta-estadistica por-vencer">
 
@@ -363,13 +354,13 @@
 
                             <p>Por vencer</p>
 
-                            <h3 id="total-por-vencer">0</h3>
-
-                            <small>Requieren seguimiento</small>
+                            <h3 id="total-por-vencer">—</h3>
 
                         </div>
 
                     </article>
+
+                    <!-- CONVENIOS VENCIDOS -->
 
                     <article class="tarjeta-estadistica vencido">
 
@@ -383,13 +374,13 @@
 
                             <p>Vencidos</p>
 
-                            <h3 id="total-vencidos">0</h3>
-
-                            <small>Requieren revisión</small>
+                            <h3 id="total-vencidos">—</h3>
 
                         </div>
 
                     </article>
+
+                    <!-- NUEVO: PENDIENTES DE INICIAR -->
 
                     <article class="tarjeta-estadistica pendiente">
 
@@ -403,136 +394,273 @@
 
                             <p>Pendientes de iniciar</p>
 
-                            <h3 id="total-pendientes">0</h3>
-
-                            <small>Próximos convenios</small>
+                            <h3 id="total-pendientes">—</h3>
 
                         </div>
 
                     </article>
 
-                    <article class="tarjeta-estadistica sin-vigencia">
+                </div>
 
-                        <div class="icono-estadistica">
+                <!-- =====================================
+                     CATEGORÍAS DE CONVENIOS
+                ====================================== -->
 
-                            <i class="fa-solid fa-circle-question"></i>
+                <article class="panel">
 
-                        </div>
+                    <div class="panel-header">
 
                         <div>
 
-                            <p>Sin vigencia definida</p>
+                            <h3>Categorías de convenios</h3>
 
-                            <h3 id="total-sin-vigencia">0</h3>
+                            <p class="texto-secundario">
 
-                            <small>Información pendiente</small>
+                                Selecciona una categoría para
+                                consultar los acuerdos disponibles.
 
-                        </div>
-
-                    </article>
-
-                </div>
-
-                <!-- GRÁFICAS -->
-
-                <div class="graficas-grid">
-
-                    <article class="panel tarjeta-grafica">
-
-                        <div class="panel-header">
-
-                            <h3>Estado de los convenios</h3>
-
-                            <i class="fa-solid fa-chart-pie"></i>
+                            </p>
 
                         </div>
 
-                        <div class="contenedor-grafica"
-                             style="height:300px;position:relative">
+                    </div>
 
-                            <canvas id="grafica-estados"></canvas>
+                    <div class="reportes-grid">
 
-                        </div>
+                        <!-- ACADÉMICOS -->
 
-                    </article>
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-categoria="academicos">
 
-                    <article class="panel tarjeta-grafica">
+                            <i class="fa-solid fa-graduation-cap"></i>
 
-                        <div class="panel-header">
+                            <span>Académicos</span>
 
-                            <h3>Convenios por categoría</h3>
+                            <small id="cantidad-academicos">
+                                —
+                            </small>
 
-                            <i class="fa-solid fa-chart-bar"></i>
+                        </button>
 
-                        </div>
+                        <!-- BENEFICIOS -->
 
-                        <div class="contenedor-grafica"
-                             style="height:300px;position:relative">
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-categoria="beneficios">
 
-                            <canvas id="grafica-categorias"></canvas>
+                            <i class="fa-solid fa-gift"></i>
 
-                        </div>
+                            <span>Beneficios</span>
 
-                    </article>
+                            <small id="cantidad-beneficios">
+                                —
+                            </small>
 
-                </div>
+                        </button>
 
-                <!-- ALERTAS Y ACTIVIDAD -->
+                        <!-- EMPRESARIAL -->
 
-                <div class="dashboard-grid">
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-categoria="empresarial">
 
-                    <article class="panel">
+                            <i class="fa-solid fa-building"></i>
 
-                        <div class="panel-header">
+                            <span>Empresarial</span>
+
+                            <small id="cantidad-empresarial">
+                                —
+                            </small>
+
+                        </button>
+
+                        <!-- INTERCAMBIO -->
+
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-categoria="intercambio">
+
+                            <i class="fa-solid fa-globe"></i>
+
+                            <span>Académico / Intercambio</span>
+
+                            <small id="cantidad-intercambio">
+                                —
+                            </small>
+
+                        </button>
+
+                        <!-- BOLSA DE TRABAJO -->
+
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-categoria="bolsa">
+
+                            <i class="fa-solid fa-briefcase"></i>
+
+                            <span>Bolsa de trabajo</span>
+
+                            <small id="cantidad-bolsa">
+                                —
+                            </small>
+
+                        </button>
+
+                        <!-- PRÁCTICAS PROFESIONALES -->
+
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-categoria="practicas">
+
+                            <i class="fa-solid fa-user-graduate"></i>
+
+                            <span>Prácticas profesionales</span>
+
+                            <small id="cantidad-practicas">
+                                —
+                            </small>
+
+                        </button>
+
+                        <!-- SERVICIO SOCIAL -->
+
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-categoria="servicio">
+
+                            <i class="fa-solid fa-hands-helping"></i>
+
+                            <span>Servicio social</span>
+
+                            <small id="cantidad-servicio">
+                                —
+                            </small>
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     NUEVO: CONVENIOS PUBLICADOS
+                     VISIBLES DESDE EL INICIO
+                ====================================== -->
+
+                <article class="panel panel-convenios-inicio">
+
+                    <div class="panel-header">
+
+                        <div>
 
                             <h3>
 
-                                <i class="fa-solid fa-bell"></i>
+                                <i class="fa-solid fa-handshake"></i>
 
-                                Alertas de vencimiento
+                                Convenios publicados
 
                             </h3>
 
-                            <button class="btn btn-secundario"
-                                    data-ir="renovaciones">
+                            <p class="texto-secundario">
 
-                                Ver todas
+                                Conoce nuestras empresas e
+                                instituciones en convenio.
 
-                            </button>
-
-                        </div>
-
-                        <div id="lista-alertas"
-                             class="lista-alertas">
-
-                            <p>No hay alertas pendientes.</p>
+                            </p>
 
                         </div>
 
-                    </article>
+                        <button type="button"
+                                class="btn btn-secundario"
+                                data-ir="convenios">
 
-                    <article class="panel">
+                            Ver todos
 
-                        <div class="panel-header">
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- TARJETAS GENERADAS DESDE JSON -->
+
+                    <div class="convenios-grid"
+                         id="convenios-inicio"
+                         aria-live="polite">
+
+                        <div class="cargando">
+
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+
+                            Cargando convenios institucionales...
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     NUEVO: INSTITUCIONES EN CONVENIO
+                ====================================== -->
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
 
                             <h3>
 
-                                <i class="fa-solid fa-clock-rotate-left"></i>
-
-                                Actividad reciente
+                                Nuestras instituciones en convenio
 
                             </h3>
 
+                            <p class="texto-secundario">
+
+                                Fortaleciendo la colaboración
+                                institucional.
+
+                            </p>
+
                         </div>
 
-                        <div id="actividad-reciente"
-                             class="actividad-reciente">
+                    </div>
 
-                            <p>Sin actividad registrada.</p>
+                    <!-- LOGOTIPOS GENERADOS DESDE JSON -->
+
+                    <div class="instituciones-grid"
+                         id="instituciones-inicio"
+                         aria-live="polite">
+
+                        <div class="cargando">
+
+                            Cargando instituciones...
 
                         </div>
 
-                    </article>
+                    </div>
+
+                </article>
+
+                <!-- INFORMACIÓN DE ACTUALIZACIÓN -->
+
+                <div class="actualizacion-informacion">
+
+                    <i class="fa-solid fa-arrows-rotate"></i>
+
+                    <span>
+
+                        Última actualización:
+
+                        <strong id="ultima-actualizacion">
+
+                            —
+
+                        </strong>
+
+                    </span>
 
                 </div>
 
@@ -553,24 +681,20 @@
                         <h2>Directorio de convenios</h2>
 
                         <p>
-                            Consulta y administra los acuerdos
-                            registrados en el sistema.
+
+                            Consulta los acuerdos, beneficios
+                            y convenios institucionales autorizados
+                            para publicación.
+
                         </p>
 
                     </div>
 
-                    <button class="btn btn-primario"
-                            data-ir="nuevo-convenio">
-
-                        <i class="fa-solid fa-plus"></i>
-
-                        Nuevo convenio
-
-                    </button>
-
                 </div>
 
                 <div class="panel">
+
+                    <!-- BUSCADOR Y FILTROS -->
 
                     <div class="filtros">
 
@@ -578,118 +702,136 @@
 
                             <i class="fa-solid fa-magnifying-glass"></i>
 
-                            <input type="search"
-                                   id="buscar-convenio"
-                                   placeholder="Buscar institución, folio o convenio..."
-                                   aria-label="Buscar convenio">
+                            <input
+                                type="search"
+                                id="buscar-convenio"
+                                placeholder="Buscar institución, siglas o convenio..."
+                                aria-label="Buscar convenio"
+                                autocomplete="off"
+                            >
 
                         </div>
+
+                        <!-- FILTRO DE CATEGORÍAS -->
 
                         <div class="campo">
 
                             <label for="filtro-categoria">
+
                                 Categoría
+
                             </label>
 
                             <select id="filtro-categoria">
 
                                 <option value="todos">
+
                                     Todas las categorías
+
                                 </option>
 
                                 <option value="academicos">
+
                                     Académicos
+
                                 </option>
 
                                 <option value="beneficios">
+
                                     Beneficios
+
                                 </option>
 
                                 <option value="empresarial">
+
                                     Empresarial
+
                                 </option>
 
                                 <option value="intercambio">
+
                                     Académico / Intercambio
+
                                 </option>
 
                                 <option value="bolsa">
+
                                     Bolsa de trabajo
+
                                 </option>
 
                                 <option value="practicas">
+
                                     Prácticas profesionales
+
                                 </option>
 
                                 <option value="servicio">
+
                                     Servicio social
+
                                 </option>
 
                             </select>
 
                         </div>
 
+                        <!-- FILTRO DE ESTADOS -->
+
                         <div class="campo">
 
                             <label for="filtro-estado">
+
                                 Estado
+
                             </label>
 
                             <select id="filtro-estado">
 
                                 <option value="todos">
+
                                     Todos los estados
+
                                 </option>
 
                                 <option value="vigente">
+
                                     Vigentes
+
                                 </option>
 
                                 <option value="por-vencer">
+
                                     Por vencer
+
                                 </option>
 
                                 <option value="vencido">
+
                                     Vencidos
+
                                 </option>
 
                                 <option value="pendiente">
+
                                     Pendientes de iniciar
+
                                 </option>
 
                                 <option value="sin-vigencia">
-                                    Sin vigencia
+
+                                    Sin vigencia definida
+
                                 </option>
 
                             </select>
 
                         </div>
 
-                        <div class="campo">
+                        <!-- LIMPIAR FILTROS -->
 
-                            <label for="filtro-publicacion">
-                                Visibilidad
-                            </label>
-
-                            <select id="filtro-publicacion">
-
-                                <option value="todos">
-                                    Todos
-                                </option>
-
-                                <option value="publico">
-                                    Público
-                                </option>
-
-                                <option value="interno">
-                                    Interno
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                        <button class="btn btn-secundario"
+                        <button type="button"
+                                class="btn btn-secundario"
                                 id="limpiar-filtros">
 
                             <i class="fa-solid fa-filter-circle-xmark"></i>
@@ -700,14 +842,72 @@
 
                     </div>
 
-                    <p id="contador-resultados"
-                       class="contador-resultados">
+                    <!-- CONTADOR Y MODOS DE VISUALIZACIÓN -->
 
-                        0 convenios
+                    <div class="barra-resultados">
 
-                    </p>
+                        <p id="contador-resultados"
+                           class="contador-resultados"
+                           aria-live="polite">
 
-                    <div class="tabla-responsive">
+                            Cargando convenios...
+
+                        </p>
+
+                        <div class="selector-vista"
+                             role="group"
+                             aria-label="Modo de visualización">
+
+                            <button type="button"
+                                    class="btn-vista activo"
+                                    id="vista-tarjetas"
+                                    aria-label="Vista de tarjetas"
+                                    aria-pressed="true"
+                                    title="Vista de tarjetas">
+
+                                <i class="fa-solid fa-grip"></i>
+
+                            </button>
+
+                            <button type="button"
+                                    class="btn-vista"
+                                    id="vista-tabla"
+                                    aria-label="Vista de tabla"
+                                    aria-pressed="false"
+                                    title="Vista de tabla">
+
+                                <i class="fa-solid fa-list"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================================
+                         NUEVO: VISTA DE TARJETAS
+                    ====================================== -->
+
+                    <div class="convenios-grid"
+                         id="tarjetas-convenios">
+
+                        <div class="cargando">
+
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+
+                            Cargando información...
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================================
+                         VISTA DE TABLA
+                    ====================================== -->
+
+                    <div class="tabla-responsive"
+                         id="contenedor-tabla-convenios"
+                         hidden>
 
                         <table class="tabla-convenios">
 
@@ -716,13 +916,18 @@
                                 <tr>
 
                                     <th>Institución</th>
+
                                     <th>Folio</th>
+
                                     <th>Categoría</th>
+
                                     <th>Inicio</th>
+
                                     <th>Vencimiento</th>
+
                                     <th>Estado</th>
-                                    <th>Visibilidad</th>
-                                    <th>Acciones</th>
+
+                                    <th>Consulta</th>
 
                                 </tr>
 
@@ -732,8 +937,10 @@
 
                                 <tr>
 
-                                    <td colspan="8">
-                                        No hay convenios registrados.
+                                    <td colspan="7">
+
+                                        Cargando información...
+
                                     </td>
 
                                 </tr>
@@ -744,11 +951,14 @@
 
                     </div>
 
+                    <!-- PAGINACIÓN -->
+
                     <div class="paginacion"
                          id="paginacion"
                          hidden>
 
-                        <button class="btn btn-secundario"
+                        <button type="button"
+                                class="btn btn-secundario"
                                 id="pagina-anterior">
 
                             <i class="fa-solid fa-chevron-left"></i>
@@ -758,10 +968,13 @@
                         </button>
 
                         <span id="numero-pagina">
+
                             1 de 1
+
                         </span>
 
-                        <button class="btn btn-secundario"
+                        <button type="button"
+                                class="btn btn-secundario"
                                 id="pagina-siguiente">
 
                             Siguiente
@@ -777,860 +990,7 @@
             </section>
 
             <!-- =====================================
-                 3. REGISTRO DE CONVENIOS
-            ====================================== -->
-
-            <section class="seccion"
-                     id="nuevo-convenio"
-                     hidden>
-
-                <div class="encabezado-seccion">
-
-                    <div>
-
-                        <h2 id="titulo-formulario">
-                            Registrar nuevo convenio
-                        </h2>
-
-                        <p>
-                            Completa la información del acuerdo
-                            institucional.
-                        </p>
-
-                    </div>
-
-                    <button class="btn btn-secundario"
-                            data-ir="convenios">
-
-                        <i class="fa-solid fa-arrow-left"></i>
-
-                        Volver al directorio
-
-                    </button>
-
-                </div>
-
-                <form id="formulario-convenio">
-
-                    <input type="hidden" id="convenio-id">
-
-                    <!-- INFORMACIÓN GENERAL -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-building"></i>
-
-                                Información general
-
-                            </h3>
-
-                        </div>
-
-                        <div class="form-grid">
-
-                            <div class="campo campo-completo">
-
-                                <label for="nombre-institucion">
-                                    Nombre de la institución *
-                                </label>
-
-                                <input type="text"
-                                       id="nombre-institucion"
-                                       placeholder="Nombre oficial de la institución"
-                                       required>
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="siglas">
-                                    Siglas
-                                </label>
-
-                                <input type="text"
-                                       id="siglas"
-                                       placeholder="Ej. SEP">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="folio">
-                                    Folio del convenio *
-                                </label>
-
-                                <input type="text"
-                                       id="folio"
-                                       placeholder="Ej. UMP-SEP-2027"
-                                       required>
-
-                            </div>
-
-                            <div class="campo campo-completo">
-
-                                <label for="categoria">
-                                    Categoría *
-                                </label>
-
-                                <select id="categoria" required>
-
-                                    <option value="">
-                                        Selecciona una categoría
-                                    </option>
-
-                                    <option value="academicos">
-                                        Académicos
-                                    </option>
-
-                                    <option value="beneficios">
-                                        Beneficios
-                                    </option>
-
-                                    <option value="empresarial">
-                                        Empresarial
-                                    </option>
-
-                                    <option value="intercambio">
-                                        Académico / Intercambio
-                                    </option>
-
-                                    <option value="bolsa">
-                                        Bolsa de trabajo
-                                    </option>
-
-                                    <option value="practicas">
-                                        Prácticas profesionales
-                                    </option>
-
-                                    <option value="servicio">
-                                        Servicio social
-                                    </option>
-
-                                </select>
-
-                            </div>
-
-                            <div class="campo campo-completo">
-
-                                <label for="descripcion">
-                                    Descripción del convenio *
-                                </label>
-
-                                <textarea id="descripcion"
-                                          rows="4"
-                                          placeholder="Describe el objetivo y alcance del convenio..."
-                                          required></textarea>
-
-                            </div>
-
-                            <div class="campo campo-completo">
-
-                                <label for="publico-beneficiario">
-                                    Público beneficiario
-                                </label>
-
-                                <textarea id="publico-beneficiario"
-                                          rows="3"
-                                          placeholder="Colaboradores, estudiantes, familiares, etc."></textarea>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                    <!-- VIGENCIA -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-calendar-days"></i>
-
-                                Fechas y vigencia
-
-                            </h3>
-
-                        </div>
-
-                        <div class="form-grid">
-
-                            <div class="campo">
-
-                                <label for="fecha-documento">
-                                    Fecha del documento
-                                </label>
-
-                                <input type="date"
-                                       id="fecha-documento">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="fecha-firma">
-                                    Fecha de firma
-                                </label>
-
-                                <input type="date"
-                                       id="fecha-firma">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="fecha-inicio">
-                                    Inicio de vigencia
-                                </label>
-
-                                <input type="date"
-                                       id="fecha-inicio">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="fecha-vencimiento">
-                                    Fin de vigencia
-                                </label>
-
-                                <input type="date"
-                                       id="fecha-vencimiento">
-
-                            </div>
-
-                        </div>
-
-                        <div class="resumen-vigencia">
-
-                            <div>
-
-                                <small>Estado automático</small>
-
-                                <output id="estado-calculado"
-                                        class="estado-calculado">
-
-                                    Sin vigencia definida
-
-                                </output>
-
-                            </div>
-
-                            <div>
-
-                                <small>Tiempo restante</small>
-
-                                <output id="dias-restantes">
-
-                                    Sin fecha definida
-
-                                </output>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                    <!-- BENEFICIOS -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-gift"></i>
-
-                                Beneficios y descuentos
-
-                            </h3>
-
-                            <button type="button"
-                                    class="btn btn-secundario"
-                                    id="agregar-beneficio">
-
-                                <i class="fa-solid fa-plus"></i>
-
-                                Agregar beneficio
-
-                            </button>
-
-                        </div>
-
-                        <div id="contenedor-beneficios"
-                             class="contenedor-dinamico">
-                        </div>
-
-                        <div class="campo">
-
-                            <label for="excepciones">
-                                Excepciones y restricciones
-                            </label>
-
-                            <textarea id="excepciones"
-                                      rows="4"
-                                      placeholder="Programas excluidos, condiciones especiales o restricciones..."></textarea>
-
-                        </div>
-
-                    </article>
-
-                    <!-- REQUISITOS -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-list-check"></i>
-
-                                Requisitos y condiciones
-
-                            </h3>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <label for="requisitos">
-                                Requisitos para obtener el beneficio
-                            </label>
-
-                            <textarea id="requisitos"
-                                      rows="6"
-                                      placeholder="Escribe un requisito por cada línea."></textarea>
-
-                            <small>
-                                Cada línea se registrará como
-                                un requisito independiente.
-                            </small>
-
-                        </div>
-
-                        <div class="panel-header">
-
-                            <h4>Condiciones de renovación</h4>
-
-                            <button type="button"
-                                    class="btn btn-secundario"
-                                    id="agregar-renovacion">
-
-                                <i class="fa-solid fa-plus"></i>
-
-                                Agregar condición
-
-                            </button>
-
-                        </div>
-
-                        <div id="contenedor-renovacion"
-                             class="contenedor-dinamico">
-                        </div>
-
-                    </article>
-
-                    <!-- CONTACTO -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-address-card"></i>
-
-                                Información de contacto
-
-                            </h3>
-
-                        </div>
-
-                        <div class="form-grid">
-
-                            <div class="campo">
-
-                                <label for="responsable">
-                                    Responsable del convenio
-                                </label>
-
-                                <input type="text"
-                                       id="responsable"
-                                       placeholder="Nombre del responsable">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="puesto">
-                                    Cargo o puesto
-                                </label>
-
-                                <input type="text"
-                                       id="puesto"
-                                       placeholder="Cargo institucional">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="correo">
-                                    Correo electrónico
-                                </label>
-
-                                <input type="email"
-                                       id="correo"
-                                       placeholder="contacto@institucion.mx"
-                                       multiple>
-
-                                <small>
-                                    Separa varios correos con comas.
-                                </small>
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="telefono">
-                                    Teléfono
-                                </label>
-
-                                <input type="tel"
-                                       id="telefono"
-                                       placeholder="Número telefónico">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="whatsapp">
-                                    WhatsApp
-                                </label>
-
-                                <input type="tel"
-                                       id="whatsapp"
-                                       placeholder="Número de WhatsApp">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="sitio-web">
-                                    Sitio web
-                                </label>
-
-                                <input type="url"
-                                       id="sitio-web"
-                                       placeholder="https://">
-
-                            </div>
-
-                            <div class="campo campo-completo">
-
-                                <label for="direccion">
-                                    Dirección
-                                </label>
-
-                                <textarea id="direccion"
-                                          rows="3"
-                                          placeholder="Domicilio institucional"></textarea>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                    <!-- DOCUMENTOS Y LOGOTIPOS -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-folder-open"></i>
-
-                                Documentos y archivos
-
-                            </h3>
-
-                        </div>
-
-                        <div class="aviso aviso-info">
-
-                            <i class="fa-solid fa-circle-info"></i>
-
-                            <p>
-                                Selecciona los archivos para generar
-                                su ruta y visualizar una vista previa.
-                                La carga definitiva de los archivos
-                                al repositorio se realiza manualmente.
-                            </p>
-
-                        </div>
-
-                        <div class="form-grid">
-
-                            <div class="campo">
-
-                                <label for="archivo-pdf">
-                                    Documento del convenio
-                                </label>
-
-                                <input type="file"
-                                       id="archivo-pdf"
-                                       accept=".pdf,application/pdf">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="nombre-documento">
-                                    Nombre del documento
-                                </label>
-
-                                <input type="text"
-                                       id="nombre-documento"
-                                       placeholder="Convenio institucional 2027">
-
-                            </div>
-
-                            <div class="campo campo-completo">
-
-                                <label for="ruta-documento">
-                                    Ruta del documento PDF
-                                </label>
-
-                                <input type="text"
-                                       id="ruta-documento"
-                                       placeholder="./documentos/Convenio.pdf">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="archivo-logo">
-                                    Logotipo de la institución
-                                </label>
-
-                                <input type="file"
-                                       id="archivo-logo"
-                                       accept="image/png,image/jpeg,image/webp">
-
-                            </div>
-
-                            <div class="campo">
-
-                                <label for="ruta-logo">
-                                    Ruta del logotipo
-                                </label>
-
-                                <input type="text"
-                                       id="ruta-logo"
-                                       placeholder="./img/logo-institucion.png">
-
-                            </div>
-
-                        </div>
-
-                        <div id="vista-previa-archivos"
-                             class="vista-previa-archivos">
-                        </div>
-
-                    </article>
-
-                    <!-- RVOE -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-graduation-cap"></i>
-
-                                Programas académicos y RVOE
-
-                            </h3>
-
-                            <button type="button"
-                                    class="btn btn-secundario"
-                                    id="agregar-rvoe">
-
-                                <i class="fa-solid fa-plus"></i>
-
-                                Agregar programa
-
-                            </button>
-
-                        </div>
-
-                        <p class="texto-secundario">
-
-                            Registra los programas académicos
-                            relacionados con el convenio, cuando
-                            corresponda.
-
-                        </p>
-
-                        <div id="contenedor-rvoe"
-                             class="contenedor-dinamico">
-                        </div>
-
-                    </article>
-
-                    <!-- PUBLICACIÓN -->
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-globe"></i>
-
-                                Configuración de publicación
-
-                            </h3>
-
-                        </div>
-
-                        <div class="opciones-visibilidad">
-
-                            <label class="opcion-radio">
-
-                                <input type="radio"
-                                       name="visibilidad"
-                                       value="interno"
-                                       checked>
-
-                                <div>
-
-                                    <strong>
-
-                                        <i class="fa-solid fa-lock"></i>
-
-                                        Uso interno
-
-                                    </strong>
-
-                                    <p>
-
-                                        Excluir del JSON destinado
-                                        al portal público.
-
-                                    </p>
-
-                                </div>
-
-                            </label>
-
-                            <label class="opcion-radio">
-
-                                <input type="radio"
-                                       name="visibilidad"
-                                       value="publico">
-
-                                <div>
-
-                                    <strong>
-
-                                        <i class="fa-solid fa-globe"></i>
-
-                                        Público
-
-                                    </strong>
-
-                                    <p>
-
-                                        Incluir en la próxima
-                                        exportación pública.
-
-                                    </p>
-
-                                </div>
-
-                            </label>
-
-                        </div>
-
-                        <label class="opcion-checkbox">
-
-                            <input type="checkbox"
-                                   id="publicar-documento">
-
-                            Autorizo incluir la ruta del documento
-                            PDF en la exportación pública.
-
-                        </label>
-
-                        <div class="campo">
-
-                            <label for="observaciones">
-                                Observaciones generales
-                            </label>
-
-                            <textarea id="observaciones"
-                                      rows="4"
-                                      placeholder="Información adicional del convenio..."></textarea>
-
-                            <small>
-                                Estas observaciones pueden incluirse
-                                en la exportación pública.
-                            </small>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <label for="notas-internas">
-                                Notas administrativas internas
-                            </label>
-
-                            <textarea id="notas-internas"
-                                      rows="4"
-                                      placeholder="Seguimiento, acuerdos internos o información administrativa..."></textarea>
-
-                            <small>
-
-                                <i class="fa-solid fa-lock"></i>
-
-                                No se incluyen en el JSON público.
-                                El almacenamiento local no equivale
-                                a un sistema de acceso seguro.
-
-                            </small>
-
-                        </div>
-
-                    </article>
-
-                    <!-- BOTONES DEL FORMULARIO -->
-
-                    <div class="acciones-formulario">
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                id="cancelar-formulario">
-
-                            Cancelar
-
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                id="vista-previa">
-
-                            <i class="fa-solid fa-eye"></i>
-
-                            Vista previa
-
-                        </button>
-
-                        <button type="submit"
-                                class="btn btn-primario"
-                                id="guardar-convenio">
-
-                            Guardar convenio
-
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </section>
-
-            <!-- =====================================
-                 4. RENOVACIONES
-            ====================================== -->
-
-            <section class="seccion"
-                     id="renovaciones"
-                     hidden>
-
-                <div class="encabezado-seccion">
-
-                    <div>
-
-                        <h2>Control de renovaciones</h2>
-
-                        <p>
-
-                            Consulta las vigencias y da seguimiento
-                            a la renovación de los convenios.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="panel">
-
-                    <div class="aviso aviso-info">
-
-                        <i class="fa-solid fa-calendar-check"></i>
-
-                        <p>
-
-                            El estado y los días restantes se
-                            calculan automáticamente a partir
-                            de las fechas registradas.
-
-                        </p>
-
-                    </div>
-
-                    <div class="tabla-responsive">
-
-                        <table class="tabla-convenios">
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Institución</th>
-                                    <th>Vencimiento</th>
-                                    <th>Días restantes</th>
-                                    <th>Estado</th>
-                                    <th>Responsable</th>
-                                    <th>Acciones</th>
-
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="tabla-renovaciones">
-
-                                <tr>
-
-                                    <td colspan="6">
-                                        No hay registros.
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- =====================================
-                 5. DOCUMENTOS
+                 3. DOCUMENTOS INSTITUCIONALES
             ====================================== -->
 
             <section class="seccion"
@@ -1645,8 +1005,31 @@
 
                         <p>
 
-                            Consulta las rutas de los documentos
-                            asociados a cada convenio.
+                            Visualiza los documentos de los
+                            convenios autorizados para difusión.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- AVISO DE CONSULTA -->
+
+                <div class="aviso aviso-info">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+
+                        <strong>Consulta de documentos</strong>
+
+                        <p>
+
+                            Los documentos disponibles son
+                            exclusivamente de carácter informativo.
+                            Su publicación no permite modificar
+                            los archivos originales del repositorio.
 
                         </p>
 
@@ -1655,6 +1038,39 @@
                 </div>
 
                 <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>Documentos disponibles</h3>
+
+                        <span id="total-documentos"
+                              class="contador-documentos">
+
+                            —
+
+                        </span>
+
+                    </div>
+
+                    <!-- BUSCADOR DE DOCUMENTOS -->
+
+                    <div class="filtros">
+
+                        <div class="campo-busqueda">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="search"
+                                id="buscar-documento"
+                                placeholder="Buscar documento o institución..."
+                                aria-label="Buscar documento"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                    </div>
 
                     <div class="tabla-responsive">
 
@@ -1665,10 +1081,10 @@
                                 <tr>
 
                                     <th>Institución</th>
+
                                     <th>Documento</th>
-                                    <th>Ruta del archivo</th>
-                                    <th>Publicación autorizada</th>
-                                    <th>Acciones</th>
+
+                                    <th>Consulta</th>
 
                                 </tr>
 
@@ -1678,8 +1094,12 @@
 
                                 <tr>
 
-                                    <td colspan="5">
-                                        No hay documentos registrados.
+                                    <td colspan="3">
+
+                                        <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                        Cargando documentos...
+
                                     </td>
 
                                 </tr>
@@ -1695,23 +1115,23 @@
             </section>
 
             <!-- =====================================
-                 6. REPORTES
+                 4. CONTACTO INSTITUCIONAL
             ====================================== -->
 
             <section class="seccion"
-                     id="reportes"
+                     id="contacto"
                      hidden>
 
                 <div class="encabezado-seccion">
 
                     <div>
 
-                        <h2>Reportes administrativos</h2>
+                        <h2>Contacto institucional</h2>
 
                         <p>
 
-                            Genera reportes compatibles con Excel
-                            para el seguimiento institucional.
+                            Información y orientación sobre
+                            convenios institucionales.
 
                         </p>
 
@@ -1719,550 +1139,64 @@
 
                 </div>
 
-                <div class="reportes-grid">
-
-                    <article class="panel tarjeta-reporte">
-
-                        <div class="icono-reporte">
-
-                            <i class="fa-solid fa-file-excel"></i>
-
-                        </div>
-
-                        <h3>Directorio general</h3>
-
-                        <p>
-
-                            Exporta el listado completo de
-                            instituciones y convenios registrados.
-
-                        </p>
-
-                        <button class="btn btn-primario"
-                                id="exportar-directorio">
-
-                            <i class="fa-solid fa-download"></i>
-
-                            Descargar CSV
-
-                        </button>
-
-                    </article>
-
-                    <article class="panel tarjeta-reporte">
-
-                        <div class="icono-reporte">
-
-                            <i class="fa-solid fa-calendar-days"></i>
-
-                        </div>
-
-                        <h3>Reporte de vigencias</h3>
-
-                        <p>
-
-                            Consulta las fechas de inicio,
-                            vencimiento y estado de los convenios.
-
-                        </p>
-
-                        <button class="btn btn-primario"
-                                id="exportar-vigencias">
-
-                            <i class="fa-solid fa-download"></i>
-
-                            Descargar CSV
-
-                        </button>
-
-                    </article>
-
-                    <article class="panel tarjeta-reporte">
-
-                        <div class="icono-reporte">
-
-                            <i class="fa-solid fa-clock-rotate-left"></i>
-
-                        </div>
-
-                        <h3>Reporte de renovaciones</h3>
-
-                        <p>
-
-                            Exporta los convenios vencidos
-                            y próximos a vencer.
-
-                        </p>
-
-                        <button class="btn btn-primario"
-                                id="exportar-renovaciones">
-
-                            <i class="fa-solid fa-download"></i>
-
-                            Descargar CSV
-
-                        </button>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-            <!-- =====================================
-                 7. BASE DE DATOS JSON
-            ====================================== -->
-
-            <section class="seccion"
-                     id="base-datos"
-                     hidden>
-
-                <div class="encabezado-seccion">
-
-                    <div>
-
-                        <h2>Administración de la base de datos</h2>
-
-                        <p>
-
-                            Importa, respalda y exporta la
-                            información de los convenios.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="estadisticas-grid">
-
-                    <article class="tarjeta-estadistica">
-
-                        <div class="icono-estadistica">
-
-                            <i class="fa-solid fa-database"></i>
-
-                        </div>
-
-                        <div>
-
-                            <p>Total de registros</p>
-
-                            <strong id="datos-total">0</strong>
-
-                        </div>
-
-                    </article>
-
-                    <article class="tarjeta-estadistica">
-
-                        <div class="icono-estadistica">
-
-                            <i class="fa-solid fa-globe"></i>
-
-                        </div>
-
-                        <div>
-
-                            <p>Registros públicos</p>
-
-                            <strong id="datos-publicos">0</strong>
-
-                        </div>
-
-                    </article>
-
-                    <article class="tarjeta-estadistica">
-
-                        <div class="icono-estadistica">
-
-                            <i class="fa-solid fa-lock"></i>
-
-                        </div>
-
-                        <div>
-
-                            <p>Registros internos</p>
-
-                            <strong id="datos-internos">0</strong>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-                <div class="panel">
+                <article class="panel">
 
                     <div class="panel-header">
 
                         <h3>
 
-                            <i class="fa-solid fa-database"></i>
+                            <i class="fa-solid fa-building-columns"></i>
 
-                            Información del almacenamiento
+                            Vinculación Institucional
 
                         </h3>
 
                     </div>
 
-                    <div class="form-grid">
+                    <div class="contacto-presentacion">
+
+                        <img
+                            src="./img/logo-ump.png"
+                            alt="Universidad Motolinía del Pedregal"
+                            class="logo-contacto"
+                            onerror="this.hidden=true"
+                        >
 
                         <div>
 
-                            <p>Archivo de origen</p>
-
-                            <strong>
-                                data/convenios.json
-                            </strong>
-
-                        </div>
-
-                        <div>
-
-                            <p>Última actualización local</p>
-
-                            <strong id="ultima-actualizacion">
-
-                                Sin registro
-
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                    <div class="aviso aviso-info">
-
-                        <i class="fa-solid fa-circle-info"></i>
-
-                        <p>
-
-                            El sistema consulta inicialmente el
-                            archivo JSON. Los cambios posteriores
-                            se guardan en el navegador y tienen
-                            prioridad sobre el archivo de origen.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="base-datos-grid">
-
-                    <!-- IMPORTAR -->
-
-                    <article class="panel">
-
-                        <div class="panel-header">
-
                             <h3>
 
-                                <i class="fa-solid fa-file-import"></i>
-
-                                Importar convenios
+                                Universidad Motolinía del Pedregal
 
                             </h3>
-
-                        </div>
-
-                        <p>
-
-                            Incorpora registros desde un archivo
-                            JSON existente. Los duplicados se
-                            omitirán.
-
-                        </p>
-
-                        <div class="campo">
-
-                            <label for="archivo-json">
-                                Seleccionar archivo JSON
-                            </label>
-
-                            <input type="file"
-                                   id="archivo-json"
-                                   accept=".json,application/json">
-
-                        </div>
-
-                        <button class="btn btn-primario"
-                                id="importar-json">
-
-                            <i class="fa-solid fa-upload"></i>
-
-                            Importar JSON
-
-                        </button>
-
-                    </article>
-
-                    <!-- RESPALDO -->
-
-                    <article class="panel">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-shield-halved"></i>
-
-                                Respaldo administrativo
-
-                            </h3>
-
-                        </div>
-
-                        <p>
-
-                            Descarga los registros públicos e
-                            internos, incluyendo sus notas
-                            administrativas.
-
-                        </p>
-
-                        <p class="texto-secundario">
-
-                            Conserva este archivo en un lugar
-                            seguro. No incluye los archivos PDF
-                            ni los logotipos originales.
-
-                        </p>
-
-                        <button class="btn btn-primario"
-                                id="exportar-respaldo">
-
-                            <i class="fa-solid fa-download"></i>
-
-                            Descargar respaldo
-
-                        </button>
-
-                    </article>
-
-                    <!-- EXPORTACIÓN PÚBLICA -->
-
-                    <article class="panel">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-globe"></i>
-
-                                Exportar al portal público
-
-                            </h3>
-
-                        </div>
-
-                        <p>
-
-                            Genera el archivo convenios.json
-                            únicamente con los registros
-                            seleccionados como públicos.
-
-                        </p>
-
-                        <div class="aviso aviso-info">
-
-                            <i class="fa-solid fa-circle-info"></i>
 
                             <p>
 
-                                Las notas internas se excluyen.
-                                Revisa los contactos, observaciones
-                                y documentos antes de publicar.
+                                Para solicitar información adicional,
+                                aclaraciones sobre beneficios,
+                                requisitos, vigencias o renovación
+                                de convenios, comunícate con
+                                Vinculación Institucional.
 
                             </p>
 
                         </div>
 
-                        <button class="btn btn-primario"
-                                id="exportar-publico">
+                    </div>
 
-                            <i class="fa-solid fa-file-export"></i>
+                    <!-- CONTACTO GENERADO DESDE JSON -->
 
-                            Generar JSON público
+                    <div id="contacto-institucional">
 
-                        </button>
+                    </div>
 
-                    </article>
-
-                </div>
+                </article>
 
             </section>
 
             <!-- =====================================
-                 8. CONFIGURACIÓN
+                 PIE DE PÁGINA
             ====================================== -->
-
-            <section class="seccion"
-                     id="configuracion"
-                     hidden>
-
-                <div class="encabezado-seccion">
-
-                    <div>
-
-                        <h2>Configuración del sistema</h2>
-
-                        <p>
-
-                            Personaliza los parámetros de
-                            administración y seguimiento.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <form id="formulario-configuracion">
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-building-columns"></i>
-
-                                Información institucional
-
-                            </h3>
-
-                        </div>
-
-                        <div class="form-grid">
-
-                            <div class="campo campo-completo">
-
-                                <label for="config-institucion">
-                                    Nombre de la institución
-                                </label>
-
-                                <input type="text"
-                                       id="config-institucion"
-                                       value="Universidad Motolinía del Pedregal"
-                                       required>
-
-                            </div>
-
-                            <div class="campo campo-completo">
-
-                                <label for="config-area">
-                                    Área responsable
-                                </label>
-
-                                <input type="text"
-                                       id="config-area"
-                                       value="Vinculación Institucional"
-                                       required>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-bell"></i>
-
-                                Alertas de vencimiento
-
-                            </h3>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <label for="config-alerta">
-
-                                Días de anticipación para alertas
-
-                            </label>
-
-                            <input type="number"
-                                   id="config-alerta"
-                                   min="1"
-                                   max="365"
-                                   value="30"
-                                   required>
-
-                            <small>
-
-                                El sistema mostrará una alerta
-                                cuando un convenio esté próximo
-                                a vencer dentro del plazo indicado.
-
-                            </small>
-
-                        </div>
-
-                    </article>
-
-                    <article class="panel bloque-formulario">
-
-                        <div class="panel-header">
-
-                            <h3>
-
-                                <i class="fa-solid fa-link"></i>
-
-                                Vinculación con el portal público
-
-                            </h3>
-
-                        </div>
-
-                        <div class="campo">
-
-                            <label for="config-portal">
-
-                                Dirección del portal de convenios
-
-                            </label>
-
-                            <input type="url"
-                                   id="config-portal"
-                                   placeholder="https://usuario.github.io/repositorio/">
-
-                            <small>
-
-                                Introduce la dirección de tu
-                                página pública de convenios.
-
-                            </small>
-
-                        </div>
-
-                    </article>
-
-                    <div class="acciones-formulario">
-
-                        <button type="submit"
-                                class="btn btn-primario">
-
-                            <i class="fa-solid fa-floppy-disk"></i>
-
-                            Guardar configuración
-
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </section>
-
-            <!-- PIE DE PÁGINA -->
 
             <footer class="footer">
 
@@ -2276,8 +1210,16 @@
 
                 <p>
 
-                    Sistema de Administración de Convenios |
+                    Portal de Consulta de Convenios |
                     Vinculación Institucional
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    Plataforma de consulta institucional.
 
                 </p>
 
@@ -2288,233 +1230,25 @@
     </div>
 
     <!-- =====================================
-         PLANTILLA DINÁMICA DE BENEFICIOS
-    ====================================== -->
-
-    <template id="plantilla-beneficio">
-
-        <div class="beneficio-item campo-dinamico">
-
-            <div class="form-grid">
-
-                <div class="campo">
-
-                    <label>Porcentaje o valor</label>
-
-                    <input type="text"
-                           class="beneficio-porcentaje"
-                           placeholder="Ej. 50%">
-
-                </div>
-
-                <div class="campo">
-
-                    <label>Nombre del beneficio</label>
-
-                    <input type="text"
-                           class="beneficio-titulo"
-                           placeholder="Ej. Primera inscripción">
-
-                </div>
-
-                <div class="campo campo-completo">
-
-                    <label>Descripción</label>
-
-                    <textarea class="beneficio-descripcion"
-                              rows="3"
-                              placeholder="Describe las condiciones del beneficio..."></textarea>
-
-                </div>
-
-            </div>
-
-            <button type="button"
-                    class="btn btn-peligro eliminar-beneficio">
-
-                <i class="fa-solid fa-trash"></i>
-
-                Eliminar beneficio
-
-            </button>
-
-        </div>
-
-    </template>
-
-    <!-- =====================================
-         PLANTILLA DINÁMICA DE RENOVACIÓN
-    ====================================== -->
-
-    <template id="plantilla-renovacion">
-
-        <div class="renovacion-item campo-dinamico">
-
-            <div class="form-grid">
-
-                <div class="campo">
-
-                    <label>Valor o condición</label>
-
-                    <input type="text"
-                           class="renovacion-valor"
-                           placeholder="Ej. 9.0">
-
-                </div>
-
-                <div class="campo">
-
-                    <label>Título de la condición</label>
-
-                    <input type="text"
-                           class="renovacion-titulo"
-                           placeholder="Ej. Promedio mínimo">
-
-                </div>
-
-                <div class="campo campo-completo">
-
-                    <label>Descripción</label>
-
-                    <textarea class="renovacion-descripcion"
-                              rows="3"
-                              placeholder="Describe la condición de renovación..."></textarea>
-
-                </div>
-
-            </div>
-
-            <button type="button"
-                    class="btn btn-peligro eliminar-renovacion">
-
-                <i class="fa-solid fa-trash"></i>
-
-                Eliminar condición
-
-            </button>
-
-        </div>
-
-    </template>
-
-    <!-- =====================================
-         PLANTILLA DINÁMICA DE RVOE
-    ====================================== -->
-
-    <template id="plantilla-rvoe">
-
-        <div class="rvoe-item campo-dinamico">
-
-            <div class="form-grid">
-
-                <div class="campo campo-completo">
-
-                    <label>Programa académico</label>
-
-                    <input type="text"
-                           class="rvoe-programa"
-                           placeholder="Nombre del programa">
-
-                </div>
-
-                <div class="campo">
-
-                    <label>Nivel académico</label>
-
-                    <select class="rvoe-nivel">
-
-                        <option value="">
-                            Seleccionar nivel
-                        </option>
-
-                        <option value="Licenciatura">
-                            Licenciatura
-                        </option>
-
-                        <option value="Especialidad">
-                            Especialidad
-                        </option>
-
-                        <option value="Maestría">
-                            Maestría
-                        </option>
-
-                        <option value="Doctorado">
-                            Doctorado
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div class="campo">
-
-                    <label>Modalidad</label>
-
-                    <input type="text"
-                           class="rvoe-modalidad"
-                           placeholder="Escolarizada, mixta, etc.">
-
-                </div>
-
-                <div class="campo">
-
-                    <label>Número de RVOE</label>
-
-                    <input type="text"
-                           class="rvoe-numero"
-                           placeholder="Número de reconocimiento">
-
-                </div>
-
-                <div class="campo">
-
-                    <label>Fecha de otorgamiento</label>
-
-                    <input type="date"
-                           class="rvoe-fecha">
-
-                </div>
-
-                <label class="opcion-checkbox">
-
-                    <input type="checkbox"
-                           class="rvoe-verificado">
-
-                    RVOE verificado
-
-                </label>
-
-            </div>
-
-            <button type="button"
-                    class="btn btn-peligro eliminar-rvoe">
-
-                <i class="fa-solid fa-trash"></i>
-
-                Eliminar programa
-
-            </button>
-
-        </div>
-
-    </template>
-
-    <!-- =====================================
-         MODAL DE DETALLES
+         MODAL DE INFORMACIÓN DEL CONVENIO
     ====================================== -->
 
     <dialog class="modal"
-            id="modal-detalles">
+            id="modal-detalles"
+            aria-labelledby="titulo-modal-detalles">
 
         <div class="modal-header">
 
-            <h2>Información del convenio</h2>
+            <h2 id="titulo-modal-detalles">
+
+                Información del convenio
+
+            </h2>
 
             <button type="button"
                     class="btn-cerrar"
                     data-cerrar="modal-detalles"
-                    aria-label="Cerrar">
+                    aria-label="Cerrar información">
 
                 <i class="fa-solid fa-xmark"></i>
 
@@ -2522,8 +1256,11 @@
 
         </div>
 
+        <!-- CONTENIDO GENERADO DESDE JSON -->
+
         <div class="modal-body"
              id="contenido-modal-detalles">
+
         </div>
 
         <div class="modal-footer">
@@ -2541,24 +1278,35 @@
     </dialog>
 
     <!-- =====================================
-         MODAL DE CONFIRMACIÓN
+         NUEVO: VISOR DE DOCUMENTOS PDF
     ====================================== -->
 
-    <dialog class="modal"
-            id="modal-confirmacion">
+    <dialog class="modal modal-pdf"
+            id="modal-documento"
+            aria-labelledby="titulo-modal-documento">
 
         <div class="modal-header">
 
-            <h2 id="titulo-confirmacion">
+            <div>
 
-                Confirmar acción
+                <h2 id="titulo-modal-documento">
 
-            </h2>
+                    Documento institucional
+
+                </h2>
+
+                <small>
+
+                    Visualización de documento PDF
+
+                </small>
+
+            </div>
 
             <button type="button"
                     class="btn-cerrar"
-                    data-cerrar="modal-confirmacion"
-                    aria-label="Cerrar">
+                    data-cerrar="modal-documento"
+                    aria-label="Cerrar documento">
 
                 <i class="fa-solid fa-xmark"></i>
 
@@ -2566,27 +1314,39 @@
 
         </div>
 
-        <div class="modal-body">
+        <!-- VISOR PDF -->
 
-            <p id="mensaje-confirmacion"></p>
+        <div class="visor-pdf">
+
+            <iframe
+                id="visor-documento"
+                title="Visualizador del convenio institucional"
+                src="about:blank">
+            </iframe>
 
         </div>
 
         <div class="modal-footer">
 
+            <a
+                id="abrir-documento"
+                class="btn btn-primario"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+            >
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                Abrir en otra pestaña
+
+            </a>
+
             <button type="button"
                     class="btn btn-secundario"
-                    data-cerrar="modal-confirmacion">
+                    data-cerrar="modal-documento">
 
-                Cancelar
-
-            </button>
-
-            <button type="button"
-                    class="btn btn-peligro"
-                    id="confirmar-accion">
-
-                Confirmar
+                Cerrar documento
 
             </button>
 
@@ -2595,70 +1355,138 @@
     </dialog>
 
     <!-- =====================================
-         MODAL DE NOTIFICACIONES
+         PLANTILLA DE TARJETAS DE CONVENIOS
     ====================================== -->
 
-    <dialog class="modal"
-            id="modal-notificaciones">
+    <template id="plantilla-convenio">
 
-        <div class="modal-header">
+        <article class="convenio-card">
 
-            <h2>
+            <div class="convenio-card-header">
 
-                <i class="fa-solid fa-bell"></i>
+                <div class="convenio-logo">
 
-                Notificaciones
+                    <img class="imagen-institucion"
+                         alt=""
+                         hidden>
 
-            </h2>
+                    <i class="fa-solid fa-building-columns logo-alternativo">
+                    </i>
 
-            <button type="button"
-                    class="btn-cerrar"
-                    data-cerrar="modal-notificaciones"
-                    aria-label="Cerrar">
+                </div>
 
-                <i class="fa-solid fa-xmark"></i>
+                <div class="convenio-identidad">
 
-            </button>
+                    <h3 class="nombre-institucion"></h3>
 
-        </div>
+                    <p class="siglas-institucion"></p>
 
-        <div class="modal-body"
-             id="lista-notificaciones">
+                    <span class="categoria-convenio"></span>
 
-            <p>No hay notificaciones pendientes.</p>
+                </div>
 
-        </div>
+            </div>
 
-        <div class="modal-footer">
+            <div class="convenio-estado">
 
-            <button type="button"
-                    class="btn btn-secundario"
-                    data-cerrar="modal-notificaciones">
+                <span class="estado"></span>
 
-                Cerrar
+            </div>
 
-            </button>
+            <p class="convenio-descripcion"></p>
 
-        </div>
+            <div class="convenio-fechas">
 
-    </dialog>
+                <div>
 
-    <!-- MENSAJES EMERGENTES -->
+                    <small>
 
-    <div id="toast-contenedor"
-         class="toast-contenedor"
-         role="status"
-         aria-live="polite">
-    </div>
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        Inicio
+
+                    </small>
+
+                    <strong class="fecha-inicio"></strong>
+
+                </div>
+
+                <div>
+
+                    <small>
+
+                        <i class="fa-solid fa-calendar-xmark"></i>
+
+                        Vencimiento
+
+                    </small>
+
+                    <strong class="fecha-vencimiento"></strong>
+
+                </div>
+
+            </div>
+
+            <!-- RESUMEN DE BENEFICIOS -->
+
+            <div class="beneficios-resumen">
+
+            </div>
+
+            <div class="convenio-card-footer">
+
+                <button type="button"
+                        class="btn btn-primario btn-consultar">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    Consultar convenio
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-secundario btn-ver-pdf"
+                        hidden>
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    Ver PDF
+
+                </button>
+
+            </div>
+
+        </article>
+
+    </template>
 
     <!-- =====================================
-         LIBRERÍAS Y JAVASCRIPT
+         PLANTILLA DE LOGOTIPOS INSTITUCIONALES
     ====================================== -->
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"
-            defer></script>
+    <template id="plantilla-institucion">
 
-    <script src="./script.js" defer></script>
+        <button type="button"
+                class="institucion-card">
+
+            <div class="institucion-logo">
+
+                <img class="imagen-institucion"
+                     alt=""
+                     hidden>
+
+                <i class="fa-solid fa-building-columns logo-alternativo">
+                </i>
+
+            </div>
+
+            <strong class="nombre-institucion"></strong>
+
+            <small class="siglas-institucion"></small>
+
+        </button>
+
+    </template>
 
 </body>
 
