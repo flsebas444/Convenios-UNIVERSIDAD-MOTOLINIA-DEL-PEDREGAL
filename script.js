@@ -2,44 +2,127 @@
 "use strict";
 
 /* ==========================================
-   PORTAL DE CONSULTA DE CONVENIOS UMP
+   PORTAL DE CONVENIOS UMP
    CONFIGURACIÓN GENERAL
 ========================================== */
 
 const CONFIG = {
     archivoJSON: "./data/convenios.json",
     diasPorVencer: 30,
-    registrosPorPagina: 9
+    registrosPorPagina: 9,
+
+    pdfWorker:
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
 };
 
-const CATEGORIAS = {
-    "academicos": "Académicos",
-    "beneficios": "Beneficios",
-    "empresarial": "Empresarial",
-    "academico-intercambio": "Académico / Intercambio",
-    "bolsa-de-trabajo": "Bolsa de trabajo",
-    "practicas-profesionales": "Prácticas profesionales",
-    "servicio-social": "Servicio social"
-};
-
-const ESTADOS = {
-    "vigente": "Vigente",
-    "por-vencer": "Por vencer",
-    "vencido": "Vencido",
-    "pendiente": "Pendiente de iniciar",
-    "sin-vigencia": "Vigencia sin confirmar"
-};
+/* ==========================================
+   VARIABLES GENERALES
+========================================== */
 
 let convenios = [];
 let datosGenerales = {};
 let paginaActual = 1;
 let vistaActual = "tarjetas";
 
+/* VARIABLES DEL VISOR PDF */
+
+let pdfDocumento = null;
+let pdfPaginaActual = 1;
+let pdfTotalPaginas = 0;
+let pdfEscala = 1;
+let pdfRutaActual = "";
+let pdfNombreActual = "";
+let pdfTareaRender = null;
+let pdfTareaCarga = null;
+let pdfSesion = 0;
+let pdfCola = Promise.resolve();
+let pdfAjusteAutomatico = true;
+
 /* ==========================================
-   INICIAR APLICACIÓN
+   FUNCIONES AUXILIARES
 ========================================== */
 
-document.addEventListener("DOMContentLoaded", iniciar);
+const $ = (selector) =>
+    document.querySelector(selector);
+
+const $$ = (selector) =>
+    document.querySelectorAll(selector);
+
+const elemento = (id) =>
+    document.getElementById(id);
+
+function escribir(id, valor) {
+
+    const destino = elemento(id);
+
+    if (destino) {
+        destino.textContent = valor;
+    }
+
+}
+
+function escapar(valor = "") {
+
+    return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+}
+
+function normalizar(valor = "") {
+
+    return String(valor ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+}
+
+function clave(valor = "") {
+
+    return normalizar(valor)
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+}
+
+function rutaSegura(ruta = "") {
+
+    if (!ruta) return "";
+
+    try {
+
+        const url = new URL(ruta, document.baseURI);
+
+        if (
+            url.origin !== window.location.origin ||
+            !["http:", "https:"].includes(url.protocol)
+        ) {
+            return "";
+        }
+
+        return url.href;
+
+    } catch {
+
+        return "";
+
+    }
+
+}
+
+/* ==========================================
+   INICIAR PLATAFORMA
+========================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    iniciar
+);
 
 async function iniciar() {
 
@@ -54,6 +137,8 @@ async function iniciar() {
     configurarPaginacion();
 
     configurarModales();
+
+    configurarVisorPDF();
 
     await cargarConvenios();
 
@@ -74,98 +159,6 @@ async function iniciar() {
 }
 
 /* ==========================================
-   FUNCIONES AUXILIARES
-========================================== */
-
-function elemento(id) {
-
-    return document.getElementById(id);
-
-}
-
-function escribir(id, contenido) {
-
-    const nodo = elemento(id);
-
-    if (nodo) {
-
-        nodo.textContent = contenido;
-
-    }
-
-}
-
-function escapar(valor = "") {
-
-    return String(valor).replace(/[&<>"']/g, caracter => {
-
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[caracter];
-
-    });
-
-}
-
-function normalizar(valor = "") {
-
-    return String(valor)
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
-
-}
-
-function clave(valor = "") {
-
-    return normalizar(valor)
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-
-}
-
-function lista(valor) {
-
-    if (Array.isArray(valor)) {
-
-        return valor;
-
-    }
-
-    return valor ? [valor] : [];
-
-}
-
-function rutaSegura(ruta) {
-
-    if (!ruta) return "";
-
-    try {
-
-        const url = new URL(ruta, document.baseURI);
-
-        if (!["http:", "https:"].includes(url.protocol)) {
-
-            return "";
-
-        }
-
-        return url.href;
-
-    } catch {
-
-        return "";
-
-    }
-
-}
-
-/* ==========================================
    FECHA ACTUAL
 ========================================== */
 
@@ -173,153 +166,28 @@ function mostrarFechaActual() {
 
     const hoy = new Date();
 
-    const fecha = hoy.toLocaleDateString("es-MX", {
-
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-
-    });
-
-    escribir(
-        "fecha-actual",
-        fecha.charAt(0).toUpperCase() + fecha.slice(1)
+    let fecha = hoy.toLocaleDateString(
+        "es-MX",
+        {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
     );
+
+    fecha =
+        fecha.charAt(0).toUpperCase() +
+        fecha.slice(1);
+
+    escribir("fecha-actual", fecha);
 
     escribir("anio-actual", hoy.getFullYear());
 
 }
 
 /* ==========================================
-   NAVEGACIÓN
-========================================== */
-
-function configurarNavegacion() {
-
-    document.querySelectorAll("[data-seccion]")
-        .forEach(boton => {
-
-            boton.addEventListener("click", () => {
-
-                cambiarSeccion(boton.dataset.seccion);
-
-            });
-
-        });
-
-    document.querySelectorAll("[data-ir]")
-        .forEach(boton => {
-
-            boton.addEventListener("click", () => {
-
-                cambiarSeccion(boton.dataset.ir);
-
-            });
-
-        });
-
-    const botonMenu = elemento("btn-menu");
-
-    if (botonMenu) {
-
-        botonMenu.addEventListener("click", () => {
-
-            const sidebar = elemento("sidebar");
-
-            const abierto = sidebar.classList.toggle("abierto");
-
-            botonMenu.setAttribute(
-                "aria-expanded",
-                String(abierto)
-            );
-
-        });
-
-    }
-
-    document.addEventListener("click", evento => {
-
-        const sidebar = elemento("sidebar");
-
-        if (
-            sidebar &&
-            window.innerWidth <= 768 &&
-            !sidebar.contains(evento.target) &&
-            !evento.target.closest("#btn-menu")
-        ) {
-
-            sidebar.classList.remove("abierto");
-
-            botonMenu?.setAttribute("aria-expanded", "false");
-
-        }
-
-    });
-
-}
-
-function cambiarSeccion(seccion) {
-
-    const destino = elemento(seccion);
-
-    if (!destino) return;
-
-    document.querySelectorAll(".seccion")
-        .forEach(nodo => {
-
-            nodo.classList.remove("activo");
-
-            nodo.hidden = true;
-
-        });
-
-    destino.hidden = false;
-
-    destino.classList.add("activo");
-
-    document.querySelectorAll("[data-seccion]")
-        .forEach(boton => {
-
-            boton.classList.toggle(
-                "activo",
-                boton.dataset.seccion === seccion
-            );
-
-        });
-
-    const titulos = {
-
-        dashboard: "Inicio",
-        convenios: "Convenios",
-        documentos: "Documentos",
-        contacto: "Contacto"
-
-    };
-
-    escribir(
-        "titulo-pagina",
-        titulos[seccion] || "Portal de convenios"
-    );
-
-    elemento("sidebar")?.classList.remove("abierto");
-
-    elemento("btn-menu")?.setAttribute(
-        "aria-expanded",
-        "false"
-    );
-
-    window.scrollTo({
-
-        top: 0,
-        behavior: "smooth"
-
-    });
-
-}
-
-/* ==========================================
-   CARGAR ARCHIVO JSON
+   CARGAR BASE DE DATOS JSON
 ========================================== */
 
 async function cargarConvenios() {
@@ -327,19 +195,16 @@ async function cargarConvenios() {
     try {
 
         const respuesta = await fetch(
-
             CONFIG.archivoJSON,
-
             {
                 cache: "no-store"
             }
-
         );
 
         if (!respuesta.ok) {
 
             throw new Error(
-                `No se pudo cargar el JSON: ${respuesta.status}`
+                "No se encontró convenios.json"
             );
 
         }
@@ -351,50 +216,31 @@ async function cargarConvenios() {
             : datos;
 
         const registros = Array.isArray(datos)
-
             ? datos
-
             : datos.convenios || datos.registros || [];
-
-        if (!Array.isArray(registros)) {
-
-            throw new Error("Formato de convenios incorrecto");
-
-        }
 
         convenios = registros
 
-            .filter(registro =>
-
-                registro &&
-                registro.publicado !== false &&
-                registro.activo !== false &&
-                normalizar(registro.visibilidad || "publico")
-                    !== "privado"
-
+            .filter(convenio =>
+                convenio.publicado !== false &&
+                convenio.activo !== false &&
+                normalizar(convenio.visibilidad) !== "privado"
             )
 
             .map(normalizarConvenio);
 
         actualizarPortal();
 
-        ocultarMensaje();
-
-        console.log(
-            "Convenios cargados correctamente:",
-            convenios.length
-        );
-
     } catch (error) {
 
-        console.error(error);
+        console.error(
+            "Error al cargar convenios:",
+            error
+        );
 
         mostrarMensaje(
-
-            "No fue posible cargar los convenios. Verifica el archivo data/convenios.json.",
-
+            "No fue posible cargar la información de los convenios.",
             "error"
-
         );
 
         [
@@ -403,331 +249,146 @@ async function cargarConvenios() {
             "instituciones-grid"
         ].forEach(id => {
 
-            const nodo = elemento(id);
+            const contenedor = elemento(id);
 
-            if (nodo) {
+            if (contenedor) {
 
-                nodo.innerHTML = mensajeVacio(
-                    "Información no disponible."
-                );
+                contenedor.innerHTML = `
+                    <div class="sin-resultados">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Información no disponible.
+                    </div>
+                `;
 
             }
 
         });
 
-        const tabla = elemento("tabla-documentos");
+        ["tabla-convenios", "tabla-documentos"]
+            .forEach(id => {
 
-        if (tabla) {
+                const tabla = elemento(id);
 
-            tabla.innerHTML = `
-                <tr>
-                    <td colspan="5">
-                        No fue posible cargar los documentos.
-                    </td>
-                </tr>
-            `;
+                if (tabla) {
 
-        }
+                    tabla.innerHTML = `
+                        <tr>
+                            <td colspan="${id === "tabla-convenios" ? 6 : 5}">
+                                Información no disponible.
+                            </td>
+                        </tr>
+                    `;
 
-        const tablaConvenios = elemento("tabla-convenios");
+                }
 
-        if (tablaConvenios) {
-
-            tablaConvenios.innerHTML = `
-                <tr>
-                    <td colspan="6">
-                        Información no disponible.
-                    </td>
-                </tr>
-            `;
-
-        }
-
-        escribir(
-            "contador-resultados",
-            "Información no disponible"
-        );
+            });
 
     }
 
 }
 
 /* ==========================================
-   NORMALIZAR INFORMACIÓN
+   NORMALIZAR CONVENIOS
 ========================================== */
 
-function normalizarConvenio(registro, indice) {
+function normalizarConvenio(convenio, indice) {
 
-    const institucion = typeof registro.institucion === "object"
-        ? registro.institucion || {}
-        : {};
+    const institucion =
+        typeof convenio.institucion === "object" &&
+        convenio.institucion !== null
+            ? convenio.institucion.nombre
+            : convenio.institucion;
 
-    let categoria = clave(
-        registro.categoria || "sin-categoria"
-    );
-
-    const equivalencias = {
-
-        academico: "academicos",
-
-        practica: "practicas-profesionales",
-
-        practicas: "practicas-profesionales",
-
-        intercambio: "academico-intercambio",
-
-        "bolsa-trabajo": "bolsa-de-trabajo"
-
-    };
-
-    categoria = equivalencias[categoria] || categoria;
+    const documentos = Array.isArray(convenio.documentos)
+        ? convenio.documentos
+        : [];
 
     return {
 
-        id: String(registro.id || `convenio-${indice + 1}`),
+        id:
+            String(convenio.id || `convenio-${indice + 1}`),
 
         institucion:
-
-            typeof registro.institucion === "string"
-
-                ? registro.institucion
-
-                : institucion.nombre ||
-                  registro.nombre ||
-                  "Institución",
+            institucion ||
+            convenio.nombre ||
+            "Institución sin nombre",
 
         siglas:
-
-            registro.siglas ||
-            institucion.siglas ||
+            convenio.siglas ||
+            convenio.institucion?.siglas ||
             "",
 
         titulo:
-
-            registro.titulo ||
+            convenio.titulo ||
             "Convenio institucional",
 
-        categoria,
+        categoria:
+            convenio.categoria ||
+            "Sin categoría",
 
         descripcion:
-
-            registro.descripcion ||
-            "Consulta la información de este convenio.",
-
-        logo:
-
-            registro.logo ||
-            institucion.logo ||
-            "",
+            convenio.descripcion ||
+            "Información no disponible.",
 
         fechaInicio:
-
-            registro.fechaInicio ||
-            registro.inicio ||
-            "",
+            convenio.fechaInicio || "",
 
         fechaFin:
+            convenio.fechaFin || "",
 
-            registro.fechaFin ||
-            registro.vencimiento ||
+        logo:
+            convenio.logo ||
+            convenio.institucion?.logo ||
             "",
 
-        beneficios: lista(registro.beneficios).map(beneficio => {
+        beneficios:
+            Array.isArray(convenio.beneficios)
+                ? convenio.beneficios
+                : [],
 
-            if (typeof beneficio === "string") {
+        requisitos:
+            Array.isArray(convenio.requisitos)
+                ? convenio.requisitos
+                : [],
 
-                return {
-                    porcentaje: "",
-                    titulo: beneficio,
-                    descripcion: ""
-                };
+        renovacion:
+            Array.isArray(convenio.renovacion)
+                ? convenio.renovacion
+                : convenio.renovacion
+                    ? [convenio.renovacion]
+                    : [],
 
-            }
-
-            return {
-
-                porcentaje: beneficio?.porcentaje || "",
-                titulo: beneficio?.titulo || "",
-                descripcion: beneficio?.descripcion || ""
-
-            };
-
-        }),
-
-        requisitos: lista(registro.requisitos),
-
-        renovacion: lista(registro.renovacion),
-
-        documentos: lista(registro.documentos)
-
-            .map(documento => {
+        documentos:
+            documentos.map(documento => {
 
                 if (typeof documento === "string") {
 
                     return {
-
                         nombre: "Documento institucional",
                         ruta: documento
-
                     };
 
                 }
 
                 return {
-
                     nombre:
-
-                        documento?.nombre ||
-                        documento?.titulo ||
+                        documento.nombre ||
                         "Documento institucional",
 
                     ruta:
-
-                        documento?.ruta ||
-                        documento?.archivo ||
-                        documento?.url ||
+                        documento.ruta ||
+                        documento.url ||
                         ""
-
                 };
 
-            })
-
-            .filter(documento => rutaSegura(documento.ruta)),
+            }).filter(documento =>
+                rutaSegura(documento.ruta)
+            ),
 
         actualizacion:
-
-            registro.actualizacion ||
-            ""
+            convenio.actualizacion || ""
 
     };
-
-}
-
-/* ==========================================
-   FECHAS Y VIGENCIAS
-========================================== */
-
-function convertirFecha(valor) {
-
-    if (!valor) return null;
-
-    const texto = String(valor).trim();
-
-    let partes;
-
-    if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
-
-        partes = texto.split("-").map(Number);
-
-    } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(texto)) {
-
-        const [dia, mes, anio] = texto.split("/").map(Number);
-
-        partes = [anio, mes, dia];
-
-    } else {
-
-        return null;
-
-    }
-
-    const [anio, mes, dia] = partes;
-
-    const fecha = new Date(anio, mes - 1, dia);
-
-    if (
-        fecha.getFullYear() !== anio ||
-        fecha.getMonth() !== mes - 1 ||
-        fecha.getDate() !== dia
-    ) {
-
-        return null;
-
-    }
-
-    return fecha;
-
-}
-
-function formatearFecha(valor) {
-
-    const fecha = convertirFecha(valor);
-
-    if (!fecha) {
-
-        return "Sin confirmar";
-
-    }
-
-    return fecha.toLocaleDateString("es-MX", {
-
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-
-    });
-
-}
-
-function obtenerEstado(convenio) {
-
-    const hoy = new Date();
-
-    hoy.setHours(0, 0, 0, 0);
-
-    const inicio = convertirFecha(convenio.fechaInicio);
-
-    const fin = convertirFecha(convenio.fechaFin);
-
-    if (inicio && fin && inicio > fin) {
-
-        return "sin-vigencia";
-
-    }
-
-    if (inicio && inicio > hoy) {
-
-        return "pendiente";
-
-    }
-
-    if (!fin) {
-
-        return "sin-vigencia";
-
-    }
-
-    const dias = Math.round(
-
-        (fin.getTime() - hoy.getTime()) / 86400000
-
-    );
-
-    if (dias < 0) {
-
-        return "vencido";
-
-    }
-
-    if (dias <= CONFIG.diasPorVencer) {
-
-        return "por-vencer";
-
-    }
-
-    return "vigente";
-
-}
-
-function generarEstado(convenio) {
-
-    const estado = obtenerEstado(convenio);
-
-    return `
-        <span class="estado ${estado}">
-            ${escapar(ESTADOS[estado])}
-        </span>
-    `;
 
 }
 
@@ -756,59 +417,297 @@ function actualizarPortal() {
 }
 
 /* ==========================================
+   NAVEGACIÓN PRINCIPAL
+========================================== */
+
+function configurarNavegacion() {
+
+    $$(".menu-item").forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            cambiarSeccion(
+                boton.dataset.seccion
+            );
+
+        });
+
+    });
+
+    $$("[data-ir]").forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            cambiarSeccion(
+                boton.dataset.ir
+            );
+
+        });
+
+    });
+
+    elemento("btn-menu")
+        ?.addEventListener("click", () => {
+
+            const sidebar = elemento("sidebar");
+
+            const abierto =
+                sidebar.classList.toggle("abierto");
+
+            elemento("btn-menu")
+                .setAttribute(
+                    "aria-expanded",
+                    String(abierto)
+                );
+
+        });
+
+}
+
+function cambiarSeccion(seccion) {
+
+    if (seccion === "inicio") {
+        seccion = "dashboard";
+    }
+
+    const destino = elemento(seccion);
+
+    if (!destino) return;
+
+    $$(".seccion").forEach(item => {
+
+        item.classList.remove("activo");
+
+        item.hidden = true;
+
+    });
+
+    destino.hidden = false;
+
+    destino.classList.add("activo");
+
+    $$(".menu-item").forEach(boton => {
+
+        boton.classList.toggle(
+            "activo",
+            boton.dataset.seccion === seccion
+        );
+
+    });
+
+    const titulos = {
+
+        dashboard: "Inicio",
+
+        convenios: "Convenios",
+
+        documentos: "Documentos",
+
+        contacto: "Contacto"
+
+    };
+
+    escribir(
+        "titulo-pagina",
+        titulos[seccion] || "Inicio"
+    );
+
+    elemento("sidebar")
+        ?.classList.remove("abierto");
+
+    elemento("btn-menu")
+        ?.setAttribute("aria-expanded", "false");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* ==========================================
+   MANEJO DE FECHAS
+========================================== */
+
+function convertirFecha(valor) {
+
+    if (!valor) return null;
+
+    let anio;
+    let mes;
+    let dia;
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+
+        [anio, mes, dia] =
+            valor.split("-").map(Number);
+
+    } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(valor)) {
+
+        [dia, mes, anio] =
+            valor.split("/").map(Number);
+
+    } else {
+
+        return null;
+
+    }
+
+    const fecha = new Date(
+        anio,
+        mes - 1,
+        dia
+    );
+
+    if (
+        fecha.getFullYear() !== anio ||
+        fecha.getMonth() !== mes - 1 ||
+        fecha.getDate() !== dia
+    ) {
+
+        return null;
+
+    }
+
+    return fecha;
+
+}
+
+function formatearFecha(valor) {
+
+    const fecha = convertirFecha(valor);
+
+    if (!fecha) {
+        return "Sin confirmar";
+    }
+
+    return fecha.toLocaleDateString(
+        "es-MX",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+}
+
+/* ==========================================
+   CALCULAR VIGENCIA AUTOMÁTICAMENTE
+========================================== */
+
+function obtenerEstado(convenio) {
+
+    const hoy = new Date();
+
+    hoy.setHours(0, 0, 0, 0);
+
+    const inicio =
+        convertirFecha(convenio.fechaInicio);
+
+    const fin =
+        convertirFecha(convenio.fechaFin);
+
+    if (inicio && inicio > hoy) {
+
+        return {
+            clase: "pendiente",
+            texto: "Pendiente de iniciar"
+        };
+
+    }
+
+    if (!fin) {
+
+        return {
+            clase: "sin-vigencia",
+            texto: "Vigencia sin confirmar"
+        };
+
+    }
+
+    const fechaHoyUTC = Date.UTC(
+        hoy.getFullYear(),
+        hoy.getMonth(),
+        hoy.getDate()
+    );
+
+    const fechaFinUTC = Date.UTC(
+        fin.getFullYear(),
+        fin.getMonth(),
+        fin.getDate()
+    );
+
+    const dias =
+        (fechaFinUTC - fechaHoyUTC) /
+        86400000;
+
+    if (dias < 0) {
+
+        return {
+            clase: "vencido",
+            texto: "Vencido"
+        };
+
+    }
+
+    if (dias <= CONFIG.diasPorVencer) {
+
+        return {
+            clase: "por-vencer",
+            texto: "Por vencer"
+        };
+
+    }
+
+    return {
+        clase: "vigente",
+        texto: "Vigente"
+    };
+
+}
+
+/* ==========================================
    INDICADORES GENERALES
 ========================================== */
 
 function actualizarIndicadores() {
 
-    escribir("total-convenios", convenios.length);
+    const estados = convenios.map(
+        convenio => obtenerEstado(convenio).clase
+    );
 
     escribir(
+        "total-convenios",
+        convenios.length
+    );
 
+    escribir(
         "total-vigentes",
-
-        convenios.filter(convenio =>
-
-            obtenerEstado(convenio) === "vigente"
-
+        estados.filter(
+            estado => estado === "vigente"
         ).length
-
     );
 
     escribir(
-
         "total-por-vencer",
-
-        convenios.filter(convenio =>
-
-            obtenerEstado(convenio) === "por-vencer"
-
+        estados.filter(
+            estado => estado === "por-vencer"
         ).length
-
     );
 
     escribir(
-
         "total-vencidos",
-
-        convenios.filter(convenio =>
-
-            obtenerEstado(convenio) === "vencido"
-
+        estados.filter(
+            estado => estado === "vencido"
         ).length
-
     );
 
     escribir(
-
         "total-pendientes",
-
-        convenios.filter(convenio =>
-
-            obtenerEstado(convenio) === "pendiente"
-
+        estados.filter(
+            estado => estado === "pendiente"
         ).length
-
     );
 
 }
@@ -821,30 +720,35 @@ function actualizarCategorias() {
 
     const categorias = {
 
-        "academicos": "cantidad-academicos",
+        "academicos":
+            "cantidad-academicos",
 
-        "beneficios": "cantidad-beneficios",
+        "beneficios":
+            "cantidad-beneficios",
 
-        "empresarial": "cantidad-empresarial",
+        "empresarial":
+            "cantidad-empresarial",
 
-        "academico-intercambio": "cantidad-intercambio",
+        "academico-intercambio":
+            "cantidad-intercambio",
 
-        "bolsa-de-trabajo": "cantidad-bolsa",
+        "bolsa-de-trabajo":
+            "cantidad-bolsa",
 
-        "practicas-profesionales": "cantidad-practicas",
+        "practicas-profesionales":
+            "cantidad-practicas",
 
-        "servicio-social": "cantidad-servicio"
+        "servicio-social":
+            "cantidad-servicio"
 
     };
 
     Object.entries(categorias)
-
         .forEach(([categoria, id]) => {
 
             const cantidad = convenios.filter(
-
-                convenio => convenio.categoria === categoria
-
+                convenio =>
+                    clave(convenio.categoria) === categoria
             ).length;
 
             escribir(id, cantidad);
@@ -854,7 +758,138 @@ function actualizarCategorias() {
 }
 
 /* ==========================================
-   LOGOTIPOS INSTITUCIONALES
+   BUSCADOR Y FILTROS
+========================================== */
+
+function configurarFiltros() {
+
+    [
+        "buscar-convenio",
+        "filtro-categoria",
+        "filtro-estado"
+    ].forEach(id => {
+
+        const control = elemento(id);
+
+        if (!control) return;
+
+        control.addEventListener(
+
+            control.tagName === "SELECT"
+                ? "change"
+                : "input",
+
+            () => {
+
+                paginaActual = 1;
+
+                mostrarConvenios();
+
+            }
+
+        );
+
+    });
+
+    elemento("limpiar-filtros")
+        ?.addEventListener("click", () => {
+
+            elemento("buscar-convenio").value = "";
+
+            elemento("filtro-categoria").value = "todos";
+
+            elemento("filtro-estado").value = "todos";
+
+            paginaActual = 1;
+
+            mostrarConvenios();
+
+        });
+
+    $$("[data-categoria]").forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            elemento("buscar-convenio").value = "";
+
+            elemento("filtro-estado").value = "todos";
+
+            elemento("filtro-categoria").value =
+                boton.dataset.categoria;
+
+            paginaActual = 1;
+
+            cambiarSeccion("convenios");
+
+            mostrarConvenios();
+
+        });
+
+    });
+
+    elemento("buscar-documento")
+        ?.addEventListener(
+            "input",
+            mostrarDocumentos
+        );
+
+}
+
+function obtenerConveniosFiltrados() {
+
+    const busqueda = normalizar(
+        elemento("buscar-convenio")?.value || ""
+    );
+
+    const categoria =
+        elemento("filtro-categoria")?.value || "todos";
+
+    const estado =
+        elemento("filtro-estado")?.value || "todos";
+
+    return convenios.filter(convenio => {
+
+        const texto = normalizar(
+
+            convenio.institucion + " " +
+
+            convenio.siglas + " " +
+
+            convenio.titulo + " " +
+
+            convenio.descripcion + " " +
+
+            convenio.categoria
+
+        );
+
+        const coincideBusqueda =
+            texto.includes(busqueda);
+
+        const coincideCategoria =
+            categoria === "todos" ||
+            clave(convenio.categoria) === categoria;
+
+        const coincideEstado =
+            estado === "todos" ||
+            obtenerEstado(convenio).clase === estado;
+
+        return (
+
+            coincideBusqueda &&
+
+            coincideCategoria &&
+
+            coincideEstado
+
+        );
+
+    });
+
+}
+
+/* ==========================================
+   GENERAR LOGOTIPOS
 ========================================== */
 
 function generarLogo(convenio) {
@@ -864,26 +899,24 @@ function generarLogo(convenio) {
     if (!ruta) {
 
         return `
-            <i class="fa-solid fa-building-columns"
-               aria-hidden="true">
-            </i>
+            <i class="fa-solid fa-building-columns"></i>
         `;
 
     }
 
     return `
+
         <img
             src="${escapar(ruta)}"
-            alt="Logotipo de ${escapar(convenio.institucion)}"
+            alt="${escapar(convenio.institucion)}"
             loading="lazy"
-            onerror="this.hidden=true;
-                     this.nextElementSibling.hidden=false;"
+            onerror="this.hidden=true;this.nextElementSibling.hidden=false"
         >
 
         <i class="fa-solid fa-building-columns"
-           aria-hidden="true"
            hidden>
         </i>
+
     `;
 
 }
@@ -894,27 +927,29 @@ function generarLogo(convenio) {
 
 function generarTarjeta(convenio) {
 
+    const estado = obtenerEstado(convenio);
+
     const beneficios = convenio.beneficios
-
         .slice(0, 4)
-
         .map(beneficio => `
 
             <div class="beneficio-mini">
 
                 <strong>
-                    ${escapar(beneficio.porcentaje)}
+                    ${escapar(beneficio.porcentaje || "")}
                 </strong>
 
                 <span>
-                    ${escapar(beneficio.titulo)}
+                    ${escapar(
+                        beneficio.titulo ||
+                        beneficio.descripcion ||
+                        beneficio
+                    )}
                 </span>
 
             </div>
 
         `).join("");
-
-    const documento = convenio.documentos[0];
 
     return `
 
@@ -944,10 +979,7 @@ function generarTarjeta(convenio) {
 
                     <span class="categoria-convenio">
 
-                        ${escapar(
-                            CATEGORIAS[convenio.categoria] ||
-                            convenio.categoria
-                        )}
+                        ${escapar(convenio.categoria)}
 
                     </span>
 
@@ -957,7 +989,11 @@ function generarTarjeta(convenio) {
 
             <div class="convenio-estado">
 
-                ${generarEstado(convenio)}
+                <span class="estado ${estado.clase}">
+
+                    ${estado.texto}
+
+                </span>
 
             </div>
 
@@ -971,13 +1007,7 @@ function generarTarjeta(convenio) {
 
                 <div>
 
-                    <small>
-
-                        <i class="fa-solid fa-calendar-check"></i>
-
-                        Inicio
-
-                    </small>
+                    <small>Inicio</small>
 
                     <strong>
 
@@ -989,13 +1019,7 @@ function generarTarjeta(convenio) {
 
                 <div>
 
-                    <small>
-
-                        <i class="fa-solid fa-calendar-xmark"></i>
-
-                        Vencimiento
-
-                    </small>
+                    <small>Vencimiento</small>
 
                     <strong>
 
@@ -1007,15 +1031,11 @@ function generarTarjeta(convenio) {
 
             </div>
 
-            ${beneficios ? `
+            <div class="beneficios-resumen">
 
-                <div class="beneficios-resumen">
+                ${beneficios}
 
-                    ${beneficios}
-
-                </div>
-
-            ` : ""}
+            </div>
 
             <div class="convenio-card-footer">
 
@@ -1030,13 +1050,13 @@ function generarTarjeta(convenio) {
 
                 </button>
 
-                ${documento ? `
+                ${convenio.documentos.length ? `
 
                     <button
                         type="button"
                         class="btn btn-secundario"
-                        data-pdf="${escapar(documento.ruta)}"
-                        data-titulo="${escapar(documento.nombre)}">
+                        data-pdf="${escapar(convenio.id)}"
+                        data-documento="0">
 
                         <i class="fa-solid fa-file-pdf"></i>
 
@@ -1055,46 +1075,39 @@ function generarTarjeta(convenio) {
 }
 
 /* ==========================================
-   CONVENIOS EN INICIO
+   CONVENIOS EN PÁGINA DE INICIO
 ========================================== */
 
 function mostrarConveniosInicio() {
 
-    const contenedor = elemento("convenios-inicio");
+    const contenedor =
+        elemento("convenios-inicio");
 
     if (!contenedor) return;
 
-    const recientes = [...convenios]
+    contenedor.innerHTML = convenios.length
 
-        .sort((a, b) => {
+        ? convenios
+            .slice(0, 6)
+            .map(generarTarjeta)
+            .join("")
 
-            return (
-
-                (convertirFecha(b.actualizacion)?.getTime() || 0) -
-
-                (convertirFecha(a.actualizacion)?.getTime() || 0)
-
-            );
-
-        })
-
-        .slice(0, 6);
-
-    contenedor.innerHTML = recientes.length
-
-        ? recientes.map(generarTarjeta).join("")
-
-        : mensajeVacio("No hay convenios publicados.");
+        : `
+            <div class="sin-resultados">
+                No hay convenios publicados.
+            </div>
+        `;
 
 }
 
 /* ==========================================
-   INSTITUCIONES EN CONVENIO
+   MOSTRAR INSTITUCIONES
 ========================================== */
 
 function mostrarInstituciones() {
 
-    const contenedor = elemento("instituciones-grid");
+    const contenedor =
+        elemento("instituciones-grid");
 
     if (!contenedor) return;
 
@@ -1102,7 +1115,8 @@ function mostrarInstituciones() {
 
     convenios.forEach(convenio => {
 
-        const nombre = normalizar(convenio.institucion);
+        const nombre =
+            normalizar(convenio.institucion);
 
         if (!instituciones.has(nombre)) {
 
@@ -1112,214 +1126,71 @@ function mostrarInstituciones() {
 
     });
 
-    const registros = [...instituciones.values()];
+    contenedor.innerHTML =
+        [...instituciones.values()]
+            .map(convenio => `
 
-    contenedor.innerHTML = registros.length
+                <button
+                    type="button"
+                    class="institucion-card"
+                    data-institucion="${escapar(convenio.institucion)}">
 
-        ? registros.map(convenio => `
+                    <div class="institucion-logo">
 
-            <button
-                type="button"
-                class="institucion-card"
-                data-institucion="${escapar(convenio.institucion)}">
+                        ${generarLogo(convenio)}
 
-                <div class="institucion-logo">
+                    </div>
 
-                    ${generarLogo(convenio)}
+                    <strong>
 
-                </div>
+                        ${escapar(convenio.institucion)}
 
-                <strong>
+                    </strong>
 
-                    ${escapar(convenio.institucion)}
+                    <small>
 
-                </strong>
+                        ${escapar(convenio.siglas)}
 
-                <small>
+                    </small>
 
-                    ${escapar(convenio.siglas)}
+                </button>
 
-                </small>
+            `).join("") ||
 
-            </button>
-
-        `).join("")
-
-        : mensajeVacio("No hay instituciones registradas.");
+        `<div class="sin-resultados">
+            No hay instituciones disponibles.
+        </div>`;
 
 }
 
 /* ==========================================
-   BUSCADOR Y FILTROS
-========================================== */
-
-function configurarFiltros() {
-
-    elemento("buscar-convenio")
-
-        ?.addEventListener("input", reiniciarBusqueda);
-
-    elemento("filtro-categoria")
-
-        ?.addEventListener("change", reiniciarBusqueda);
-
-    elemento("filtro-estado")
-
-        ?.addEventListener("change", reiniciarBusqueda);
-
-    elemento("limpiar-filtros")
-
-        ?.addEventListener("click", limpiarFiltros);
-
-    elemento("buscar-documento")
-
-        ?.addEventListener("input", mostrarDocumentos);
-
-    document.querySelectorAll("[data-categoria]")
-
-        .forEach(boton => {
-
-            boton.addEventListener("click", () => {
-
-                limpiarFiltros();
-
-                elemento("filtro-categoria").value =
-                    boton.dataset.categoria;
-
-                cambiarSeccion("convenios");
-
-                reiniciarBusqueda();
-
-            });
-
-        });
-
-}
-
-function reiniciarBusqueda() {
-
-    paginaActual = 1;
-
-    mostrarConvenios();
-
-}
-
-function limpiarFiltros() {
-
-    elemento("buscar-convenio").value = "";
-
-    elemento("filtro-categoria").value = "todos";
-
-    elemento("filtro-estado").value = "todos";
-
-    reiniciarBusqueda();
-
-}
-
-function obtenerConveniosFiltrados() {
-
-    const busqueda = normalizar(
-
-        elemento("buscar-convenio")?.value || ""
-
-    );
-
-    const categoria =
-
-        elemento("filtro-categoria")?.value || "todos";
-
-    const estado =
-
-        elemento("filtro-estado")?.value || "todos";
-
-    return convenios.filter(convenio => {
-
-        const contenido = normalizar([
-
-            convenio.institucion,
-
-            convenio.siglas,
-
-            convenio.titulo,
-
-            convenio.descripcion,
-
-            CATEGORIAS[convenio.categoria] || convenio.categoria,
-
-            ...convenio.beneficios.map(beneficio =>
-
-                `${beneficio.titulo} ${beneficio.descripcion}`
-
-            )
-
-        ].join(" "));
-
-        const coincideBusqueda =
-
-            contenido.includes(busqueda);
-
-        const coincideCategoria =
-
-            categoria === "todos" ||
-
-            convenio.categoria === categoria;
-
-        const coincideEstado =
-
-            estado === "todos" ||
-
-            obtenerEstado(convenio) === estado;
-
-        return (
-
-            coincideBusqueda &&
-
-            coincideCategoria &&
-
-            coincideEstado
-
-        );
-
-    });
-
-}
-
-/* ==========================================
-   MOSTRAR DIRECTORIO
-   CONTENEDOR CORREGIDO
+   DIRECTORIO DE CONVENIOS
 ========================================== */
 
 function mostrarConvenios() {
 
-    const contenedor = elemento("convenios-grid");
-
-    const tabla = elemento("tabla-convenios");
-
-    const filtrados = obtenerConveniosFiltrados();
+    const filtrados =
+        obtenerConveniosFiltrados();
 
     const totalPaginas = Math.max(
 
         1,
 
         Math.ceil(
-
-            filtrados.length / CONFIG.registrosPorPagina
-
+            filtrados.length /
+            CONFIG.registrosPorPagina
         )
 
     );
 
-    paginaActual = Math.max(
-
-        1,
-
-        Math.min(paginaActual, totalPaginas)
-
+    paginaActual = Math.min(
+        paginaActual,
+        totalPaginas
     );
 
     const inicio =
-
-        (paginaActual - 1) * CONFIG.registrosPorPagina;
+        (paginaActual - 1) *
+        CONFIG.registrosPorPagina;
 
     const registros = filtrados.slice(
 
@@ -1330,26 +1201,32 @@ function mostrarConvenios() {
     );
 
     escribir(
-
         "contador-resultados",
-
         `${filtrados.length} convenio(s) encontrado(s)`
-
     );
 
-    if (contenedor) {
+    const tarjetas =
+        elemento("convenios-grid");
 
-        contenedor.innerHTML = registros.length
+    if (tarjetas) {
+
+        tarjetas.innerHTML = registros.length
 
             ? registros.map(generarTarjeta).join("")
 
-            : mensajeVacio(
+            : `
+                <div class="sin-resultados">
 
-                "No se encontraron convenios con estos filtros."
+                    <i class="fa-solid fa-magnifying-glass"></i>
 
-            );
+                    No se encontraron convenios.
+
+                </div>
+            `;
 
     }
+
+    const tabla = elemento("tabla-convenios");
 
     if (tabla) {
 
@@ -1379,6 +1256,8 @@ function mostrarConvenios() {
 
 function generarFila(convenio) {
 
+    const estado = obtenerEstado(convenio);
+
     return `
 
         <tr>
@@ -1403,10 +1282,7 @@ function generarFila(convenio) {
 
             <td>
 
-                ${escapar(
-                    CATEGORIAS[convenio.categoria] ||
-                    convenio.categoria
-                )}
+                ${escapar(convenio.categoria)}
 
             </td>
 
@@ -1424,7 +1300,11 @@ function generarFila(convenio) {
 
             <td>
 
-                ${generarEstado(convenio)}
+                <span class="estado ${estado.clase}">
+
+                    ${estado.texto}
+
+                </span>
 
             </td>
 
@@ -1450,56 +1330,63 @@ function generarFila(convenio) {
 }
 
 /* ==========================================
-   VISTA DE TARJETAS Y TABLA
+   CAMBIAR VISTA
 ========================================== */
 
 function configurarVista() {
 
-    document.querySelectorAll("[data-vista]")
+    $$("[data-vista]").forEach(boton => {
 
-        .forEach(boton => {
+        boton.addEventListener("click", () => {
 
-            boton.addEventListener("click", () => {
+            vistaActual = boton.dataset.vista;
 
-                vistaActual = boton.dataset.vista;
-
-                aplicarVista();
-
-            });
+            aplicarVista();
 
         });
+
+    });
 
 }
 
 function aplicarVista() {
 
-    const tarjetas = elemento("vista-tarjetas");
+    const tarjetas =
+        elemento("vista-tarjetas");
 
-    const tabla = elemento("vista-tabla");
+    const tabla =
+        elemento("vista-tabla");
 
     if (tarjetas) {
 
-        tarjetas.hidden = vistaActual !== "tarjetas";
+        tarjetas.hidden =
+            vistaActual !== "tarjetas";
 
     }
 
     if (tabla) {
 
-        tabla.hidden = vistaActual !== "tabla";
+        tabla.hidden =
+            vistaActual !== "tabla";
 
     }
 
-    document.querySelectorAll("[data-vista]")
+    $$("[data-vista]").forEach(boton => {
 
-        .forEach(boton => {
+        const activo =
+            boton.dataset.vista === vistaActual;
 
-            const activo = boton.dataset.vista === vistaActual;
+        boton.classList.toggle(
+            "activo",
+            activo
+        );
 
-            boton.classList.toggle("activo", activo);
+        boton.setAttribute(
+            "aria-pressed",
+            String(activo)
+        );
 
-            boton.setAttribute("aria-pressed", String(activo));
-
-        });
+    });
 
 }
 
@@ -1510,7 +1397,6 @@ function aplicarVista() {
 function configurarPaginacion() {
 
     elemento("pagina-anterior")
-
         ?.addEventListener("click", () => {
 
             if (paginaActual > 1) {
@@ -1524,12 +1410,26 @@ function configurarPaginacion() {
         });
 
     elemento("pagina-siguiente")
-
         ?.addEventListener("click", () => {
 
-            paginaActual++;
+            const totalPaginas = Math.max(
 
-            mostrarConvenios();
+                1,
+
+                Math.ceil(
+                    obtenerConveniosFiltrados().length /
+                    CONFIG.registrosPorPagina
+                )
+
+            );
+
+            if (paginaActual < totalPaginas) {
+
+                paginaActual++;
+
+                mostrarConvenios();
+
+            }
 
         });
 
@@ -1546,11 +1446,9 @@ function actualizarPaginacion(totalPaginas) {
     );
 
     elemento("pagina-anterior").disabled =
-
         paginaActual <= 1;
 
     elemento("pagina-siguiente").disabled =
-
         paginaActual >= totalPaginas;
 
 }
@@ -1571,91 +1469,113 @@ function mostrarDocumentos() {
 
     );
 
-    const documentos = convenios.flatMap(convenio =>
+    const documentos = [];
 
-        convenio.documentos.map(documento => ({
+    convenios.forEach(convenio => {
 
-            ...documento,
+        convenio.documentos.forEach(
+            (documento, indice) => {
 
-            convenio
+                documentos.push({
 
-        }))
+                    convenio,
 
+                    documento,
+
+                    indice
+
+                });
+
+            }
+        );
+
+    });
+
+    const filtrados = documentos.filter(item => {
+
+        const texto = normalizar(
+
+            item.documento.nombre + " " +
+
+            item.convenio.institucion + " " +
+
+            item.convenio.siglas
+
+        );
+
+        return texto.includes(busqueda);
+
+    });
+
+    escribir(
+        "total-documentos",
+        filtrados.length
     );
-
-    const filtrados = documentos.filter(documento =>
-
-        normalizar(
-
-            documento.nombre + " " +
-
-            documento.convenio.institucion + " " +
-
-            documento.convenio.siglas
-
-        ).includes(busqueda)
-
-    );
-
-    escribir("total-documentos", filtrados.length);
 
     tabla.innerHTML = filtrados.length
 
-        ? filtrados.map(documento => `
+        ? filtrados.map(item => {
 
-            <tr>
+            const estado =
+                obtenerEstado(item.convenio);
 
-                <td>
+            return `
 
-                    <i class="fa-solid fa-file-pdf"></i>
+                <tr>
 
-                    ${escapar(documento.nombre)}
+                    <td>
 
-                </td>
+                        <i class="fa-solid fa-file-pdf"></i>
 
-                <td>
+                        ${escapar(item.documento.nombre)}
 
-                    ${escapar(documento.convenio.institucion)}
+                    </td>
 
-                </td>
+                    <td>
 
-                <td>
+                        ${escapar(item.convenio.institucion)}
 
-                    ${escapar(
-                        CATEGORIAS[documento.convenio.categoria] ||
-                        documento.convenio.categoria
-                    )}
+                    </td>
 
-                </td>
+                    <td>
 
-                <td>
+                        ${escapar(item.convenio.categoria)}
 
-                    ${generarEstado(documento.convenio)}
+                    </td>
 
-                </td>
+                    <td>
 
-                <td>
+                        <span class="estado ${estado.clase}">
 
-                    <button
-                        type="button"
-                        class="btn btn-primario"
-                        data-pdf="${escapar(documento.ruta)}"
-                        data-titulo="${escapar(documento.nombre)}">
+                            ${estado.texto}
 
-                        <i class="fa-solid fa-eye"></i>
+                        </span>
 
-                        Ver PDF
+                    </td>
 
-                    </button>
+                    <td>
 
-                </td>
+                        <button
+                            type="button"
+                            class="btn btn-primario"
+                            data-pdf="${escapar(item.convenio.id)}"
+                            data-documento="${item.indice}">
 
-            </tr>
+                            <i class="fa-solid fa-eye"></i>
 
-        `).join("")
+                            Visualizar PDF
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("")
 
         : `
-
             <tr>
 
                 <td colspan="5">
@@ -1665,30 +1585,35 @@ function mostrarDocumentos() {
                 </td>
 
             </tr>
-
         `;
 
 }
 
 /* ==========================================
-   VENTANAS EMERGENTES
+   CONFIGURAR VENTANAS EMERGENTES
 ========================================== */
 
 function configurarModales() {
 
     document.addEventListener("click", evento => {
 
-        const consultar = evento.target.closest("[data-consultar]");
+        const consultar =
+            evento.target.closest("[data-consultar]");
 
-        const pdf = evento.target.closest("[data-pdf]");
+        const pdf =
+            evento.target.closest("[data-pdf]");
 
-        const cerrar = evento.target.closest("[data-cerrar]");
+        const cerrar =
+            evento.target.closest("[data-cerrar]");
 
-        const institucion = evento.target.closest("[data-institucion]");
+        const institucion =
+            evento.target.closest("[data-institucion]");
 
         if (consultar) {
 
-            abrirDetalle(consultar.dataset.consultar);
+            abrirDetalle(
+                consultar.dataset.consultar
+            );
 
         }
 
@@ -1698,7 +1623,7 @@ function configurarModales() {
 
                 pdf.dataset.pdf,
 
-                pdf.dataset.titulo
+                Number(pdf.dataset.documento || 0)
 
             );
 
@@ -1706,63 +1631,65 @@ function configurarModales() {
 
         if (cerrar) {
 
-            cerrarModal(cerrar.dataset.cerrar);
+            cerrarModal(
+                cerrar.dataset.cerrar
+            );
 
         }
 
         if (institucion) {
 
-            limpiarFiltros();
-
             elemento("buscar-convenio").value =
-
                 institucion.dataset.institucion;
+
+            elemento("filtro-categoria").value =
+                "todos";
+
+            elemento("filtro-estado").value =
+                "todos";
+
+            paginaActual = 1;
 
             cambiarSeccion("convenios");
 
-            reiniciarBusqueda();
+            mostrarConvenios();
 
         }
 
     });
 
-    document.querySelectorAll("dialog")
+    $$("dialog").forEach(modal => {
 
-        .forEach(modal => {
+        modal.addEventListener("click", evento => {
 
-            modal.addEventListener("click", evento => {
+            if (evento.target !== modal) return;
 
-                if (evento.target !== modal) return;
+            const rect = modal.getBoundingClientRect();
 
-                const rectangulo = modal.getBoundingClientRect();
+            if (
+                evento.clientX < rect.left ||
+                evento.clientX > rect.right ||
+                evento.clientY < rect.top ||
+                evento.clientY > rect.bottom
+            ) {
 
-                const fuera =
+                cerrarModal(modal.id);
 
-                    evento.clientX < rectangulo.left ||
-
-                    evento.clientX > rectangulo.right ||
-
-                    evento.clientY < rectangulo.top ||
-
-                    evento.clientY > rectangulo.bottom;
-
-                if (fuera) {
-
-                    modal.close();
-
-                }
-
-            });
+            }
 
         });
 
-    elemento("modal-documento")
+    });
 
+    elemento("modal-documento")
         ?.addEventListener("close", () => {
 
-            elemento("visor-pdf").src = "about:blank";
+            limpiarVisorPDF();
 
-            elemento("abrir-pdf").removeAttribute("href");
+            elemento("modal-documento")
+                .classList.remove("pdf-fullscreen");
+
+            actualizarIconoPantalla();
 
         });
 
@@ -1772,7 +1699,22 @@ function cerrarModal(id) {
 
     const modal = elemento(id);
 
-    if (modal?.open) {
+    if (!modal) return;
+
+    if (id === "modal-documento") {
+
+        if (document.fullscreenElement === modal) {
+
+            document.exitFullscreen()
+                .catch(console.warn);
+
+        }
+
+        modal.classList.remove("pdf-fullscreen");
+
+    }
+
+    if (modal.open) {
 
         modal.close();
 
@@ -1781,46 +1723,54 @@ function cerrarModal(id) {
 }
 
 /* ==========================================
-   CONSULTA DETALLADA DEL CONVENIO
+   DETALLE DE CONVENIOS
 ========================================== */
 
 function abrirDetalle(id) {
 
     const convenio = convenios.find(
 
-        registro => registro.id === id
+        item => item.id === id
 
     );
 
     if (!convenio) return;
 
-    const modal = elemento("modal-detalle");
+    const estado = obtenerEstado(convenio);
 
-    const contenido = elemento("contenido-detalle");
+    escribir(
 
-    if (!modal || !contenido) return;
+        "titulo-modal-detalles",
+
+        convenio.institucion
+
+    );
 
     const beneficios = convenio.beneficios
-
         .map(beneficio => `
 
             <div class="beneficio-card">
 
-                <strong class="beneficio-porcentaje">
+                <h3>
 
-                    ${escapar(beneficio.porcentaje)}
+                    ${escapar(beneficio.porcentaje || "")}
+
+                </h3>
+
+                <strong>
+
+                    ${escapar(beneficio.titulo || "")}
 
                 </strong>
 
-                <h4>
-
-                    ${escapar(beneficio.titulo)}
-
-                </h4>
-
                 <p>
 
-                    ${escapar(beneficio.descripcion)}
+                    ${escapar(
+                        beneficio.descripcion ||
+                        (typeof beneficio === "string"
+                            ? beneficio
+                            : "")
+                    )}
 
                 </p>
 
@@ -1829,30 +1779,27 @@ function abrirDetalle(id) {
         `).join("");
 
     const requisitos = convenio.requisitos
+        .map(item => `
 
-        .map(requisito => `
-
-            <li>${escapar(requisito)}</li>
+            <li>${escapar(item)}</li>
 
         `).join("");
 
     const renovacion = convenio.renovacion
+        .map(item => `
 
-        .map(texto => `
-
-            <li>${escapar(texto)}</li>
+            <li>${escapar(item)}</li>
 
         `).join("");
 
     const documentos = convenio.documentos
-
-        .map(documento => `
+        .map((documento, indice) => `
 
             <button
                 type="button"
                 class="btn btn-secundario"
-                data-pdf="${escapar(documento.ruta)}"
-                data-titulo="${escapar(documento.nombre)}">
+                data-pdf="${escapar(convenio.id)}"
+                data-documento="${indice}">
 
                 <i class="fa-solid fa-file-pdf"></i>
 
@@ -1862,15 +1809,7 @@ function abrirDetalle(id) {
 
         `).join("");
 
-    escribir(
-
-        "titulo-modal-detalles",
-
-        convenio.titulo
-
-    );
-
-    contenido.innerHTML = `
+    elemento("contenido-detalle").innerHTML = `
 
         <div class="convenio-card-header">
 
@@ -1880,27 +1819,25 @@ function abrirDetalle(id) {
 
             </div>
 
-            <div class="convenio-identidad">
+            <div>
 
                 <h3>
 
-                    ${escapar(convenio.institucion)}
+                    ${escapar(convenio.titulo)}
 
                 </h3>
 
-                <p>
+                <span class="estado ${estado.clase}">
 
-                    ${escapar(convenio.siglas)}
+                    ${estado.texto}
 
-                </p>
-
-                ${generarEstado(convenio)}
+                </span>
 
             </div>
 
         </div>
 
-        <h4>Descripción del convenio</h4>
+        <h4>Descripción</h4>
 
         <p>
 
@@ -1910,37 +1847,25 @@ function abrirDetalle(id) {
 
         <h4>Vigencia</h4>
 
-        <div class="convenio-fechas">
+        <p>
 
-            <div>
+            <strong>Inicio:</strong>
 
-                <small>Fecha de inicio</small>
+            ${formatearFecha(convenio.fechaInicio)}
 
-                <strong>
+        </p>
 
-                    ${formatearFecha(convenio.fechaInicio)}
+        <p>
 
-                </strong>
+            <strong>Vencimiento:</strong>
 
-            </div>
+            ${formatearFecha(convenio.fechaFin)}
 
-            <div>
-
-                <small>Fecha de vencimiento</small>
-
-                <strong>
-
-                    ${formatearFecha(convenio.fechaFin)}
-
-                </strong>
-
-            </div>
-
-        </div>
+        </p>
 
         ${beneficios ? `
 
-            <h4>Beneficios y descuentos</h4>
+            <h4>Beneficios institucionales</h4>
 
             <div class="beneficios-grid">
 
@@ -1954,29 +1879,21 @@ function abrirDetalle(id) {
 
             <h4>Requisitos</h4>
 
-            <ul>
-
-                ${requisitos}
-
-            </ul>
+            <ul>${requisitos}</ul>
 
         ` : ""}
 
         ${renovacion ? `
 
-            <h4>Información sobre renovación</h4>
+            <h4>Renovación</h4>
 
-            <ul>
-
-                ${renovacion}
-
-            </ul>
+            <ul>${renovacion}</ul>
 
         ` : ""}
 
         ${documentos ? `
 
-            <h4>Documentos institucionales</h4>
+            <h4>Documentos disponibles</h4>
 
             <div class="convenio-card-footer">
 
@@ -1988,6 +1905,8 @@ function abrirDetalle(id) {
 
     `;
 
+    const modal = elemento("modal-detalle");
+
     if (!modal.open) {
 
         modal.showModal();
@@ -1997,44 +1916,793 @@ function abrirDetalle(id) {
 }
 
 /* ==========================================
-   VISOR DE DOCUMENTOS PDF
+   CONFIGURACIÓN DEL NUEVO VISOR PDF
 ========================================== */
 
-function abrirPDF(ruta, titulo = "Documento institucional") {
+function configurarVisorPDF() {
 
-    const modal = elemento("modal-documento");
+    if (window.pdfjsLib) {
 
-    const visor = elemento("visor-pdf");
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            CONFIG.pdfWorker;
 
-    const enlace = elemento("abrir-pdf");
+    }
 
-    const url = rutaSegura(ruta);
+    elemento("pdf-anterior")
+        ?.addEventListener("click", () => {
 
-    if (!modal || !visor || !enlace || !url) {
+            cambiarPaginaPDF(
+                pdfPaginaActual - 1
+            );
+
+        });
+
+    elemento("pdf-siguiente")
+        ?.addEventListener("click", () => {
+
+            cambiarPaginaPDF(
+                pdfPaginaActual + 1
+            );
+
+        });
+
+    elemento("pdf-pagina-actual")
+        ?.addEventListener("change", evento => {
+
+            cambiarPaginaPDF(
+                Number(evento.target.value)
+            );
+
+        });
+
+    elemento("pdf-zoom-mas")
+        ?.addEventListener("click", () => {
+
+            cambiarZoomPDF(0.25);
+
+        });
+
+    elemento("pdf-zoom-menos")
+        ?.addEventListener("click", () => {
+
+            cambiarZoomPDF(-0.25);
+
+        });
+
+    elemento("pdf-ajustar")
+        ?.addEventListener(
+            "click",
+            ajustarPDF
+        );
+
+    elemento("pdf-pantalla-completa")
+        ?.addEventListener(
+            "click",
+            pantallaCompletaPDF
+        );
+
+    elemento("pdf-reintentar")
+        ?.addEventListener("click", () => {
+
+            if (pdfRutaActual) {
+
+                cargarPDF(
+                    pdfRutaActual,
+                    pdfNombreActual
+                );
+
+            }
+
+        });
+
+    document.addEventListener(
+        "fullscreenchange",
+        actualizarIconoPantalla
+    );
+
+    window.addEventListener("resize", () => {
+
+        if (
+            pdfDocumento &&
+            elemento("modal-documento").open &&
+            pdfAjusteAutomatico
+        ) {
+
+            ajustarPDF();
+
+        }
+
+    });
+
+}
+
+/* ==========================================
+   ABRIR DOCUMENTO PDF
+========================================== */
+
+function abrirPDF(idConvenio, indice = 0) {
+
+    const convenio = convenios.find(
+
+        item => item.id === idConvenio
+
+    );
+
+    if (!convenio) return;
+
+    const documento =
+        convenio.documentos[indice];
+
+    if (!documento) {
 
         mostrarMensaje(
-
-            "El documento no está disponible.",
-
+            "El convenio no tiene un documento disponible.",
             "error"
-
         );
 
         return;
 
     }
 
-    escribir("titulo-documento", titulo);
+    const ruta = rutaSegura(documento.ruta);
 
-    visor.src = url;
+    if (!ruta) return;
 
-    enlace.href = url;
+    cargarPDF(
+        ruta,
+        documento.nombre
+    );
+
+}
+
+/* ==========================================
+   CARGAR PDF CON PDF.JS
+========================================== */
+
+async function cargarPDF(ruta, nombre) {
+
+    const sesion = ++pdfSesion;
+
+    const tareaAnterior = pdfTareaCarga;
+
+    pdfTareaRender?.cancel();
+
+    pdfTareaRender = null;
+
+    pdfTareaCarga = null;
+
+    pdfDocumento = null;
+
+    pdfRutaActual = ruta;
+
+    pdfNombreActual = nombre;
+
+    pdfPaginaActual = 1;
+
+    pdfTotalPaginas = 0;
+
+    pdfEscala = 1;
+
+    pdfAjusteAutomatico = true;
+
+    escribir(
+        "titulo-documento",
+        nombre
+    );
+
+    escribir(
+        "pdf-total-paginas",
+        "—"
+    );
+
+    escribir(
+        "pdf-zoom-valor",
+        "100%"
+    );
+
+    elemento("pdf-pagina-actual").value = 1;
+
+    elemento("pdf-cargando").hidden = false;
+
+    elemento("pdf-error").hidden = true;
+
+    elemento("pdf-contenedor-pagina").hidden = true;
+
+    actualizarControlesPDF();
+
+    const modal =
+        elemento("modal-documento");
 
     if (!modal.open) {
 
         modal.showModal();
 
     }
+
+    try {
+
+        if (tareaAnterior) {
+
+            await tareaAnterior.destroy()
+                .catch(() => {});
+
+        }
+
+        if (sesion !== pdfSesion) return;
+
+        if (!window.pdfjsLib) {
+
+            throw new Error(
+                "No se pudo cargar la librería PDF.js."
+            );
+
+        }
+
+        pdfTareaCarga =
+            window.pdfjsLib.getDocument({
+
+                url: ruta,
+
+                isEvalSupported: false
+
+            });
+
+        const documento =
+            await pdfTareaCarga.promise;
+
+        if (sesion !== pdfSesion) return;
+
+        pdfDocumento = documento;
+
+        pdfTotalPaginas =
+            documento.numPages;
+
+        escribir(
+            "pdf-total-paginas",
+            pdfTotalPaginas
+        );
+
+        elemento("pdf-pagina-actual").max =
+            pdfTotalPaginas;
+
+        await ajustarPDF();
+
+    } catch (error) {
+
+        if (sesion !== pdfSesion) return;
+
+        console.error(
+            "Error al cargar PDF:",
+            error
+        );
+
+        mostrarErrorPDF(
+
+            "No fue posible abrir el documento. " +
+
+            "Verifica que el archivo exista y que su nombre coincida con el JSON."
+
+        );
+
+    }
+
+}
+
+/* ==========================================
+   RENDERIZAR PÁGINAS DEL PDF
+========================================== */
+
+function renderizarPDF() {
+
+    const sesion = pdfSesion;
+
+    const documento = pdfDocumento;
+
+    const paginaSolicitada = pdfPaginaActual;
+
+    const escalaSolicitada = pdfEscala;
+
+    if (!documento) return Promise.resolve();
+
+    pdfTareaRender?.cancel();
+
+    pdfCola = pdfCola.catch(() => {}).then(async () => {
+
+        if (
+            sesion !== pdfSesion ||
+            documento !== pdfDocumento ||
+            paginaSolicitada !== pdfPaginaActual ||
+            escalaSolicitada !== pdfEscala
+        ) return;
+
+        try {
+
+            const pagina = await documento.getPage(
+                paginaSolicitada
+            );
+
+            if (
+                sesion !== pdfSesion ||
+                paginaSolicitada !== pdfPaginaActual ||
+                escalaSolicitada !== pdfEscala
+            ) return;
+
+            const viewport = pagina.getViewport({
+
+                scale: escalaSolicitada
+
+            });
+
+            const canvas =
+                elemento("pdf-canvas");
+
+            const contexto =
+                canvas.getContext("2d");
+
+            const resolucion = Math.min(
+                window.devicePixelRatio || 1,
+                2
+            );
+
+            canvas.width = Math.ceil(
+
+                viewport.width * resolucion
+
+            );
+
+            canvas.height = Math.ceil(
+
+                viewport.height * resolucion
+
+            );
+
+            canvas.style.width =
+                `${viewport.width}px`;
+
+            canvas.style.height =
+                `${viewport.height}px`;
+
+            const tarea = pagina.render({
+
+                canvasContext: contexto,
+
+                viewport,
+
+                transform: resolucion !== 1
+
+                    ? [
+                        resolucion, 0,
+                        0, resolucion,
+                        0, 0
+                    ]
+
+                    : null
+
+            });
+
+            pdfTareaRender = tarea;
+
+            await tarea.promise;
+
+            if (sesion !== pdfSesion) return;
+
+            elemento("pdf-cargando").hidden = true;
+
+            elemento("pdf-error").hidden = true;
+
+            elemento("pdf-contenedor-pagina").hidden = false;
+
+            actualizarControlesPDF();
+
+        } catch (error) {
+
+            if (
+                error.name === "RenderingCancelledException" ||
+                sesion !== pdfSesion
+            ) return;
+
+            console.error(error);
+
+            mostrarErrorPDF(
+                "No fue posible visualizar esta página."
+            );
+
+        } finally {
+
+            pdfTareaRender = null;
+
+        }
+
+    });
+
+    return pdfCola;
+
+}
+
+/* ==========================================
+   CAMBIAR PÁGINA
+========================================== */
+
+function cambiarPaginaPDF(numero) {
+
+    if (!pdfDocumento) return;
+
+    if (!Number.isFinite(numero)) {
+
+        actualizarControlesPDF();
+
+        return;
+
+    }
+
+    pdfPaginaActual = Math.max(
+
+        1,
+
+        Math.min(
+            Math.trunc(numero),
+            pdfTotalPaginas
+        )
+
+    );
+
+    actualizarControlesPDF();
+
+    elemento("visor-pdf").scrollTop = 0;
+
+    if (pdfAjusteAutomatico) {
+
+        ajustarPDF();
+
+    } else {
+
+        renderizarPDF();
+
+    }
+
+}
+
+/* ==========================================
+   ZOOM DEL DOCUMENTO
+========================================== */
+
+function cambiarZoomPDF(cantidad) {
+
+    if (!pdfDocumento) return;
+
+    pdfAjusteAutomatico = false;
+
+    pdfEscala = Math.max(
+
+        0.25,
+
+        Math.min(
+            3,
+            pdfEscala + cantidad
+        )
+
+    );
+
+    actualizarControlesPDF();
+
+    renderizarPDF();
+
+}
+
+/* ==========================================
+   AJUSTAR PDF AL ANCHO
+========================================== */
+
+async function ajustarPDF() {
+
+    if (!pdfDocumento) return;
+
+    const sesion = pdfSesion;
+
+    const numeroPagina = pdfPaginaActual;
+
+    pdfAjusteAutomatico = true;
+
+    try {
+
+        const pagina =
+            await pdfDocumento.getPage(numeroPagina);
+
+        if (
+            sesion !== pdfSesion ||
+            numeroPagina !== pdfPaginaActual ||
+            !pdfAjusteAutomatico
+        ) return;
+
+        const viewport = pagina.getViewport({
+
+            scale: 1
+
+        });
+
+        const visor = elemento("visor-pdf");
+
+        const estilos = getComputedStyle(visor);
+
+        const espacio =
+
+            parseFloat(estilos.paddingLeft) +
+
+            parseFloat(estilos.paddingRight);
+
+        const anchoDisponible = Math.max(
+
+            100,
+
+            visor.clientWidth - espacio - 20
+
+        );
+
+        pdfEscala = Math.max(
+
+            0.25,
+
+            Math.min(
+                2,
+                anchoDisponible / viewport.width
+            )
+
+        );
+
+        await renderizarPDF();
+
+    } catch (error) {
+
+        if (sesion !== pdfSesion) return;
+
+        console.error(error);
+
+        mostrarErrorPDF(
+            "No fue posible ajustar el documento."
+        );
+
+    }
+
+}
+
+/* ==========================================
+   ACTUALIZAR CONTROLES PDF
+========================================== */
+
+function actualizarControlesPDF() {
+
+    const disponible = Boolean(pdfDocumento);
+
+    const pagina = elemento("pdf-pagina-actual");
+
+    pagina.value = pdfPaginaActual;
+
+    pagina.disabled = !disponible;
+
+    elemento("pdf-anterior").disabled =
+
+        !disponible ||
+
+        pdfPaginaActual <= 1;
+
+    elemento("pdf-siguiente").disabled =
+
+        !disponible ||
+
+        pdfPaginaActual >= pdfTotalPaginas;
+
+    elemento("pdf-zoom-mas").disabled =
+
+        !disponible ||
+
+        pdfEscala >= 3;
+
+    elemento("pdf-zoom-menos").disabled =
+
+        !disponible ||
+
+        pdfEscala <= 0.25;
+
+    elemento("pdf-ajustar").disabled =
+        !disponible;
+
+    escribir(
+
+        "pdf-zoom-valor",
+
+        `${Math.round(pdfEscala * 100)}%`
+
+    );
+
+}
+
+/* ==========================================
+   PANTALLA COMPLETA DEL PDF
+========================================== */
+
+async function pantallaCompletaPDF() {
+
+    const modal =
+        elemento("modal-documento");
+
+    if (!modal.open) return;
+
+    if (document.fullscreenElement === modal) {
+
+        await document.exitFullscreen()
+            .catch(console.warn);
+
+    } else if (
+        modal.classList.contains("pdf-fullscreen")
+    ) {
+
+        modal.classList.remove("pdf-fullscreen");
+
+    } else {
+
+        try {
+
+            if (!modal.requestFullscreen) {
+
+                throw new Error(
+                    "Pantalla completa no disponible"
+                );
+
+            }
+
+            await modal.requestFullscreen();
+
+        } catch {
+
+            // Alternativa para navegadores que
+            // no permiten la pantalla completa nativa.
+
+            modal.classList.add("pdf-fullscreen");
+
+        }
+
+    }
+
+    actualizarIconoPantalla();
+
+    requestAnimationFrame(() => {
+
+        if (pdfAjusteAutomatico) {
+
+            ajustarPDF();
+
+        }
+
+    });
+
+}
+
+function actualizarIconoPantalla() {
+
+    const modal =
+        elemento("modal-documento");
+
+    const icono =
+        elemento("pdf-icono-pantalla");
+
+    const boton =
+        elemento("pdf-pantalla-completa");
+
+    if (!modal || !icono || !boton) return;
+
+    const completa =
+
+        document.fullscreenElement === modal ||
+
+        modal.classList.contains("pdf-fullscreen");
+
+    icono.className = completa
+
+        ? "fa-solid fa-compress"
+
+        : "fa-solid fa-expand";
+
+    boton.title = completa
+
+        ? "Salir de pantalla completa"
+
+        : "Pantalla completa";
+
+    boton.setAttribute(
+        "aria-label",
+        boton.title
+    );
+
+}
+
+/* ==========================================
+   MOSTRAR ERROR DEL PDF
+========================================== */
+
+function mostrarErrorPDF(mensaje) {
+
+    elemento("pdf-cargando").hidden = true;
+
+    elemento("pdf-contenedor-pagina").hidden = true;
+
+    elemento("pdf-error").hidden = false;
+
+    escribir(
+        "pdf-error-mensaje",
+        mensaje
+    );
+
+    [
+
+        "pdf-anterior",
+
+        "pdf-siguiente",
+
+        "pdf-pagina-actual",
+
+        "pdf-zoom-mas",
+
+        "pdf-zoom-menos",
+
+        "pdf-ajustar"
+
+    ].forEach(id => {
+
+        elemento(id).disabled = true;
+
+    });
+
+}
+
+/* ==========================================
+   LIMPIAR VISOR PDF
+========================================== */
+
+function limpiarVisorPDF() {
+
+    pdfSesion++;
+
+    if (pdfTareaRender) {
+
+        pdfTareaRender.cancel();
+
+        pdfTareaRender = null;
+
+    }
+
+    if (pdfTareaCarga) {
+
+        pdfTareaCarga.destroy()
+            .catch(() => {});
+
+        pdfTareaCarga = null;
+
+    }
+
+    pdfDocumento = null;
+
+    pdfPaginaActual = 1;
+
+    pdfTotalPaginas = 0;
+
+    pdfEscala = 1;
+
+    pdfRutaActual = "";
+
+    pdfNombreActual = "";
+
+    const canvas =
+        elemento("pdf-canvas");
+
+    if (canvas) {
+
+        canvas.width = 0;
+
+        canvas.height = 0;
+
+    }
+
+    actualizarControlesPDF();
 
 }
 
@@ -2044,49 +2712,15 @@ function abrirPDF(ruta, titulo = "Documento institucional") {
 
 function mostrarUltimaActualizacion() {
 
-    const fechas = [
+    escribir(
 
-        datosGenerales.ultimaActualizacion,
+        "ultima-actualizacion",
 
-        ...convenios.map(convenio => convenio.actualizacion)
+        formatearFecha(
+            datosGenerales.ultimaActualizacion
+        )
 
-    ]
-
-        .map(convertirFecha)
-
-        .filter(Boolean)
-
-        .sort((a, b) => b - a);
-
-    if (fechas.length) {
-
-        escribir(
-
-            "ultima-actualizacion",
-
-            fechas[0].toLocaleDateString("es-MX", {
-
-                day: "numeric",
-
-                month: "long",
-
-                year: "numeric"
-
-            })
-
-        );
-
-    } else {
-
-        escribir(
-
-            "ultima-actualizacion",
-
-            "Sin confirmar"
-
-        );
-
-    }
+    );
 
 }
 
@@ -2096,19 +2730,27 @@ function mostrarUltimaActualizacion() {
 
 function mostrarContacto() {
 
-    const contenedor = elemento("contacto-institucional");
+    const contenedor =
+        elemento("contacto-institucional");
 
     if (!contenedor) return;
 
     const contacto =
-
-        datosGenerales.contacto ||
-
-        datosGenerales.institucion?.contacto ||
-
-        {};
+        datosGenerales.contacto || {};
 
     const datos = [
+
+        {
+
+            icono: "fa-building-columns",
+
+            titulo: "Área responsable",
+
+            valor:
+                datosGenerales.institucion?.area ||
+                "Vinculación Institucional"
+
+        },
 
         {
 
@@ -2116,7 +2758,7 @@ function mostrarContacto() {
 
             titulo: "Correo electrónico",
 
-            valor: contacto.correo || contacto.email
+            valor: contacto.correo
 
         },
 
@@ -2132,16 +2774,6 @@ function mostrarContacto() {
 
         {
 
-            icono: "fa-location-dot",
-
-            titulo: "Dirección",
-
-            valor: contacto.direccion
-
-        },
-
-        {
-
             icono: "fa-clock",
 
             titulo: "Horario de atención",
@@ -2150,29 +2782,28 @@ function mostrarContacto() {
 
         }
 
-    ].filter(dato => dato.valor);
+    ];
 
-    contenedor.innerHTML = datos.length
+    contenedor.innerHTML = `
 
-        ? `
+        <div class="contacto-grid">
 
-            <div class="contacto-grid">
-
-                ${datos.map(dato => `
+            ${datos.filter(item => item.valor)
+                .map(item => `
 
                     <div class="contacto-item">
 
-                        <i class="fa-solid ${dato.icono}"></i>
+                        <i class="fa-solid ${item.icono}"></i>
 
                         <h4>
 
-                            ${escapar(dato.titulo)}
+                            ${escapar(item.titulo)}
 
                         </h4>
 
                         <p>
 
-                            ${escapar(dato.valor)}
+                            ${escapar(item.valor)}
 
                         </p>
 
@@ -2180,11 +2811,9 @@ function mostrarContacto() {
 
                 `).join("")}
 
-            </div>
+        </div>
 
-        `
-
-        : "";
+    `;
 
 }
 
@@ -2192,49 +2821,19 @@ function mostrarContacto() {
    MENSAJES DEL SISTEMA
 ========================================== */
 
-function mostrarMensaje(texto, tipo = "info") {
+function mostrarMensaje(mensaje, tipo = "info") {
 
-    const mensaje = elemento("mensaje-sistema");
+    const contenedor =
+        elemento("mensaje-sistema");
 
-    if (!mensaje) return;
+    if (!contenedor) return;
 
-    mensaje.textContent = texto;
+    contenedor.textContent = mensaje;
 
-    mensaje.className = `mensaje-sistema ${tipo}`;
+    contenedor.className =
+        `mensaje-sistema ${tipo}`;
 
-    mensaje.hidden = false;
-
-}
-
-function ocultarMensaje() {
-
-    const mensaje = elemento("mensaje-sistema");
-
-    if (mensaje) {
-
-        mensaje.hidden = true;
-
-    }
-
-}
-
-function mensajeVacio(texto) {
-
-    return `
-
-        <div class="sin-resultados">
-
-            <i class="fa-solid fa-folder-open"></i>
-
-            <p>
-
-                ${escapar(texto)}
-
-            </p>
-
-        </div>
-
-    `;
+    contenedor.hidden = false;
 
 }
 

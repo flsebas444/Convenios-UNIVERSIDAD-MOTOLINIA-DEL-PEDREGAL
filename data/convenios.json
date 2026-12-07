@@ -3,14 +3,12 @@
     "institucion": {
         "nombre": "Universidad Motolinía del Pedregal",
         "siglas": "UMP",
-        "area": "Vinculación Institucional",
-        "logo": "./img/logo-ump.jpg"
+        "area": "Vinculación Institucional"
     },
 
     "ultimaActualizacion": "2026-12-07",
 
     "convenios": [
-
         {
             "id": "SEP-2026-001",
 
@@ -18,15 +16,15 @@
 
             "siglas": "SEP",
 
-            "titulo": "Carta Compromiso de Descuento 2026",
+            "titulo": "Carta Compromiso de Descuento",
 
             "categoria": "Beneficios",
 
             "publicado": true,
 
-            "visibilidad": "publico",
-
             "activo": true,
+
+            "visibilidad": "publico",
 
             "logo": "./img/logo-sep.jpeg",
 
@@ -37,66 +35,48 @@
             "fechaFin": "2026-12-31",
 
             "beneficios": [
-
                 {
                     "porcentaje": "50%",
                     "titulo": "Primera inscripción",
                     "descripcion": "Descuento únicamente en la primera inscripción de Licenciaturas y Posgrados, sujeto a las excepciones establecidas en la Carta Compromiso."
                 },
-
                 {
                     "porcentaje": "25%",
                     "titulo": "Beca en colegiaturas",
                     "descripcion": "Para aspirantes con promedio mínimo general de 8.5 en el último nivel académico cursado."
                 },
-
                 {
                     "porcentaje": "20%",
                     "titulo": "Beca en colegiaturas",
                     "descripcion": "Para aspirantes con promedio general de 8.0 a 8.49 en el último nivel académico cursado."
                 },
-
                 {
                     "porcentaje": "20%",
                     "titulo": "Extensión Universitaria y Educación Continua",
                     "descripcion": "Descuento en programas impartidos en las instalaciones de la Universidad, sujeto al cumplimiento de los reglamentos internos."
                 }
-
             ],
 
             "requisitos": [
-
                 "Ser parte del personal de la Secretaría de Educación Pública o familiar en línea directa.",
-
                 "Comprobar el promedio académico correspondiente al beneficio solicitado.",
-
                 "Cumplir con los requisitos establecidos en los reglamentos internos de la Universidad.",
-
                 "El Doctorado en Diseño Interior y la Maestría en Gestión e Innovación Educativa cuentan con un tratamiento personalizado de becas y descuentos."
-
             ],
 
             "renovacion": [
-
-                "Vigencia establecida hasta el 31 de diciembre de 2026.",
-
+                "El convenio actual tiene vigencia hasta el 31 de diciembre de 2026.",
                 "La continuidad de los beneficios para 2027 está sujeta a la confirmación de la renovación."
-
             ],
 
             "documentos": [
-
                 {
-                    "nombre": "Carta Compromiso SEP 2026",
-                    "ruta": "./documentos/convenio-sep.pdf"
+                    "nombre": "Carta Compromiso SEP 2027",
+                    "ruta": "./documentos/Convenio_SEP_2027.pdf"
                 }
-
             ],
 
             "actualizacion": "2026-12-07"
-
         }
-
     ]
-
 }

@@ -1,7 +1,7 @@
 
 /* ==========================================
    PORTAL DE CONVENIOS UMP
-   ESTILOS GENERALES
+   CONFIGURACIÓN GENERAL
 ========================================== */
 
 :root {
@@ -28,11 +28,12 @@
 
     --radio: 14px;
     --sidebar-width: 265px;
+
     --sombra: 0 5px 20px rgba(16, 38, 65, 0.05);
 }
 
 /* ==========================================
-   REINICIO
+   REINICIO GENERAL
 ========================================== */
 
 * {
@@ -86,7 +87,9 @@ dialog:not([open]) {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
     outline: 3px solid #7da6ed;
     outline-offset: 3px;
 }
@@ -140,7 +143,7 @@ a:focus-visible {
     padding: 8px 5px 22px;
 }
 
-/* LOGOTIPO PRINCIPAL UMP */
+/* LOGOTIPO UMP */
 
 .logo-institucional {
     width: 64px;
@@ -351,6 +354,7 @@ a:focus-visible {
 }
 
 @keyframes aparecer {
+
     from {
         opacity: 0;
         transform: translateY(5px);
@@ -360,6 +364,7 @@ a:focus-visible {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
 .encabezado-seccion {
@@ -429,7 +434,7 @@ a:focus-visible {
 }
 
 /* ==========================================
-   INDICADORES
+   INDICADORES GENERALES
 ========================================== */
 
 .estadisticas-grid {
@@ -539,7 +544,7 @@ a:focus-visible {
 }
 
 /* ==========================================
-   BOTONES
+   BOTONES GENERALES
 ========================================== */
 
 .btn {
@@ -578,7 +583,7 @@ a:focus-visible {
 }
 
 /* ==========================================
-   CATEGORÍAS
+   CATEGORÍAS DE CONVENIOS
 ========================================== */
 
 .reportes-grid {
@@ -748,7 +753,6 @@ select:focus {
 
 /* ==========================================
    CONTENEDORES DE CONVENIOS
-   CORRECCIÓN DE TARJETAS COMPRIMIDAS
 ========================================== */
 
 #vista-tarjetas,
@@ -805,7 +809,7 @@ select:focus {
 }
 
 /* ==========================================
-   LOGOTIPOS DE EMPRESAS E INSTITUCIONES
+   LOGOTIPOS INSTITUCIONALES
 ========================================== */
 
 .convenio-logo {
@@ -865,7 +869,7 @@ select:focus {
 }
 
 /* ==========================================
-   ESTADOS DE LOS CONVENIOS
+   ESTADOS DE VIGENCIA
 ========================================== */
 
 .convenio-estado {
@@ -916,7 +920,7 @@ select:focus {
 }
 
 /* ==========================================
-   DESCRIPCIÓN
+   DESCRIPCIÓN Y FECHAS
 ========================================== */
 
 .convenio-descripcion {
@@ -928,10 +932,6 @@ select:focus {
     overflow-wrap: break-word;
     word-break: normal;
 }
-
-/* ==========================================
-   FECHAS
-========================================== */
 
 .convenio-fechas {
     display: grid;
@@ -1126,7 +1126,7 @@ select:focus {
 }
 
 /* ==========================================
-   PAGINACIÓN
+   PAGINACIÓN DEL DIRECTORIO
 ========================================== */
 
 .paginacion {
@@ -1144,7 +1144,7 @@ select:focus {
 }
 
 /* ==========================================
-   DOCUMENTOS
+   DOCUMENTOS INSTITUCIONALES
 ========================================== */
 
 .contador-documentos {
@@ -1169,6 +1169,27 @@ select:focus {
     background: var(--azul-claro);
     color: var(--azul);
     border: 1px solid #d6e3fa;
+}
+
+.aviso-info > i {
+    font-size: 20px;
+    margin-top: 3px;
+}
+
+.aviso-info strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.aviso-info p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tabla-convenios td > .fa-file-pdf {
+    color: var(--rojo);
+    margin-right: 6px;
+    font-size: 16px;
 }
 
 /* ==========================================
@@ -1225,6 +1246,8 @@ select:focus {
 
 .contacto-item i {
     color: var(--azul);
+    font-size: 20px;
+    margin-bottom: 8px;
 }
 
 /* ==========================================
@@ -1281,6 +1304,7 @@ dialog::backdrop {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: 0.2s ease;
 }
 
 .btn-cerrar:hover {
@@ -1347,26 +1371,332 @@ dialog::backdrop {
 }
 
 /* ==========================================
-   VISOR PDF
+   NUEVO VISOR PDF PERSONALIZADO
 ========================================== */
 
 dialog.modal-pdf {
-    width: min(1100px, 96vw);
+    width: min(1200px, 96vw);
     max-width: 96vw;
+    height: 92vh;
+    max-height: 92vh;
+    overflow: hidden;
+    border-radius: 16px;
 }
+
+dialog.modal-pdf[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-pdf .modal-header {
+    flex-shrink: 0;
+    background: var(--blanco);
+    padding: 17px 23px;
+}
+
+/* IDENTIDAD DEL DOCUMENTO */
+
+.pdf-identidad {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pdf-identidad > div:last-child {
+    min-width: 0;
+}
+
+.pdf-identidad h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+.pdf-identidad small {
+    font-size: 11px;
+    color: var(--texto-secundario);
+}
+
+.pdf-icono {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    background: var(--rojo-claro);
+    color: var(--rojo);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+/* ==========================================
+   BARRA DE HERRAMIENTAS DEL PDF
+========================================== */
+
+.pdf-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 12px 20px;
+    background: var(--azul-marino);
+    color: var(--blanco);
+    flex-shrink: 0;
+    border-bottom: 1px solid #263c56;
+}
+
+.pdf-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pdf-btn {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--blanco);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.pdf-btn:hover:not(:disabled) {
+    background: var(--azul);
+    border-color: #648ad0;
+}
+
+.pdf-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.pdf-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pdf-separador {
+    width: 1px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* ==========================================
+   PAGINACIÓN DEL PDF
+========================================== */
+
+.pdf-paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.pdf-paginacion input {
+    width: 50px;
+    height: 33px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--blanco);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.pdf-paginacion input::-webkit-inner-spin-button,
+.pdf-paginacion input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.pdf-paginacion input:focus {
+    border-color: #8ab4ff;
+}
+
+#pdf-total-paginas {
+    min-width: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ==========================================
+   CONTROL DE ZOOM
+========================================== */
+
+.pdf-zoom-valor {
+    min-width: 50px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   ÁREA DE VISUALIZACIÓN DEL PDF
+========================================== */
 
 .visor-pdf {
+    position: relative;
+    flex: 1 1 auto;
     width: 100%;
-    height: 65vh;
-    background: #e5e7eb;
+    min-width: 0;
+    min-height: 0;
+    background: #dce1e8;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 25px;
 }
 
-.visor-pdf iframe,
-#visor-pdf {
-    width: 100%;
-    height: 100%;
-    border: none;
+/* CONTENEDOR DE LA PÁGINA */
+
+.pdf-contenedor-pagina {
+    width: max-content;
+    min-width: 100%;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* PÁGINA DIBUJADA POR PDF.JS */
+
+#pdf-canvas {
     display: block;
+    flex-shrink: 0;
+    background: var(--blanco);
+    max-width: none;
+    border: none;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================
+   MENSAJE DE CARGA DEL PDF
+========================================== */
+
+.pdf-cargando {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: var(--azul-marino);
+    text-align: center;
+    padding: 30px;
+}
+
+.pdf-cargando i {
+    font-size: 38px;
+    color: var(--azul);
+}
+
+.pdf-cargando p {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   MENSAJE DE ERROR DEL PDF
+========================================== */
+
+.pdf-error {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 30px;
+}
+
+.pdf-error > i {
+    font-size: 45px;
+    color: var(--rojo);
+    margin-bottom: 8px;
+}
+
+.pdf-error h3 {
+    font-size: 20px;
+    color: var(--texto);
+}
+
+.pdf-error p {
+    max-width: 500px;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.pdf-error .btn {
+    margin-top: 10px;
+}
+
+/* ==========================================
+   PIE DEL VISOR PDF
+========================================== */
+
+.pdf-footer {
+    background: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-shrink: 0;
+    padding: 13px 23px;
+}
+
+.pdf-aviso-consulta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.pdf-aviso-consulta i {
+    color: var(--azul);
+    font-size: 14px;
+}
+
+/* ==========================================
+   VISOR EN PANTALLA COMPLETA
+========================================== */
+
+dialog.modal-pdf:fullscreen,
+dialog.modal-pdf.pantalla-completa,
+dialog.modal-pdf.pdf-fullscreen {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+}
+
+dialog.modal-pdf:fullscreen .visor-pdf,
+dialog.modal-pdf.pantalla-completa .visor-pdf,
+dialog.modal-pdf.pdf-fullscreen .visor-pdf {
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
 /* ==========================================
@@ -1406,6 +1736,13 @@ dialog.modal-pdf {
 .cargando i {
     color: var(--azul);
     margin-right: 6px;
+}
+
+.sin-resultados i {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #9babc0;
 }
 
 /* ==========================================
@@ -1458,6 +1795,21 @@ dialog.modal-pdf {
 
 ::-webkit-scrollbar-thumb {
     background: #bac6d6;
+    border-radius: 10px;
+}
+
+.visor-pdf::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.visor-pdf::-webkit-scrollbar-track {
+    background: #d0d6df;
+}
+
+.visor-pdf::-webkit-scrollbar-thumb {
+    background: #8e9caf;
+    border: 2px solid #d0d6df;
     border-radius: 10px;
 }
 
@@ -1521,7 +1873,7 @@ dialog.modal-pdf {
 }
 
 /* ==========================================
-   TELÉFONOS CELULARES
+   DISEÑO PARA CELULARES
 ========================================== */
 
 @media (max-width: 768px) {
@@ -1625,7 +1977,73 @@ dialog.modal-pdf {
         flex-wrap: wrap;
     }
 
+    /* VISOR PDF PARA CELULARES */
+
+    dialog.modal-pdf {
+        width: 98vw;
+        max-width: 98vw;
+        height: 94vh;
+        height: 94dvh;
+        max-height: 94dvh;
+        border-radius: 12px;
+    }
+
+    .modal-pdf .modal-header {
+        padding: 12px 15px;
+    }
+
+    .pdf-identidad h2 {
+        font-size: 14px;
+    }
+
+    .pdf-identidad small {
+        font-size: 10px;
+    }
+
+    .pdf-icono {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 19px;
+    }
+
+    .pdf-toolbar {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .pdf-controles {
+        gap: 5px;
+    }
+
+    .pdf-btn {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        font-size: 12px;
+    }
+
+    .pdf-separador {
+        display: none;
+    }
+
+    .visor-pdf {
+        padding: 12px;
+    }
+
+    .pdf-footer {
+        padding: 12px;
+    }
+
+    .pdf-aviso-consulta {
+        font-size: 10px;
+    }
+
 }
+
+/* ==========================================
+   PANTALLAS PEQUEÑAS
+========================================== */
 
 @media (max-width: 480px) {
 
@@ -1648,7 +2066,10 @@ dialog.modal-pdf {
     }
 
     .beneficios-resumen {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
     }
 
     .beneficio-mini {
@@ -1656,7 +2077,10 @@ dialog.modal-pdf {
     }
 
     .instituciones-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
     }
 
     .institucion-logo {
@@ -1681,9 +2105,66 @@ dialog.modal-pdf {
         justify-content: center;
     }
 
+    .pdf-toolbar {
+        gap: 8px;
+    }
+
+    .pdf-paginacion {
+        gap: 5px;
+        font-size: 11px;
+    }
+
+    .pdf-paginacion input {
+        width: 38px;
+    }
+
+    .pdf-footer {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .pdf-footer .btn {
+        width: 100%;
+    }
+
+    .pdf-aviso-consulta {
+        justify-content: center;
+    }
+
 }
 
 /* ==========================================
+   IMPRESIÓN
+   OCULTAR EL VISOR EN LA IMPRESIÓN NORMAL
+   NO CONSTITUYE PROTECCIÓN DEL ARCHIVO
+========================================== */
+
+@media print {
+
+    #modal-documento,
+    #modal-documento::backdrop,
+    #pdf-canvas {
+        display: none !important;
+    }
+
+    .sidebar,
+    .barra-superior,
+    .selector-vista,
+    .btn,
+    .filtros,
+    .paginacion {
+        display: none !important;
+    }
+
+    .contenido-principal {
+        width: 100%;
+        margin: 0;
+    }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
    REDUCCIÓN DE ANIMACIONES
 ========================================== */
 
@@ -1698,3 +2179,8 @@ dialog.modal-pdf {
     }
 
 }
+
+/* ==========================================
+   FIN DEL CSS
+   UNIVERSIDAD MOTOLINÍA DEL PEDREGAL
+========================================== */
