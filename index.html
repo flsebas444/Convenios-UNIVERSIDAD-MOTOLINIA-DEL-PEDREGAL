@@ -41,6 +41,15 @@
 
     <script src="./script.js" defer></script>
 
+    <style>
+
+        [hidden],
+        dialog:not([open]) {
+            display: none !important;
+        }
+
+    </style>
+
 </head>
 
 <body>
@@ -55,10 +64,12 @@
 
             <div class="sidebar-header">
 
+                <!-- LOGOTIPO UMP ACTUALIZADO -->
+
                 <div class="logo-institucional">
 
                     <img
-                        src="./img/logo-ump.png"
+                        src="./img/logo-ump.jpg"
                         alt="Logotipo Universidad Motolinía del Pedregal"
                         onerror="this.hidden=true; this.nextElementSibling.hidden=false"
                     >
@@ -94,8 +105,7 @@
 
                 <button type="button"
                         class="menu-item activo"
-                        data-seccion="dashboard"
-                        aria-current="page">
+                        data-seccion="dashboard">
 
                     <i class="fa-solid fa-house"></i>
 
@@ -171,10 +181,9 @@
 
                     <button type="button"
                             class="btn-menu"
-                            id="toggle-sidebar"
+                            id="btn-menu"
                             aria-label="Abrir menú"
-                            aria-controls="sidebar"
-                            aria-expanded="false">
+                            aria-controls="sidebar">
 
                         <i class="fa-solid fa-bars"></i>
 
@@ -380,7 +389,7 @@
 
                     </article>
 
-                    <!-- NUEVO: PENDIENTES DE INICIAR -->
+                    <!-- PENDIENTES DE INICIAR -->
 
                     <article class="tarjeta-estadistica pendiente">
 
@@ -437,9 +446,7 @@
 
                             <span>Académicos</span>
 
-                            <small id="cantidad-academicos">
-                                —
-                            </small>
+                            <small id="cantidad-academicos">—</small>
 
                         </button>
 
@@ -453,9 +460,7 @@
 
                             <span>Beneficios</span>
 
-                            <small id="cantidad-beneficios">
-                                —
-                            </small>
+                            <small id="cantidad-beneficios">—</small>
 
                         </button>
 
@@ -469,9 +474,7 @@
 
                             <span>Empresarial</span>
 
-                            <small id="cantidad-empresarial">
-                                —
-                            </small>
+                            <small id="cantidad-empresarial">—</small>
 
                         </button>
 
@@ -479,15 +482,13 @@
 
                         <button type="button"
                                 class="btn btn-secundario"
-                                data-categoria="intercambio">
+                                data-categoria="academico-intercambio">
 
                             <i class="fa-solid fa-globe"></i>
 
                             <span>Académico / Intercambio</span>
 
-                            <small id="cantidad-intercambio">
-                                —
-                            </small>
+                            <small id="cantidad-intercambio">—</small>
 
                         </button>
 
@@ -495,15 +496,13 @@
 
                         <button type="button"
                                 class="btn btn-secundario"
-                                data-categoria="bolsa">
+                                data-categoria="bolsa-de-trabajo">
 
                             <i class="fa-solid fa-briefcase"></i>
 
                             <span>Bolsa de trabajo</span>
 
-                            <small id="cantidad-bolsa">
-                                —
-                            </small>
+                            <small id="cantidad-bolsa">—</small>
 
                         </button>
 
@@ -511,15 +510,13 @@
 
                         <button type="button"
                                 class="btn btn-secundario"
-                                data-categoria="practicas">
+                                data-categoria="practicas-profesionales">
 
                             <i class="fa-solid fa-user-graduate"></i>
 
                             <span>Prácticas profesionales</span>
 
-                            <small id="cantidad-practicas">
-                                —
-                            </small>
+                            <small id="cantidad-practicas">—</small>
 
                         </button>
 
@@ -527,15 +524,13 @@
 
                         <button type="button"
                                 class="btn btn-secundario"
-                                data-categoria="servicio">
+                                data-categoria="servicio-social">
 
                             <i class="fa-solid fa-hands-helping"></i>
 
                             <span>Servicio social</span>
 
-                            <small id="cantidad-servicio">
-                                —
-                            </small>
+                            <small id="cantidad-servicio">—</small>
 
                         </button>
 
@@ -544,8 +539,7 @@
                 </article>
 
                 <!-- =====================================
-                     NUEVO: CONVENIOS PUBLICADOS
-                     VISIBLES DESDE EL INICIO
+                     CONVENIOS PUBLICADOS
                 ====================================== -->
 
                 <article class="panel panel-convenios-inicio">
@@ -583,8 +577,6 @@
 
                     </div>
 
-                    <!-- TARJETAS GENERADAS DESDE JSON -->
-
                     <div class="convenios-grid"
                          id="convenios-inicio"
                          aria-live="polite">
@@ -602,7 +594,7 @@
                 </article>
 
                 <!-- =====================================
-                     NUEVO: INSTITUCIONES EN CONVENIO
+                     INSTITUCIONES EN CONVENIO
                 ====================================== -->
 
                 <article class="panel">
@@ -631,7 +623,7 @@
                     <!-- LOGOTIPOS GENERADOS DESDE JSON -->
 
                     <div class="instituciones-grid"
-                         id="instituciones-inicio"
+                         id="instituciones-grid"
                          aria-live="polite">
 
                         <div class="cargando">
@@ -644,7 +636,7 @@
 
                 </article>
 
-                <!-- INFORMACIÓN DE ACTUALIZACIÓN -->
+                <!-- ÚLTIMA ACTUALIZACIÓN -->
 
                 <div class="actualizacion-informacion">
 
@@ -654,11 +646,7 @@
 
                         Última actualización:
 
-                        <strong id="ultima-actualizacion">
-
-                            —
-
-                        </strong>
+                        <strong id="ultima-actualizacion">—</strong>
 
                     </span>
 
@@ -725,51 +713,35 @@
                             <select id="filtro-categoria">
 
                                 <option value="todos">
-
                                     Todas las categorías
-
                                 </option>
 
                                 <option value="academicos">
-
                                     Académicos
-
                                 </option>
 
                                 <option value="beneficios">
-
                                     Beneficios
-
                                 </option>
 
                                 <option value="empresarial">
-
                                     Empresarial
-
                                 </option>
 
-                                <option value="intercambio">
-
+                                <option value="academico-intercambio">
                                     Académico / Intercambio
-
                                 </option>
 
-                                <option value="bolsa">
-
+                                <option value="bolsa-de-trabajo">
                                     Bolsa de trabajo
-
                                 </option>
 
-                                <option value="practicas">
-
+                                <option value="practicas-profesionales">
                                     Prácticas profesionales
-
                                 </option>
 
-                                <option value="servicio">
-
+                                <option value="servicio-social">
                                     Servicio social
-
                                 </option>
 
                             </select>
@@ -789,39 +761,27 @@
                             <select id="filtro-estado">
 
                                 <option value="todos">
-
                                     Todos los estados
-
                                 </option>
 
                                 <option value="vigente">
-
                                     Vigentes
-
                                 </option>
 
                                 <option value="por-vencer">
-
                                     Por vencer
-
                                 </option>
 
                                 <option value="vencido">
-
                                     Vencidos
-
                                 </option>
 
                                 <option value="pendiente">
-
                                     Pendientes de iniciar
-
                                 </option>
 
                                 <option value="sin-vigencia">
-
-                                    Sin vigencia definida
-
+                                    Vigencia sin confirmar
                                 </option>
 
                             </select>
@@ -836,45 +796,51 @@
 
                             <i class="fa-solid fa-filter-circle-xmark"></i>
 
-                            Limpiar
+                            Limpiar filtros
 
                         </button>
 
                     </div>
 
-                    <!-- CONTADOR Y MODOS DE VISUALIZACIÓN -->
+                    <!-- =====================================
+                         RESULTADOS Y SELECTOR DE VISTA
+                    ====================================== -->
 
                     <div class="barra-resultados">
 
-                        <p id="contador-resultados"
-                           class="contador-resultados"
-                           aria-live="polite">
+                        <span class="contador-resultados"
+                              id="contador-resultados"
+                              aria-live="polite">
 
                             Cargando convenios...
 
-                        </p>
+                        </span>
 
-                        <div class="selector-vista"
-                             role="group"
-                             aria-label="Modo de visualización">
+                        <div class="selector-vista">
 
-                            <button type="button"
-                                    class="btn-vista activo"
-                                    id="vista-tarjetas"
-                                    aria-label="Vista de tarjetas"
-                                    aria-pressed="true"
-                                    title="Vista de tarjetas">
+                            <!-- BOTÓN DE TARJETAS -->
 
-                                <i class="fa-solid fa-grip"></i>
+                            <button
+                                type="button"
+                                class="btn-vista activo"
+                                id="btn-vista-tarjetas"
+                                data-vista="tarjetas"
+                                title="Vista de tarjetas"
+                                aria-label="Vista de tarjetas">
+
+                                <i class="fa-solid fa-table-cells-large"></i>
 
                             </button>
 
-                            <button type="button"
-                                    class="btn-vista"
-                                    id="vista-tabla"
-                                    aria-label="Vista de tabla"
-                                    aria-pressed="false"
-                                    title="Vista de tabla">
+                            <!-- BOTÓN DE TABLA -->
+
+                            <button
+                                type="button"
+                                class="btn-vista"
+                                id="btn-vista-tabla"
+                                data-vista="tabla"
+                                title="Vista de tabla"
+                                aria-label="Vista de tabla">
 
                                 <i class="fa-solid fa-list"></i>
 
@@ -885,28 +851,33 @@
                     </div>
 
                     <!-- =====================================
-                         NUEVO: VISTA DE TARJETAS
+                         CONTENEDOR DE TARJETAS
                     ====================================== -->
 
-                    <div class="convenios-grid"
-                         id="tarjetas-convenios">
+                    <div id="vista-tarjetas">
 
-                        <div class="cargando">
+                        <div class="convenios-grid"
+                             id="convenios-grid"
+                             aria-live="polite">
 
-                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <div class="cargando">
 
-                            Cargando información...
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                Cargando información...
+
+                            </div>
 
                         </div>
 
                     </div>
 
                     <!-- =====================================
-                         VISTA DE TABLA
+                         CONTENEDOR DE TABLA
                     ====================================== -->
 
-                    <div class="tabla-responsive"
-                         id="contenedor-tabla-convenios"
+                    <div id="vista-tabla"
+                         class="tabla-responsive"
                          hidden>
 
                         <table class="tabla-convenios">
@@ -917,11 +888,9 @@
 
                                     <th>Institución</th>
 
-                                    <th>Folio</th>
-
                                     <th>Categoría</th>
 
-                                    <th>Inicio</th>
+                                    <th>Fecha de inicio</th>
 
                                     <th>Vencimiento</th>
 
@@ -937,9 +906,11 @@
 
                                 <tr>
 
-                                    <td colspan="7">
+                                    <td colspan="6">
 
-                                        Cargando información...
+                                        <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                        Cargando convenios...
 
                                     </td>
 
@@ -951,15 +922,17 @@
 
                     </div>
 
-                    <!-- PAGINACIÓN -->
+                    <!-- =====================================
+                         PAGINACIÓN
+                    ====================================== -->
 
-                    <div class="paginacion"
-                         id="paginacion"
-                         hidden>
+                    <div class="paginacion">
 
-                        <button type="button"
-                                class="btn btn-secundario"
-                                id="pagina-anterior">
+                        <button
+                            type="button"
+                            class="btn btn-secundario"
+                            id="pagina-anterior"
+                            disabled>
 
                             <i class="fa-solid fa-chevron-left"></i>
 
@@ -967,15 +940,17 @@
 
                         </button>
 
-                        <span id="numero-pagina">
+                        <span id="info-pagina">
 
-                            1 de 1
+                            Página 1 de 1
 
                         </span>
 
-                        <button type="button"
-                                class="btn btn-secundario"
-                                id="pagina-siguiente">
+                        <button
+                            type="button"
+                            class="btn btn-secundario"
+                            id="pagina-siguiente"
+                            disabled>
 
                             Siguiente
 
@@ -1005,31 +980,8 @@
 
                         <p>
 
-                            Visualiza los documentos de los
-                            convenios autorizados para difusión.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <!-- AVISO DE CONSULTA -->
-
-                <div class="aviso aviso-info">
-
-                    <i class="fa-solid fa-circle-info"></i>
-
-                    <div>
-
-                        <strong>Consulta de documentos</strong>
-
-                        <p>
-
-                            Los documentos disponibles son
-                            exclusivamente de carácter informativo.
-                            Su publicación no permite modificar
-                            los archivos originales del repositorio.
+                            Consulta los documentos de convenios
+                            autorizados para publicación.
 
                         </p>
 
@@ -1041,12 +993,18 @@
 
                     <div class="panel-header">
 
-                        <h3>Documentos disponibles</h3>
+                        <h3>
 
-                        <span id="total-documentos"
-                              class="contador-documentos">
+                            <i class="fa-solid fa-folder-open"></i>
 
-                            —
+                            Documentos disponibles
+
+                        </h3>
+
+                        <span class="contador-documentos"
+                              id="total-documentos">
+
+                            0
 
                         </span>
 
@@ -1080,9 +1038,13 @@
 
                                 <tr>
 
+                                    <th>Documento</th>
+
                                     <th>Institución</th>
 
-                                    <th>Documento</th>
+                                    <th>Categoría</th>
+
+                                    <th>Estado</th>
 
                                     <th>Consulta</th>
 
@@ -1094,7 +1056,7 @@
 
                                 <tr>
 
-                                    <td colspan="3">
+                                    <td colspan="5">
 
                                         <i class="fa-solid fa-spinner fa-spin"></i>
 
@@ -1153,10 +1115,12 @@
 
                     </div>
 
+                    <!-- LOGOTIPO UMP ACTUALIZADO -->
+
                     <div class="contacto-presentacion">
 
                         <img
-                            src="./img/logo-ump.png"
+                            src="./img/logo-ump.jpg"
                             alt="Universidad Motolinía del Pedregal"
                             class="logo-contacto"
                             onerror="this.hidden=true"
@@ -1202,7 +1166,7 @@
 
                 <p>
 
-                    © <span id="anio-actual"></span>
+                    © <span id="anio-actual">2026</span>
 
                     Universidad Motolinía del Pedregal.
 
@@ -1234,7 +1198,7 @@
     ====================================== -->
 
     <dialog class="modal"
-            id="modal-detalles"
+            id="modal-detalle"
             aria-labelledby="titulo-modal-detalles">
 
         <div class="modal-header">
@@ -1247,7 +1211,7 @@
 
             <button type="button"
                     class="btn-cerrar"
-                    data-cerrar="modal-detalles"
+                    data-cerrar="modal-detalle"
                     aria-label="Cerrar información">
 
                 <i class="fa-solid fa-xmark"></i>
@@ -1259,7 +1223,7 @@
         <!-- CONTENIDO GENERADO DESDE JSON -->
 
         <div class="modal-body"
-             id="contenido-modal-detalles">
+             id="contenido-detalle">
 
         </div>
 
@@ -1267,7 +1231,7 @@
 
             <button type="button"
                     class="btn btn-secundario"
-                    data-cerrar="modal-detalles">
+                    data-cerrar="modal-detalle">
 
                 Cerrar
 
@@ -1278,18 +1242,18 @@
     </dialog>
 
     <!-- =====================================
-         NUEVO: VISOR DE DOCUMENTOS PDF
+         VISOR DE DOCUMENTOS PDF
     ====================================== -->
 
     <dialog class="modal modal-pdf"
             id="modal-documento"
-            aria-labelledby="titulo-modal-documento">
+            aria-labelledby="titulo-documento">
 
         <div class="modal-header">
 
             <div>
 
-                <h2 id="titulo-modal-documento">
+                <h2 id="titulo-documento">
 
                     Documento institucional
 
@@ -1319,7 +1283,7 @@
         <div class="visor-pdf">
 
             <iframe
-                id="visor-documento"
+                id="visor-pdf"
                 title="Visualizador del convenio institucional"
                 src="about:blank">
             </iframe>
@@ -1329,11 +1293,10 @@
         <div class="modal-footer">
 
             <a
-                id="abrir-documento"
+                id="abrir-pdf"
                 class="btn btn-primario"
                 target="_blank"
                 rel="noopener noreferrer"
-                hidden
             >
 
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -1363,6 +1326,8 @@
         <article class="convenio-card">
 
             <div class="convenio-card-header">
+
+                <!-- LOGOTIPO DE LA INSTITUCIÓN -->
 
                 <div class="convenio-logo">
 
@@ -1427,7 +1392,7 @@
 
             </div>
 
-            <!-- RESUMEN DE BENEFICIOS -->
+            <!-- BENEFICIOS -->
 
             <div class="beneficios-resumen">
 
