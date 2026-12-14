@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -7,108 +6,150 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Portal de Consulta de Convenios de la Universidad Motolinía del Pedregal">
+        content="width=device-width, initial-scale=1.0">
 
     <meta name="robots" content="noindex, nofollow">
 
-    <title>Consulta de Convenios | UMP</title>
+    <title>
+        Sistema de Gestión y Control de Convenios | UMP
+    </title>
 
-    <!-- TIPOGRAFÍA -->
+    <!-- TIPOGRAFÍAS -->
 
     <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+        href="https://fonts.googleapis.com">
 
     <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Condensed:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- ICONOS -->
 
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <!-- ESTILOS -->
 
-    <link rel="stylesheet" href="./style.css">
-
-    <!-- LIBRERÍA PDF.JS -->
-
-    <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
-        defer>
-    </script>
-
-    <!-- JAVASCRIPT PRINCIPAL -->
-
-    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 
     <style>
-
         [hidden],
         dialog:not([open]) {
             display: none !important;
         }
-
     </style>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js" defer></script>
 
 </head>
 
 <body>
 
-    <div class="app">
+    <!-- ==========================================
+         ENCABEZADO INSTITUCIONAL
+    =========================================== -->
 
-        <!-- =====================================
-             MENÚ LATERAL
-        ====================================== -->
+    <header class="encabezado-institucional">
 
-        <aside class="sidebar" id="sidebar">
+        <div class="marca-institucional">
 
-            <div class="sidebar-header">
+            <button
+                type="button"
+                class="btn-menu"
+                id="btn-menu"
+                aria-label="Abrir menú"
+                aria-expanded="false">
 
-                <div class="logo-institucional">
+                <i class="fa-solid fa-bars"></i>
 
-                    <img
-                        src="./img/logo-ump.jpg"
-                        alt="Logotipo Universidad Motolinía del Pedregal"
-                        onerror="this.hidden=true; this.nextElementSibling.hidden=false"
-                    >
+            </button>
 
-                    <i class="fa-solid fa-building-columns"
-                       hidden>
-                    </i>
+            <div class="contenedor-logo-ump">
 
-                </div>
+                <img
+                    src="./img/logo-ump.jpg"
+                    alt="Universidad Motolinía del Pedregal"
+                    class="logo-ump">
 
-                <div class="identidad-institucional">
+            </div>
 
-                    <h2>UMP</h2>
+            <div class="nombre-universidad">
 
-                    <p>Consulta de Convenios</p>
+                <span>Universidad Motolinía</span>
+
+                <span>del Pedregal</span>
+
+            </div>
+
+        </div>
+
+        <div class="titulo-encabezado">
+
+            Sistema de Gestión y Control de Convenios
+
+        </div>
+
+        <div class="decoracion-encabezado">
+
+            <svg
+                viewBox="0 0 600 120"
+                preserveAspectRatio="none"
+                aria-hidden="true">
+
+                <path
+                    d="M0 120 C300 120 500 90 600 0 L600 120 Z"
+                    fill="#d8b343">
+
+                </path>
+
+            </svg>
+
+        </div>
+
+        <div class="acciones-encabezado">
+
+            <div class="perfil-usuario">
+
+                <i class="fa-regular fa-circle-user"></i>
+
+                <div class="informacion-usuario">
+
+                    <strong>Visitante</strong>
+
+                    <small>Consulta institucional</small>
 
                 </div>
 
             </div>
 
-            <div class="sidebar-divider"></div>
+        </div>
 
-            <nav class="menu-lateral"
-                 aria-label="Menú principal">
+    </header>
 
-                <span class="menu-titulo">
 
-                    PORTAL DE CONSULTA
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+    =========================================== -->
 
-                </span>
+    <div class="app">
 
-                <button type="button"
-                        class="menu-item activo"
-                        data-seccion="dashboard">
+        <!-- ======================================
+             MENÚ LATERAL
+        ======================================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <nav class="menu-lateral">
+
+                <button
+                    type="button"
+                    class="menu-item activo"
+                    data-seccion="dashboard">
 
                     <i class="fa-solid fa-house"></i>
 
@@ -116,19 +157,58 @@
 
                 </button>
 
-                <button type="button"
-                        class="menu-item"
-                        data-seccion="convenios">
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-seccion="ubicacion">
 
                     <i class="fa-solid fa-handshake"></i>
 
                     <span>Convenios</span>
 
+                    <i class="fa-solid fa-chevron-right menu-flecha"></i>
+
                 </button>
 
-                <button type="button"
-                        class="menu-item"
-                        data-seccion="documentos">
+                <button type="button" class="menu-item" data-seccion="registro"><i class="fa-solid fa-file-circle-plus"></i><span>Registro</span></button>
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-seccion="consulta">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <span>Consulta</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-seccion="reportes">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    <span>Reportes</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-seccion="catalogos">
+
+                    <i class="fa-solid fa-landmark"></i>
+
+                    <span>Instituciones</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-seccion="documentos">
 
                     <i class="fa-solid fa-folder-open"></i>
 
@@ -136,11 +216,12 @@
 
                 </button>
 
-                <button type="button"
-                        class="menu-item"
-                        data-seccion="contacto">
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-seccion="contacto">
 
-                    <i class="fa-solid fa-address-card"></i>
+                    <i class="fa-solid fa-envelope"></i>
 
                     <span>Contacto</span>
 
@@ -150,13 +231,13 @@
 
             <div class="sidebar-footer">
 
-                <i class="fa-solid fa-building-columns"></i>
+                <i class="fa-solid fa-shield-halved"></i>
 
                 <div>
 
                     <strong>Vinculación Institucional</strong>
 
-                    <small>Portal de consulta</small>
+                    <small>Universidad Motolinía del Pedregal</small>
 
                 </div>
 
@@ -164,146 +245,2724 @@
 
         </aside>
 
-        <!-- =====================================
+
+        <!-- ======================================
              CONTENIDO PRINCIPAL
-        ====================================== -->
+        ======================================= -->
 
         <main class="contenido-principal">
 
-            <!-- BARRA SUPERIOR -->
+            <!-- RUTA DE NAVEGACIÓN -->
 
-            <header class="barra-superior">
+            <nav
+                class="ruta-navegacion"
+                id="ruta-navegacion"
+                aria-label="Ruta de navegación">
 
-                <div class="barra-izquierda">
+                <button
+                    type="button"
+                    class="ruta-inicio"
+                    data-ir="dashboard">
 
-                    <button type="button"
-                            class="btn-menu"
-                            id="btn-menu"
-                            aria-label="Abrir menú"
-                            aria-controls="sidebar"
-                            aria-expanded="false">
+                    <i class="fa-solid fa-house"></i>
 
-                        <i class="fa-solid fa-bars"></i>
+                    <span>Inicio</span>
 
-                    </button>
+                </button>
 
-                    <div>
+                <span class="ruta-separador">/</span>
 
-                        <h1 id="titulo-pagina">
+                <span id="titulo-pagina">Convenios</span>
 
-                            Inicio
+            </nav>
 
-                        </h1>
+            <div
+                class="mensaje-sistema"
+                id="mensaje-sistema"
+                role="status"
+                hidden>
 
-                        <p>
-
-                            Portal de Consulta de Convenios
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="barra-derecha">
-
-                    <span class="fecha-actual"
-                          id="fecha-actual">
-                    </span>
-
-                    <div class="usuario">
-
-                        <div class="avatar">
-
-                            <i class="fa-solid fa-eye"></i>
-
-                        </div>
-
-                        <div class="usuario-info">
-
-                            <strong>Visitante</strong>
-
-                            <small>Solo consulta</small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </header>
-
-            <!-- MENSAJES DEL SISTEMA -->
-
-            <div id="mensaje-sistema"
-                 class="mensaje-sistema"
-                 role="status"
-                 aria-live="polite"
-                 hidden>
             </div>
 
             <noscript>
 
-                <div class="mensaje-sistema error">
-
-                    Habilita JavaScript para consultar
-                    los convenios institucionales.
-
-                </div>
+                Es necesario activar JavaScript para utilizar
+                el sistema de convenios.
 
             </noscript>
 
-            <!-- =====================================
-                 1. INICIO
-            ====================================== -->
 
-            <section class="seccion activo"
-                     id="dashboard">
+            <!-- ==================================
+                 INICIO - CATEGORÍAS
+            =================================== -->
 
-                <!-- BIENVENIDA -->
+            <section
+                class="seccion activo"
+                id="dashboard">
 
-                <div class="bienvenida">
+                <div class="titulo-sistema">
+
+                    <span class="linea-dorada-vertical"></span>
+
+                    <h1>Sistema de Gestión de Convenios</h1>
+
+                </div>
+
+                <div class="encabezado-seccion">
 
                     <div>
 
-                        <span class="etiqueta">
+                        <h2>Categorías de convenios</h2>
 
-                            VINCULACIÓN INSTITUCIONAL
-
-                        </span>
-
-                        <h2>
-
-                            Bienvenido al portal de convenios UMP
-
-                        </h2>
+                        <span class="linea-dorada"></span>
 
                         <p>
-
-                            Consulta los acuerdos, beneficios
-                            y oportunidades de colaboración
-                            de la Universidad Motolinía del Pedregal
-                            con empresas e instituciones.
-
+                            Selecciona una categoría para consultar
+                            los convenios institucionales.
                         </p>
 
                     </div>
 
-                    <button type="button"
-                            class="btn btn-primario"
-                            data-ir="convenios">
+                </div>
 
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                <div class="categorias-grid">
 
-                        Consultar convenios
+                    <!-- PREPAS SEMILLERO -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="prepas-semillero">
+
+                        <span class="categoria-numero">01</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-school"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Prepas semillero</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- GUBERNAMENTALES -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="gubernamentales">
+
+                        <span class="categoria-numero">02</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-landmark"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Gubernamentales</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- EMPRESARIALES -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="empresariales">
+
+                        <span class="categoria-numero">03</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-building"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Empresariales</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- BENEFICIOS -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="beneficios">
+
+                        <span class="categoria-numero">04</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-handshake"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Beneficios a comunidad UMP</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- ACADÉMICO -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="academico">
+
+                        <span class="categoria-numero">05</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Académico</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- INTERCAMBIO -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="intercambio">
+
+                        <span class="categoria-numero">06</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-earth-americas"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Intercambio</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- SERVICIO SOCIAL -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="servicio-social">
+
+                        <span class="categoria-numero">07</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-people-group"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Servicio Social</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- PRÁCTICAS PROFESIONALES -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="practicas-profesionales">
+
+                        <span class="categoria-numero">08</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-briefcase"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Prácticas Profesionales</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
+
+                    </button>
+
+                    <!-- BOLSA DE TRABAJO -->
+
+                    <button
+                        type="button"
+                        class="categoria-card"
+                        data-categoria="bolsa-de-trabajo">
+
+                        <span class="categoria-numero">09</span>
+
+                        <div class="categoria-icono">
+
+                            <i class="fa-solid fa-user-tie"></i>
+
+                        </div>
+
+                        <span class="categoria-separador"></span>
+
+                        <div class="categoria-texto">
+
+                            <h3>Bolsa de Trabajo</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right categoria-flecha"></i>
 
                     </button>
 
                 </div>
 
-                <!-- =====================================
-                     INDICADORES
-                ====================================== -->
+            </section>
+
+
+            <!-- ==================================
+                 SELECCIÓN DE ALCALDÍAS
+            =================================== -->
+
+            <section
+                class="seccion seccion-ubicacion"
+                id="ubicacion"
+                hidden>
+
+                <div class="encabezado-ubicacion">
+
+                    <div class="ubicacion-presentacion">
+
+                        <div class="ubicacion-icono-principal">
+
+                            <i class="fa-solid fa-map-location-dot"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Seleccionar ubicación</h2>
+
+                            <p>
+                                Consulta los convenios por alcaldía
+                                o entidad federativa.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="categoria-seleccionada"
+                    id="categoria-seleccionada"
+                    hidden>
+
+                    <span>Categoría seleccionada:</span>
+
+                    <strong id="nombre-categoria-seleccionada"></strong>
+
+                </div>
+
+                <div class="ubicaciones-grid">
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="alvaro-obregon">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Álvaro Obregón</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="azcapotzalco">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Azcapotzalco</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="benito-juarez">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Benito Juárez</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="coyoacan">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Coyoacán</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="cuajimalpa">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Cuajimalpa</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="cuauhtemoc">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Cuauhtémoc</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="gustavo-a-madero">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Gustavo A. Madero</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="iztacalco">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Iztacalco</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="iztapalapa">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Iztapalapa</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="magdalena-contreras">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Magdalena Contreras</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="miguel-hidalgo">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Miguel Hidalgo</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="milpa-alta">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Milpa Alta</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="tlahuac">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Tláhuac</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="tlalpan">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Tlalpan</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="venustiano-carranza">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Venustiano Carranza</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                    <button class="ubicacion-card"
+                        data-ubicacion="xochimilco">
+
+                        <div class="ubicacion-icono">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ubicacion-texto">
+                            <h3>Xochimilco</h3>
+                            <span class="ubicacion-linea"></span>
+                        </div>
+
+                    </button>
+
+                </div>
+
+                <!-- UBICACIONES ADICIONALES -->
+
+                <div class="ubicaciones-adicionales">
+
+                    <button
+                        class="ubicacion-card ubicacion-edomex"
+                        data-ubicacion="estado-de-mexico">
+
+                        <div class="ubicacion-icono">
+
+                            <i class="fa-solid fa-map"></i>
+
+                        </div>
+
+                        <div class="ubicacion-texto">
+
+                            <h3>Estado de México</h3>
+
+                            <span class="ubicacion-linea"></span>
+
+                        </div>
+
+                    </button>
+
+                    <button
+                        class="ubicacion-card ubicacion-otros"
+                        data-ubicacion="otros">
+
+                        <div class="ubicacion-icono">
+
+                            <i class="fa-solid fa-earth-americas"></i>
+
+                        </div>
+
+                        <div class="ubicacion-texto">
+
+                            <h3>Otros estados</h3>
+
+                            <span class="ubicacion-linea"></span>
+
+                        </div>
+
+                    </button>
+
+                    <button
+                        class="ubicacion-card"
+                        data-ubicacion="todos">
+
+                        <div class="ubicacion-icono">
+
+                            <i class="fa-solid fa-map-location-dot"></i>
+
+                        </div>
+
+                        <div class="ubicacion-texto">
+
+                            <h3>Todas las ubicaciones</h3>
+
+                            <span class="ubicacion-linea"></span>
+
+                        </div>
+
+                    </button>
+
+                </div>
+
+                <div class="acciones-seccion">
+
+                    <button
+                        class="btn btn-secundario"
+                        data-ir="dashboard">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Regresar
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 LISTADO DE CONVENIOS
+            =================================== -->
+
+            <section
+                class="seccion seccion-listado"
+                id="convenios"
+                hidden>
+
+                <div class="listado-encabezado">
+
+                    <div class="listado-identidad">
+
+                        <div class="listado-icono">
+
+                            <i id="icono-categoria-listado"
+                                class="fa-solid fa-handshake"></i>
+
+                        </div>
+
+                        <span class="listado-linea-dorada"></span>
+
+                        <div>
+
+                            <h2 id="titulo-categoria">
+                                Convenios
+                            </h2>
+
+                            <p id="descripcion-categoria"></p>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn btn-secundario"
+                        data-ir="ubicacion">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Cambiar ubicación
+
+                    </button>
+
+                </div>
+
+                <div class="resumen-ubicacion">
+
+                    <div class="resumen-ubicacion-item">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+
+                            <span id="etiqueta-ubicacion">
+                                Ubicación seleccionada
+                            </span>
+
+                            <strong id="ubicacion-actual"></strong>
+
+                        </div>
+
+                    </div>
+
+                    <span class="resumen-separador"></span>
+
+                    <div class="resumen-ubicacion-item">
+
+                        <i id="icono-total-instituciones"
+                            class="fa-solid fa-building"></i>
+
+                        <div>
+
+                            <span id="etiqueta-total">
+                                Total de instituciones
+                            </span>
+
+                            <strong id="total-instituciones">0</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="listado-filtros">
+
+                    <div class="campo-busqueda">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="buscar-institucion-ubicacion"
+                            placeholder="Buscar institución..."
+                            aria-label="Buscar institución">
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="aviso-demostracion"
+                    id="aviso-demostracion"
+                    hidden>
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+
+                        <strong>Registros demostrativos</strong>
+
+                        <p>
+                            Los ejemplos ficticios no representan
+                            convenios institucionales reales.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="listado-tabla-contenedor">
+
+                    <div class="tabla-responsive">
+
+                        <table class="tabla-convenios tabla-ubicacion tabla-vigencias">
+
+                            <colgroup>
+
+                                <col class="col-institucion">
+                                <col class="col-firma">
+                                <col class="col-vencimiento">
+                                <col class="col-estatus">
+                                <col class="col-acciones">
+
+                            </colgroup>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th id="columna-nombre-institucion">
+                                        Nombre de la institución
+                                    </th>
+
+                                    <th>Firma del convenio</th>
+
+                                    <th>Fecha de vencimiento</th>
+
+                                    <th>Estatus</th>
+
+                                    <th class="columna-acciones">
+                                        Acciones
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabla-convenios-ubicacion">
+
+                                <tr>
+
+                                    <td colspan="5" class="cargando">
+                                        Cargando convenios...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div
+                        class="sin-resultados"
+                        id="sin-convenios-ubicacion"
+                        hidden>
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        <h3>No hay convenios registrados</h3>
+
+                        <p>
+                            Selecciona otra ubicación o categoría.
+                        </p>
+
+                        <button
+                            class="btn btn-secundario"
+                            data-ir="ubicacion">
+
+                            Cambiar ubicación
+
+                        </button>
+
+                    </div>
+
+                    <div class="listado-pie">
+
+                        <p id="contador-ubicacion"></p>
+
+                        <div
+                            class="paginacion paginacion-numerica"
+                            id="paginacion-ubicacion"
+                            hidden>
+
+                            <button
+                                class="btn-pagina"
+                                id="ubicacion-primera-pagina"
+                                aria-label="Primera página">
+
+                                <i class="fa-solid fa-angles-left"></i>
+
+                            </button>
+
+                            <button
+                                class="btn-pagina"
+                                id="ubicacion-pagina-anterior"
+                                aria-label="Página anterior">
+
+                                <i class="fa-solid fa-chevron-left"></i>
+
+                            </button>
+
+                            <div
+                                class="numeros-paginacion"
+                                id="ubicacion-numeros-pagina">
+
+                            </div>
+
+                            <button
+                                class="btn-pagina"
+                                id="ubicacion-pagina-siguiente"
+                                aria-label="Página siguiente">
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                            <button
+                                class="btn-pagina"
+                                id="ubicacion-ultima-pagina"
+                                aria-label="Última página">
+
+                                <i class="fa-solid fa-angles-right"></i>
+
+                            </button>
+
+                            <span
+                                class="info-paginacion"
+                                id="ubicacion-info-pagina">
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 NUEVA FICHA EXCLUSIVA
+                 PREPAS SEMILLERO
+            =================================== -->
+
+            <section
+                class="seccion seccion-detalle-prepa"
+                id="detalle-prepa"
+                hidden>
+
+                <!-- ENCABEZADO DE LA FICHA -->
+
+                <div class="prepa-encabezado">
+
+                    <div class="prepa-identidad">
+
+                        <div class="prepa-icono-principal">
+
+                            <i class="fa-solid fa-school"></i>
+
+                        </div>
+
+                        <span class="prepa-linea-dorada"></span>
+
+                        <div>
+
+                            <h2>Prepas semillero</h2>
+
+                            <p>Detalle de la preparatoria</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="prepa-acciones">
+
+                        <button
+                            type="button"
+                            class="btn btn-secundario"
+                            id="prepa-regresar">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                            Regresar
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-primario"
+                            id="prepa-ver-pdf"
+                            hidden>
+
+                            <i class="fa-solid fa-file-pdf"></i>
+
+                            Visualizar PDF
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- AVISO DE DEMOSTRACIÓN -->
+
+                <div
+                    class="aviso-demostracion prepa-aviso"
+                    id="prepa-aviso-demostracion"
+                    hidden>
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+
+                        <strong>Convenio demostrativo</strong>
+
+                        <p>
+                            La información de esta ficha es ficticia.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==============================
+                     DATOS GENERALES DE LA PREPA
+                =============================== -->
+
+                <article class="prepa-panel prepa-panel-completo">
+
+                    <div class="prepa-panel-titulo">
+
+                        <i class="fa-regular fa-file-lines"></i>
+
+                        <h3>Datos de la prepa</h3>
+
+                    </div>
+
+                    <div class="prepa-panel-contenido">
+
+                        <div class="prepa-datos-generales">
+
+                            <!-- NOMBRE -->
+
+                            <div class="prepa-campo prepa-campo-nombre">
+
+                                <span class="prepa-etiqueta">
+
+                                    Nombre de la preparatoria:
+
+                                </span>
+
+                                <div
+                                    class="prepa-valor prepa-nombre"
+                                    id="prepa-nombre">
+
+                                    Sin registrar
+
+                                </div>
+
+                            </div>
+
+                            <!-- ESTATUS -->
+
+                            <div class="prepa-campo prepa-campo-estatus">
+
+                                <span class="prepa-etiqueta">
+
+                                    Estatus:
+
+                                </span>
+
+                                <div
+                                    class="prepa-estados"
+                                    id="prepa-estados">
+
+                                    <span
+                                        class="prepa-estado vigente"
+                                        data-prepa-estado="vigente">
+
+                                        <i class="fa-regular fa-circle"></i>
+
+                                        Vigente
+
+                                    </span>
+
+                                    <span
+                                        class="prepa-estado por-vencer"
+                                        data-prepa-estado="por-vencer">
+
+                                        <i class="fa-regular fa-circle"></i>
+
+                                        Por vencer
+
+                                    </span>
+
+                                    <span
+                                        class="prepa-estado vencido"
+                                        data-prepa-estado="vencido">
+
+                                        <i class="fa-regular fa-circle"></i>
+
+                                        Vencido
+
+                                    </span>
+
+                                    <span
+                                        class="prepa-estado indefinido"
+                                        data-prepa-estado="indefinido">
+
+                                        <i class="fa-regular fa-circle"></i>
+
+                                        Indefinido
+
+                                    </span>
+
+                                    <span
+                                        class="prepa-estado pendiente"
+                                        data-prepa-estado="pendiente"
+                                        hidden>
+
+                                        <i class="fa-regular fa-circle"></i>
+
+                                        Pendiente
+
+                                    </span>
+
+                                    <span
+                                        class="prepa-estado sin-vigencia"
+                                        data-prepa-estado="sin-vigencia"
+                                        hidden>
+
+                                        <i class="fa-regular fa-circle"></i>
+
+                                        Sin vigencia
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- FECHA DE FIRMA -->
+
+                            <div class="prepa-campo prepa-campo-fecha">
+
+                                <span class="prepa-etiqueta">
+
+                                    Fecha de firma del convenio:
+
+                                </span>
+
+                                <div class="prepa-valor prepa-fecha">
+
+                                    <i class="fa-regular fa-calendar-days"></i>
+
+                                    <span id="prepa-fecha-firma">
+
+                                        Sin confirmar
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==============================
+                     DISTRIBUCIÓN EN DOS COLUMNAS
+                =============================== -->
+
+                <div class="prepa-grid">
+
+                    <!-- COLUMNA IZQUIERDA -->
+
+                    <div class="prepa-columna">
+
+                        <!-- DOMICILIO -->
+
+                        <article class="prepa-panel">
+
+                            <div class="prepa-panel-titulo">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <h3>Domicilio</h3>
+
+                            </div>
+
+                            <div class="prepa-panel-contenido">
+
+                                <div class="prepa-domicilio">
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                    <p id="prepa-domicilio">
+
+                                        Sin domicilio registrado.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ORIENTADOR -->
+
+                        <article class="prepa-panel">
+
+                            <div class="prepa-panel-titulo">
+
+                                <i class="fa-solid fa-users"></i>
+
+                                <h3>Orientador</h3>
+
+                            </div>
+
+                            <div class="prepa-panel-contenido">
+
+                                <div class="prepa-contacto-grid">
+
+                                    <div class="prepa-contacto-fila">
+
+                                        <span class="prepa-etiqueta">
+
+                                            Nombre:
+
+                                        </span>
+
+                                        <div class="prepa-valor">
+
+                                            <span id="prepa-orientador-nombre">
+
+                                                Sin registrar
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="prepa-contacto-fila">
+
+                                        <span class="prepa-etiqueta">
+
+                                            Correo:
+
+                                        </span>
+
+                                        <div class="prepa-valor">
+
+                                            <i class="fa-regular fa-envelope"></i>
+
+                                            <span id="prepa-orientador-correo">
+
+                                                Sin registrar
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="prepa-contacto-fila">
+
+                                        <span class="prepa-etiqueta">
+
+                                            Teléfono:
+
+                                        </span>
+
+                                        <div class="prepa-valor">
+
+                                            <i class="fa-solid fa-phone"></i>
+
+                                            <span id="prepa-orientador-telefono">
+
+                                                Sin registrar
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- PLÁTICAS REALIZADAS -->
+
+                        <article class="prepa-panel">
+
+                            <div class="prepa-panel-titulo">
+
+                                <i class="fa-solid fa-chalkboard-user"></i>
+
+                                <h3>Pláticas realizadas</h3>
+
+                            </div>
+
+                            <div class="prepa-panel-contenido">
+
+                                <div class="prepa-platicas-contenedor">
+
+                                    <ul
+                                        class="prepa-platicas-lista"
+                                        id="prepa-platicas">
+
+                                        <li>
+                                            Sin pláticas registradas.
+                                        </li>
+
+                                    </ul>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- COLUMNA DERECHA -->
+
+                    <div class="prepa-columna">
+
+                        <!-- DIRECTOR DE LA PREPA -->
+
+                        <article class="prepa-panel">
+
+                            <div class="prepa-panel-titulo">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <h3>Director de la prepa</h3>
+
+                            </div>
+
+                            <div class="prepa-panel-contenido">
+
+                                <div class="prepa-contacto-grid">
+
+                                    <div class="prepa-contacto-fila">
+
+                                        <span class="prepa-etiqueta">
+
+                                            Nombre:
+
+                                        </span>
+
+                                        <div class="prepa-valor">
+
+                                            <span id="prepa-director-nombre">
+
+                                                Sin registrar
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="prepa-contacto-fila">
+
+                                        <span class="prepa-etiqueta">
+
+                                            Correo:
+
+                                        </span>
+
+                                        <div class="prepa-valor">
+
+                                            <i class="fa-regular fa-envelope"></i>
+
+                                            <span id="prepa-director-correo">
+
+                                                Sin registrar
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="prepa-contacto-fila">
+
+                                        <span class="prepa-etiqueta">
+
+                                            Teléfono:
+
+                                        </span>
+
+                                        <div class="prepa-valor">
+
+                                            <i class="fa-solid fa-phone"></i>
+
+                                            <span id="prepa-director-telefono">
+
+                                                Sin registrar
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ACTIVIDADES REALIZADAS -->
+
+                        <article class="prepa-panel">
+
+                            <div class="prepa-panel-titulo">
+
+                                <i class="fa-regular fa-calendar-days"></i>
+
+                                <h3>Actividades realizadas</h3>
+
+                            </div>
+
+                            <div class="prepa-panel-contenido">
+
+                                <div
+                                    class="prepa-actividades"
+                                    id="prepa-actividades">
+
+                                    <!-- ENTREGA DE PLACA -->
+
+                                    <div
+                                        class="prepa-actividad"
+                                        data-actividad="entregaPlaca">
+
+                                        <i class="fa-solid fa-award prepa-actividad-icono"></i>
+
+                                        <span class="prepa-actividad-nombre">
+
+                                            Entrega de placa
+
+                                        </span>
+
+                                        <div class="prepa-opciones">
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="si">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                Sí
+
+                                            </span>
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="no">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                No
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- ENTREGA DE CARPETA -->
+
+                                    <div
+                                        class="prepa-actividad"
+                                        data-actividad="entregaCarpeta">
+
+                                        <i class="fa-regular fa-folder prepa-actividad-icono"></i>
+
+                                        <span class="prepa-actividad-nombre">
+
+                                            Entrega de carpeta
+
+                                        </span>
+
+                                        <div class="prepa-opciones">
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="si">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                Sí
+
+                                            </span>
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="no">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                No
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- VISITA A LA UMP -->
+
+                                    <div
+                                        class="prepa-actividad"
+                                        data-actividad="visitaUMP">
+
+                                        <i class="fa-solid fa-people-group prepa-actividad-icono"></i>
+
+                                        <span class="prepa-actividad-nombre">
+
+                                            Visita a la UMP
+
+                                        </span>
+
+                                        <div class="prepa-opciones">
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="si">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                Sí
+
+                                            </span>
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="no">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                No
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- FÚTBOL INTERPREPAS -->
+
+                                    <div
+                                        class="prepa-actividad"
+                                        data-actividad="futbolInterprepas">
+
+                                        <i class="fa-regular fa-futbol prepa-actividad-icono"></i>
+
+                                        <span class="prepa-actividad-nombre">
+
+                                            Participación en fútbol interprepas
+
+                                        </span>
+
+                                        <div class="prepa-opciones">
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="si">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                Sí
+
+                                            </span>
+
+                                            <span
+                                                class="prepa-opcion"
+                                                data-respuesta="no">
+
+                                                <i class="fa-regular fa-circle"></i>
+
+                                                No
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==============================
+                     ALUMNOS INSCRITOS EN LA UMP
+                =============================== -->
+
+                <article class="prepa-panel prepa-panel-completo prepa-panel-alumnos">
+
+                    <div class="prepa-alumnos-encabezado">
+
+                        <div class="prepa-panel-titulo">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            <h3>
+
+                                Alumnos inscritos en UMP de esta prepa
+
+                            </h3>
+
+                        </div>
+
+                        <div class="prepa-total-inscritos">
+
+                            <span>Total inscritos:</span>
+
+                            <strong id="prepa-total-inscritos">
+
+                                0
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="prepa-panel-contenido">
+
+                        <div class="prepa-tabla-contenedor">
+
+                            <table class="prepa-tabla-alumnos">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Nombre del alumno</th>
+
+                                        <th>Programa</th>
+
+                                        <th>Periodo</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="prepa-tabla-alumnos">
+
+                                    <tr>
+
+                                        <td colspan="3">
+
+                                            Sin alumnos registrados.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p
+                            class="prepa-aviso-privacidad"
+                            id="prepa-aviso-privacidad"
+                            hidden>
+
+                            Los nombres mostrados son ficticios
+                            y se utilizan únicamente con fines
+                            demostrativos.
+
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ==================================
+                 FICHA GENERAL DE CONVENIOS
+
+                 SE CONSERVA PARA LAS OTRAS
+                 OCHO CATEGORÍAS
+            =================================== -->
+
+            <section
+                class="seccion seccion-detalle-convenio"
+                id="detalle-convenio"
+                hidden>
+
+                <div class="ficha-encabezado">
+
+                    <div class="ficha-identidad">
+
+                        <div class="ficha-icono">
+
+                            <i
+                                id="ficha-icono-categoria"
+                                class="fa-solid fa-handshake">
+
+                            </i>
+
+                        </div>
+
+                        <span class="ficha-linea-dorada"></span>
+
+                        <div>
+
+                            <h2 id="ficha-titulo">Convenios</h2>
+
+                            <p id="ficha-subtitulo">
+                                Detalle del convenio
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ficha-acciones">
+
+                        <button
+                            class="btn btn-secundario"
+                            id="ficha-regresar">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                            Regresar
+
+                        </button>
+
+                        <button
+                            class="btn btn-primario"
+                            id="ficha-ver-pdf">
+
+                            <i class="fa-solid fa-file-pdf"></i>
+
+                            Visualizar PDF
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="aviso-demostracion"
+                    id="ficha-aviso-demostracion"
+                    hidden>
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+
+                        <strong>Convenio demostrativo</strong>
+
+                        <p>
+                            Este registro es ficticio y no representa
+                            un convenio institucional real.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- DATOS GENERALES -->
+
+                <article class="ficha-panel ficha-panel-completo">
+
+                    <div class="ficha-panel-titulo">
+
+                        <i class="fa-solid fa-file-contract"></i>
+
+                        <h3>Datos del convenio</h3>
+
+                    </div>
+
+                    <div class="ficha-panel-contenido">
+
+                        <div class="ficha-datos-generales">
+
+                            <div class="ficha-campo">
+
+                                <label>Nombre de la institución</label>
+
+                                <div
+                                    class="ficha-valor"
+                                    id="ficha-nombre">
+
+                                </div>
+
+                            </div>
+
+                            <div class="ficha-campo">
+
+                                <label>Siglas</label>
+
+                                <div
+                                    class="ficha-valor"
+                                    id="ficha-siglas">
+
+                                </div>
+
+                            </div>
+
+                            <div class="ficha-campo">
+
+                                <label>Tipo de documento</label>
+
+                                <div
+                                    class="ficha-valor"
+                                    id="ficha-tipo">
+
+                                </div>
+
+                            </div>
+
+                            <div class="ficha-campo">
+
+                                <label>Fecha del documento</label>
+
+                                <div
+                                    class="ficha-valor"
+                                    id="ficha-fecha-documento">
+
+                                </div>
+
+                            </div>
+
+                            <div class="ficha-campo">
+
+                                <label>Fecha de firma</label>
+
+                                <div
+                                    class="ficha-valor"
+                                    id="ficha-fecha-firma">
+
+                                </div>
+
+                            </div>
+
+                            <div class="ficha-campo ficha-campo-estatus">
+
+                                <label>Estatus del convenio</label>
+
+                                <div class="ficha-estados">
+
+                                    <span
+                                        class="ficha-estado vigente"
+                                        data-estado="vigente">
+
+                                        <i class="fa-solid fa-circle-check"></i>
+
+                                        Vigente
+
+                                    </span>
+
+                                    <span
+                                        class="ficha-estado por-vencer"
+                                        data-estado="por-vencer">
+
+                                        <i class="fa-solid fa-clock"></i>
+
+                                        Por vencer
+
+                                    </span>
+
+                                    <span
+                                        class="ficha-estado vencido"
+                                        data-estado="vencido">
+
+                                        <i class="fa-solid fa-circle-xmark"></i>
+
+                                        Vencido
+
+                                    </span>
+
+                                    <span
+                                        class="ficha-estado indefinido"
+                                        data-estado="indefinido">
+
+                                        <i class="fa-solid fa-infinity"></i>
+
+                                        Indefinido
+
+                                    </span>
+
+                                    <span
+                                        class="ficha-estado pendiente"
+                                        data-estado="pendiente">
+
+                                        Pendiente
+
+                                    </span>
+
+                                    <span
+                                        class="ficha-estado sin-vigencia"
+                                        data-estado="sin-vigencia">
+
+                                        Sin vigencia
+
+                                    </span>
+
+                                </div>
+
+                                <strong id="ficha-estado-actual"></strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- DOS COLUMNAS -->
+
+                <div class="ficha-grid">
+
+                    <div class="ficha-columna">
+
+                        <article class="ficha-panel">
+
+                            <div class="ficha-panel-titulo">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <h3>Domicilio</h3>
+
+                            </div>
+
+                            <div class="ficha-panel-contenido">
+
+                                <div
+                                    class="ficha-valor"
+                                    id="ficha-domicilio">
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <article class="ficha-panel">
+
+                            <div class="ficha-panel-titulo">
+
+                                <i class="fa-solid fa-handshake"></i>
+
+                                <h3>Beneficios otorgados</h3>
+
+                            </div>
+
+                            <div class="ficha-panel-contenido">
+
+                                <ul
+                                    class="ficha-lista-beneficios"
+                                    id="ficha-beneficios">
+
+                                </ul>
+
+                            </div>
+
+                        </article>
+
+                        <article class="ficha-panel">
+
+                            <div class="ficha-panel-titulo">
+
+                                <i class="fa-solid fa-list-check"></i>
+
+                                <h3>Requisitos</h3>
+
+                            </div>
+
+                            <div class="ficha-panel-contenido">
+
+                                <ul
+                                    class="ficha-lista"
+                                    id="ficha-requisitos">
+
+                                </ul>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="ficha-columna">
+
+                        <article class="ficha-panel">
+
+                            <div class="ficha-panel-titulo">
+
+                                <i class="fa-solid fa-address-card"></i>
+
+                                <h3>Contacto institucional</h3>
+
+                            </div>
+
+                            <div class="ficha-panel-contenido">
+
+                                <div class="ficha-campo">
+
+                                    <label>Nombre</label>
+
+                                    <div
+                                        class="ficha-valor"
+                                        id="ficha-contacto-nombre">
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ficha-campo">
+
+                                    <label>Cargo</label>
+
+                                    <div
+                                        class="ficha-valor"
+                                        id="ficha-contacto-cargo">
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ficha-campo">
+
+                                    <label>Correo</label>
+
+                                    <div
+                                        class="ficha-valor"
+                                        id="ficha-contacto-correo">
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ficha-campo">
+
+                                    <label>Teléfono</label>
+
+                                    <div
+                                        class="ficha-valor"
+                                        id="ficha-contacto-telefono">
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ficha-campo">
+
+                                    <label>Extensión</label>
+
+                                    <div
+                                        class="ficha-valor"
+                                        id="ficha-contacto-extension">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <article class="ficha-panel">
+
+                            <div class="ficha-panel-titulo">
+
+                                <i class="fa-regular fa-calendar-days"></i>
+
+                                <h3>Vigencia del convenio</h3>
+
+                            </div>
+
+                            <div class="ficha-panel-contenido">
+
+                                <div class="ficha-vigencia-grid">
+
+                                    <div class="ficha-campo">
+
+                                        <label>Fecha de inicio</label>
+
+                                        <div
+                                            class="ficha-valor"
+                                            id="ficha-fecha-inicio">
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="ficha-campo">
+
+                                        <label>Fecha de vencimiento</label>
+
+                                        <div
+                                            class="ficha-valor"
+                                            id="ficha-fecha-fin">
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <article class="ficha-panel">
+
+                            <div class="ficha-panel-titulo">
+
+                                <i class="fa-solid fa-arrows-rotate"></i>
+
+                                <h3>Renovación de beca</h3>
+
+                            </div>
+
+                            <div class="ficha-panel-contenido">
+
+                                <ul
+                                    class="ficha-lista"
+                                    id="ficha-renovacion">
+
+                                </ul>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+                <!-- BENEFICIARIOS -->
+
+                <article class="ficha-panel ficha-panel-completo">
+
+                    <div class="ficha-panel-titulo">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <h3>Población beneficiaria</h3>
+
+                    </div>
+
+                    <div class="ficha-panel-contenido">
+
+                        <div
+                            class="ficha-beneficiarios-grid"
+                            id="ficha-beneficiarios">
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- OBSERVACIONES -->
+
+                <article class="ficha-panel ficha-panel-completo">
+
+                    <div class="ficha-panel-titulo">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <h3>Observaciones</h3>
+
+                    </div>
+
+                    <div class="ficha-panel-contenido">
+
+                        <p id="ficha-observaciones"></p>
+
+                    </div>
+
+                </article>
+
+                <!-- APARTADOS ADICIONALES -->
+
+                <div
+                    class="ficha-apartados-grid"
+                    id="ficha-apartados-adicionales"
+                    hidden>
+
+                </div>
+
+                <!-- DOCUMENTOS -->
+
+                <article class="ficha-panel ficha-panel-completo">
+
+                    <div class="ficha-panel-titulo">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        <h3>Documentos del convenio</h3>
+
+                    </div>
+
+                    <div
+                        class="ficha-panel-contenido"
+                        id="ficha-documentos">
+
+                    </div>
+
+                </article>
+
+                <div class="ficha-pie">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    Última actualización:
+
+                    <span id="ficha-actualizacion"></span>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 TIPOS DE BENEFICIOS
+            =================================== -->
+
+            <section
+                class="seccion"
+                id="beneficios-tipos"
+                hidden>
+
+                <div class="encabezado-seccion">
+
+                    <div>
+
+                        <h2>Tipos de beneficios</h2>
+
+                        <span class="linea-dorada"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="beneficios-categorias-grid">
+
+                    <button
+                        class="beneficio-categoria-card"
+                        data-beneficio="salud">
+
+                        <i class="fa-solid fa-heart-pulse"></i>
+
+                        <h3>Salud</h3>
+
+                    </button>
+
+                    <button
+                        class="beneficio-categoria-card"
+                        data-beneficio="educacion">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <h3>Educación</h3>
+
+                    </button>
+
+                    <button
+                        class="beneficio-categoria-card"
+                        data-beneficio="comercio">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        <h3>Comercio</h3>
+
+                    </button>
+
+                    <button
+                        class="beneficio-categoria-card"
+                        data-beneficio="deporte">
+
+                        <i class="fa-solid fa-futbol"></i>
+
+                        <h3>Deporte</h3>
+
+                    </button>
+
+                    <button
+                        class="beneficio-categoria-card"
+                        data-beneficio="cultura">
+
+                        <i class="fa-solid fa-masks-theater"></i>
+
+                        <h3>Cultura</h3>
+
+                    </button>
+
+                    <button
+                        class="beneficio-categoria-card"
+                        data-beneficio="otros">
+
+                        <i class="fa-solid fa-ellipsis"></i>
+
+                        <h3>Otros</h3>
+
+                    </button>
+
+                </div>
+
+                <button
+                    class="btn btn-secundario"
+                    data-ir="dashboard">
+
+                    Regresar
+
+                </button>
+
+            </section>
+
+
+            <!-- ==================================
+                 PROGRAMAS ACADÉMICOS
+            =================================== -->
+
+            <section
+                class="seccion"
+                id="programas"
+                hidden>
+
+                <div class="encabezado-seccion">
+
+                    <div>
+
+                        <h2 id="titulo-programas">
+
+                            Programas académicos
+
+                        </h2>
+
+                        <span class="linea-dorada"></span>
+
+                    </div>
+
+                </div>
+
+                <article class="panel">
+
+                    <div class="selector-programa">
+
+                        <label for="selector-programa">
+
+                            Seleccionar programa académico
+
+                        </label>
+
+                        <select id="selector-programa">
+
+                            <option value="">
+                                Seleccionar programa
+                            </option>
+
+                            <option value="todos">
+                                Todos los programas
+                            </option>
+
+                        </select>
+
+                        <button
+                            class="btn btn-primario"
+                            id="continuar-programa"
+                            disabled>
+
+                            Continuar
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <div
+                    class="programas-grid"
+                    id="programas-grid">
+
+                </div>
+
+                <button
+                    class="btn btn-secundario"
+                    data-ir="dashboard">
+
+                    Regresar
+
+                </button>
+
+            </section>
+
+
+            <!-- ==================================
+                 CONSULTA GENERAL
+            =================================== -->
+
+            <section
+                class="seccion"
+                id="consulta"
+                hidden>
+
+                <div class="encabezado-seccion">
+
+                    <div>
+
+                        <h2>Consulta de convenios</h2>
+
+                        <span class="linea-dorada"></span>
+
+                        <p>
+                            Busca y filtra los convenios institucionales.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <article class="panel">
+
+                    <div class="filtros">
+
+                        <div class="campo-busqueda">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="search"
+                                id="buscar-convenio"
+                                placeholder="Buscar convenio..."
+                                aria-label="Buscar convenio">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="filtro-categoria">
+
+                                Categoría
+
+                            </label>
+
+                            <select id="filtro-categoria">
+
+                                <option value="todos">
+                                    Todas
+                                </option>
+
+                                <option value="prepas-semillero">
+                                    Prepas semillero
+                                </option>
+
+                                <option value="gubernamentales">
+                                    Gubernamentales
+                                </option>
+
+                                <option value="empresariales">
+                                    Empresariales
+                                </option>
+
+                                <option value="beneficios">
+                                    Beneficios
+                                </option>
+
+                                <option value="academico">
+                                    Académico
+                                </option>
+
+                                <option value="intercambio">
+                                    Intercambio
+                                </option>
+
+                                <option value="servicio-social">
+                                    Servicio Social
+                                </option>
+
+                                <option value="practicas-profesionales">
+                                    Prácticas Profesionales
+                                </option>
+
+                                <option value="bolsa-de-trabajo">
+                                    Bolsa de Trabajo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="filtro-estado">
+
+                                Estatus
+
+                            </label>
+
+                            <select id="filtro-estado">
+
+                                <option value="todos">Todos</option>
+
+                                <option value="vigente">Vigente</option>
+
+                                <option value="por-vencer">Por vencer</option>
+
+                                <option value="vencido">Vencido</option>
+
+                                <option value="indefinido">Indefinido</option>
+
+                                <option value="pendiente">Pendiente</option>
+
+                                <option value="sin-vigencia">Sin vigencia</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="filtro-ubicacion">
+
+                                Ubicación
+
+                            </label>
+
+                            <select id="filtro-ubicacion">
+
+                                <option value="todos">
+
+                                    Todas las ubicaciones
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <button
+                            class="btn btn-secundario"
+                            id="limpiar-filtros">
+
+                            <i class="fa-solid fa-filter-circle-xmark"></i>
+
+                            Limpiar filtros
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <div class="barra-resultados">
+
+                    <span
+                        class="contador-resultados"
+                        id="contador-resultados">
+
+                        0 convenios encontrados
+
+                    </span>
+
+                    <div class="selector-vista">
+
+                        <button
+                            class="btn-vista"
+                            id="btn-vista-tarjetas"
+                            data-vista="tarjetas"
+                            aria-label="Vista de tarjetas">
+
+                            <i class="fa-solid fa-table-cells-large"></i>
+
+                        </button>
+
+                        <button
+                            class="btn-vista activo"
+                            id="btn-vista-tabla"
+                            data-vista="tabla"
+                            aria-label="Vista de tabla">
+
+                            <i class="fa-solid fa-list"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="vista-tarjetas" hidden>
+
+                    <div
+                        class="convenios-grid"
+                        id="convenios-grid">
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="tabla-responsive"
+                    id="vista-tabla">
+
+                    <table class="tabla-convenios">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Institución</th>
+
+                                <th>Tipo de convenio</th>
+
+                                <th>Fecha de inicio</th>
+
+                                <th>Vencimiento</th>
+
+                                <th>Estatus</th>
+
+                                <th>Consulta</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabla-convenios"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="paginacion">
+
+                    <button
+                        class="btn-pagina"
+                        id="pagina-anterior">
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <span id="info-pagina">Página 1 de 1</span>
+
+                    <button
+                        class="btn-pagina"
+                        id="pagina-siguiente">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 REPORTES Y ESTADÍSTICAS
+            =================================== -->
+
+            <section
+                class="seccion"
+                id="reportes"
+                hidden>
+
+                <div class="encabezado-seccion">
+
+                    <div>
+
+                        <h2>Reportes y estadísticas</h2>
+
+                        <span class="linea-dorada"></span>
+
+                        <p>
+                            Información de los convenios reales registrados.
+                        </p>
+
+                    </div>
+
+                </div>
 
                 <div class="estadisticas-grid">
 
@@ -311,15 +2970,15 @@
 
                         <div class="icono-estadistica">
 
-                            <i class="fa-solid fa-handshake"></i>
+                            <i class="fa-solid fa-file-contract"></i>
 
                         </div>
 
                         <div>
 
-                            <p>Convenios publicados</p>
+                            <p>Total de convenios</p>
 
-                            <h3 id="total-convenios">—</h3>
+                            <h3 id="total-convenios">0</h3>
 
                         </div>
 
@@ -337,7 +2996,7 @@
 
                             <p>Vigentes</p>
 
-                            <h3 id="total-vigentes">—</h3>
+                            <h3 id="total-vigentes">0</h3>
 
                         </div>
 
@@ -355,7 +3014,7 @@
 
                             <p>Por vencer</p>
 
-                            <h3 id="total-por-vencer">—</h3>
+                            <h3 id="total-por-vencer">0</h3>
 
                         </div>
 
@@ -373,7 +3032,7 @@
 
                             <p>Vencidos</p>
 
-                            <h3 id="total-vencidos">—</h3>
+                            <h3 id="total-vencidos">0</h3>
 
                         </div>
 
@@ -383,15 +3042,33 @@
 
                         <div class="icono-estadistica">
 
-                            <i class="fa-solid fa-calendar-days"></i>
+                            <i class="fa-solid fa-hourglass-half"></i>
 
                         </div>
 
                         <div>
 
-                            <p>Pendientes de iniciar</p>
+                            <p>Pendientes</p>
 
-                            <h3 id="total-pendientes">—</h3>
+                            <h3 id="total-pendientes">0</h3>
+
+                        </div>
+
+                    </article>
+
+                    <article class="tarjeta-estadistica sin-vigencia">
+
+                        <div class="icono-estadistica">
+
+                            <i class="fa-solid fa-infinity"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Sin vigencia o indefinidos</p>
+
+                            <h3 id="total-sin-vigencia">0</h3>
 
                         </div>
 
@@ -399,446 +3076,15 @@
 
                 </div>
 
-                <!-- =====================================
-                     CATEGORÍAS
-                ====================================== -->
-
                 <article class="panel">
 
                     <div class="panel-header">
 
-                        <div>
-
-                            <h3>Categorías de convenios</h3>
-
-                            <p class="texto-secundario">
-
-                                Selecciona una categoría para
-                                consultar los acuerdos disponibles.
-
-                            </p>
-
-                        </div>
+                        <h3>Convenios por categoría</h3>
 
                     </div>
 
-                    <div class="reportes-grid">
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-categoria="academicos">
-
-                            <i class="fa-solid fa-graduation-cap"></i>
-
-                            <span>Académicos</span>
-
-                            <small id="cantidad-academicos">—</small>
-
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-categoria="beneficios">
-
-                            <i class="fa-solid fa-gift"></i>
-
-                            <span>Beneficios</span>
-
-                            <small id="cantidad-beneficios">—</small>
-
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-categoria="empresarial">
-
-                            <i class="fa-solid fa-building"></i>
-
-                            <span>Empresarial</span>
-
-                            <small id="cantidad-empresarial">—</small>
-
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-categoria="academico-intercambio">
-
-                            <i class="fa-solid fa-globe"></i>
-
-                            <span>Académico / Intercambio</span>
-
-                            <small id="cantidad-intercambio">—</small>
-
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-categoria="bolsa-de-trabajo">
-
-                            <i class="fa-solid fa-briefcase"></i>
-
-                            <span>Bolsa de trabajo</span>
-
-                            <small id="cantidad-bolsa">—</small>
-
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-categoria="practicas-profesionales">
-
-                            <i class="fa-solid fa-user-graduate"></i>
-
-                            <span>Prácticas profesionales</span>
-
-                            <small id="cantidad-practicas">—</small>
-
-                        </button>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-categoria="servicio-social">
-
-                            <i class="fa-solid fa-hands-helping"></i>
-
-                            <span>Servicio social</span>
-
-                            <small id="cantidad-servicio">—</small>
-
-                        </button>
-
-                    </div>
-
-                </article>
-
-                <!-- =====================================
-                     CONVENIOS PUBLICADOS
-                ====================================== -->
-
-                <article class="panel panel-convenios-inicio">
-
-                    <div class="panel-header">
-
-                        <div>
-
-                            <h3>
-
-                                <i class="fa-solid fa-handshake"></i>
-
-                                Convenios publicados
-
-                            </h3>
-
-                            <p class="texto-secundario">
-
-                                Conoce nuestras empresas e
-                                instituciones en convenio.
-
-                            </p>
-
-                        </div>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                data-ir="convenios">
-
-                            Ver todos
-
-                            <i class="fa-solid fa-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
-                    <div class="convenios-grid"
-                         id="convenios-inicio"
-                         aria-live="polite">
-
-                        <div class="cargando">
-
-                            <i class="fa-solid fa-spinner fa-spin"></i>
-
-                            Cargando convenios institucionales...
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <!-- =====================================
-                     INSTITUCIONES EN CONVENIO
-                ====================================== -->
-
-                <article class="panel">
-
-                    <div class="panel-header">
-
-                        <div>
-
-                            <h3>
-
-                                Nuestras instituciones en convenio
-
-                            </h3>
-
-                            <p class="texto-secundario">
-
-                                Fortaleciendo la colaboración
-                                institucional.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="instituciones-grid"
-                         id="instituciones-grid"
-                         aria-live="polite">
-
-                        <div class="cargando">
-
-                            Cargando instituciones...
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-                <!-- ÚLTIMA ACTUALIZACIÓN -->
-
-                <div class="actualizacion-informacion">
-
-                    <i class="fa-solid fa-arrows-rotate"></i>
-
-                    <span>
-
-                        Última actualización:
-
-                        <strong id="ultima-actualizacion">—</strong>
-
-                    </span>
-
-                </div>
-
-            </section>
-
-            <!-- =====================================
-                 2. DIRECTORIO DE CONVENIOS
-            ====================================== -->
-
-            <section class="seccion"
-                     id="convenios"
-                     hidden>
-
-                <div class="encabezado-seccion">
-
-                    <div>
-
-                        <h2>Directorio de convenios</h2>
-
-                        <p>
-
-                            Consulta los acuerdos, beneficios
-                            y convenios institucionales autorizados
-                            para publicación.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="panel">
-
-                    <!-- BUSCADOR Y FILTROS -->
-
-                    <div class="filtros">
-
-                        <div class="campo-busqueda">
-
-                            <i class="fa-solid fa-magnifying-glass"></i>
-
-                            <input
-                                type="search"
-                                id="buscar-convenio"
-                                placeholder="Buscar institución, siglas o convenio..."
-                                aria-label="Buscar convenio"
-                                autocomplete="off"
-                            >
-
-                        </div>
-
-                        <!-- CATEGORÍAS -->
-
-                        <div class="campo">
-
-                            <label for="filtro-categoria">
-
-                                Categoría
-
-                            </label>
-
-                            <select id="filtro-categoria">
-
-                                <option value="todos">
-                                    Todas las categorías
-                                </option>
-
-                                <option value="academicos">
-                                    Académicos
-                                </option>
-
-                                <option value="beneficios">
-                                    Beneficios
-                                </option>
-
-                                <option value="empresarial">
-                                    Empresarial
-                                </option>
-
-                                <option value="academico-intercambio">
-                                    Académico / Intercambio
-                                </option>
-
-                                <option value="bolsa-de-trabajo">
-                                    Bolsa de trabajo
-                                </option>
-
-                                <option value="practicas-profesionales">
-                                    Prácticas profesionales
-                                </option>
-
-                                <option value="servicio-social">
-                                    Servicio social
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                        <!-- ESTADOS -->
-
-                        <div class="campo">
-
-                            <label for="filtro-estado">
-
-                                Estado
-
-                            </label>
-
-                            <select id="filtro-estado">
-
-                                <option value="todos">
-                                    Todos los estados
-                                </option>
-
-                                <option value="vigente">
-                                    Vigentes
-                                </option>
-
-                                <option value="por-vencer">
-                                    Por vencer
-                                </option>
-
-                                <option value="vencido">
-                                    Vencidos
-                                </option>
-
-                                <option value="pendiente">
-                                    Pendientes de iniciar
-                                </option>
-
-                                <option value="sin-vigencia">
-                                    Vigencia sin confirmar
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                        <button type="button"
-                                class="btn btn-secundario"
-                                id="limpiar-filtros">
-
-                            <i class="fa-solid fa-filter-circle-xmark"></i>
-
-                            Limpiar filtros
-
-                        </button>
-
-                    </div>
-
-                    <!-- RESULTADOS -->
-
-                    <div class="barra-resultados">
-
-                        <span class="contador-resultados"
-                              id="contador-resultados"
-                              aria-live="polite">
-
-                            Cargando convenios...
-
-                        </span>
-
-                        <div class="selector-vista">
-
-                            <button
-                                type="button"
-                                class="btn-vista activo"
-                                id="btn-vista-tarjetas"
-                                data-vista="tarjetas"
-                                title="Vista de tarjetas"
-                                aria-label="Vista de tarjetas">
-
-                                <i class="fa-solid fa-table-cells-large"></i>
-
-                            </button>
-
-                            <button
-                                type="button"
-                                class="btn-vista"
-                                id="btn-vista-tabla"
-                                data-vista="tabla"
-                                title="Vista de tabla"
-                                aria-label="Vista de tabla">
-
-                                <i class="fa-solid fa-list"></i>
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                    <!-- CONTENEDOR DE TARJETAS -->
-
-                    <div id="vista-tarjetas">
-
-                        <div class="convenios-grid"
-                             id="convenios-grid"
-                             aria-live="polite">
-
-                            <div class="cargando">
-
-                                <i class="fa-solid fa-spinner fa-spin"></i>
-
-                                Cargando información...
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- CONTENEDOR DE TABLA -->
-
-                    <div id="vista-tabla"
-                         class="tabla-responsive"
-                         hidden>
+                    <div class="tabla-responsive">
 
                         <table class="tabla-convenios">
 
@@ -846,32 +3092,59 @@
 
                                 <tr>
 
-                                    <th>Institución</th>
-
                                     <th>Categoría</th>
 
-                                    <th>Fecha de inicio</th>
-
-                                    <th>Vencimiento</th>
-
-                                    <th>Estado</th>
-
-                                    <th>Consulta</th>
+                                    <th>Total de convenios</th>
 
                                 </tr>
 
                             </thead>
 
-                            <tbody id="tabla-convenios">
+                            <tbody>
 
                                 <tr>
+                                    <td>Prepas semillero</td>
+                                    <td id="cantidad-prepas">0</td>
+                                </tr>
 
-                                    <td colspan="6">
+                                <tr>
+                                    <td>Gubernamentales</td>
+                                    <td id="cantidad-gubernamentales">0</td>
+                                </tr>
 
-                                        Cargando convenios...
+                                <tr>
+                                    <td>Empresariales</td>
+                                    <td id="cantidad-empresarial">0</td>
+                                </tr>
 
-                                    </td>
+                                <tr>
+                                    <td>Beneficios</td>
+                                    <td id="cantidad-beneficios">0</td>
+                                </tr>
 
+                                <tr>
+                                    <td>Académico</td>
+                                    <td id="cantidad-academicos">0</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Intercambio</td>
+                                    <td id="cantidad-intercambio">0</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Servicio Social</td>
+                                    <td id="cantidad-servicio">0</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Prácticas Profesionales</td>
+                                    <td id="cantidad-practicas">0</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Bolsa de Trabajo</td>
+                                    <td id="cantidad-bolsa">0</td>
                                 </tr>
 
                             </tbody>
@@ -880,53 +3153,85 @@
 
                     </div>
 
-                    <!-- PAGINACIÓN -->
+                </article>
 
-                    <div class="paginacion">
+                <div class="actualizacion-informacion">
 
-                        <button
-                            type="button"
-                            class="btn btn-secundario"
-                            id="pagina-anterior"
-                            disabled>
+                    <i class="fa-regular fa-clock"></i>
 
-                            <i class="fa-solid fa-chevron-left"></i>
+                    Última actualización:
 
-                            Anterior
-
-                        </button>
-
-                        <span id="info-pagina">
-
-                            Página 1 de 1
-
-                        </span>
-
-                        <button
-                            type="button"
-                            class="btn btn-secundario"
-                            id="pagina-siguiente"
-                            disabled>
-
-                            Siguiente
-
-                            <i class="fa-solid fa-chevron-right"></i>
-
-                        </button>
-
-                    </div>
+                    <span id="ultima-actualizacion"></span>
 
                 </div>
 
             </section>
 
-            <!-- =====================================
-                 3. DOCUMENTOS INSTITUCIONALES
-            ====================================== -->
 
-            <section class="seccion"
-                     id="documentos"
-                     hidden>
+            <!-- ==================================
+                 DIRECTORIO DE INSTITUCIONES
+            =================================== -->
+
+            <section
+                class="seccion"
+                id="catalogos"
+                hidden>
+
+                <div class="encabezado-seccion">
+
+                    <div>
+
+                        <h2>Directorio de instituciones</h2>
+
+                        <span class="linea-dorada"></span>
+
+                        <p>
+                            Instituciones y empresas en convenio.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>Instituciones registradas</h3>
+
+                    </div>
+
+                    <div class="campo-busqueda">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="buscar-institucion"
+                            placeholder="Buscar institución..."
+                            aria-label="Buscar institución">
+
+                    </div>
+
+                    <div
+                        class="instituciones-grid"
+                        id="instituciones-grid">
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ==================================
+                 DOCUMENTOS
+            =================================== -->
+
+            <section
+                class="seccion"
+                id="documentos"
+                hidden>
 
                 <div class="encabezado-seccion">
 
@@ -934,20 +3239,13 @@
 
                         <h2>Documentos institucionales</h2>
 
-                        <p>
-
-                            Consulta los documentos de convenios
-                            autorizados para publicación.
-
-                        </p>
+                        <span class="linea-dorada"></span>
 
                     </div>
 
                 </div>
 
-                <div class="panel">
-
-                    <!-- AVISO DE CONSULTA -->
+                <article class="panel">
 
                     <div class="aviso aviso-info">
 
@@ -955,16 +3253,10 @@
 
                         <div>
 
-                            <strong>Documentos de consulta</strong>
+                            <strong>Consulta documental</strong>
 
                             <p>
-
-                                Los documentos se visualizan
-                                directamente dentro de la plataforma.
-
-                                El visor no incluye opciones
-                                de descarga ni impresión.
-
+                                Documentos autorizados para consulta pública.
                             </p>
 
                         </div>
@@ -973,24 +3265,17 @@
 
                     <div class="panel-header">
 
-                        <h3>
+                        <h3>Documentos disponibles</h3>
 
-                            <i class="fa-solid fa-folder-open"></i>
-
-                            Documentos disponibles
-
-                        </h3>
-
-                        <span class="contador-documentos"
-                              id="total-documentos">
+                        <span
+                            class="contador-documentos"
+                            id="total-documentos">
 
                             0
 
                         </span>
 
                     </div>
-
-                    <!-- BUSCADOR -->
 
                     <div class="filtros">
 
@@ -1001,10 +3286,8 @@
                             <input
                                 type="search"
                                 id="buscar-documento"
-                                placeholder="Buscar documento o institución..."
-                                aria-label="Buscar documento"
-                                autocomplete="off"
-                            >
+                                placeholder="Buscar documento..."
+                                aria-label="Buscar documento">
 
                         </div>
 
@@ -1024,7 +3307,7 @@
 
                                     <th>Categoría</th>
 
-                                    <th>Estado</th>
+                                    <th>Estatus</th>
 
                                     <th>Consulta</th>
 
@@ -1032,35 +3315,25 @@
 
                             </thead>
 
-                            <tbody id="tabla-documentos">
-
-                                <tr>
-
-                                    <td colspan="5">
-
-                                        Cargando documentos...
-
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
+                            <tbody id="tabla-documentos"></tbody>
 
                         </table>
 
                     </div>
 
-                </div>
+                </article>
 
             </section>
 
-            <!-- =====================================
-                 4. CONTACTO INSTITUCIONAL
-            ====================================== -->
 
-            <section class="seccion"
-                     id="contacto"
-                     hidden>
+            <!-- ==================================
+                 CONTACTO INSTITUCIONAL
+            =================================== -->
+
+            <section
+                class="seccion"
+                id="contacto"
+                hidden>
 
                 <div class="encabezado-seccion">
 
@@ -1068,12 +3341,7 @@
 
                         <h2>Contacto institucional</h2>
 
-                        <p>
-
-                            Información y orientación sobre
-                            convenios institucionales.
-
-                        </p>
+                        <span class="linea-dorada"></span>
 
                     </div>
 
@@ -1081,26 +3349,12 @@
 
                 <article class="panel">
 
-                    <div class="panel-header">
-
-                        <h3>
-
-                            <i class="fa-solid fa-building-columns"></i>
-
-                            Vinculación Institucional
-
-                        </h3>
-
-                    </div>
-
                     <div class="contacto-presentacion">
 
                         <img
                             src="./img/logo-ump.jpg"
-                            alt="Universidad Motolinía del Pedregal"
                             class="logo-contacto"
-                            onerror="this.hidden=true"
-                        >
+                            alt="Logotipo UMP">
 
                         <div>
 
@@ -1110,13 +3364,12 @@
 
                             </h3>
 
+                            <h4>Vinculación Institucional</h4>
+
                             <p>
 
-                                Para solicitar información adicional,
-                                aclaraciones sobre beneficios,
-                                requisitos, vigencias o renovación
-                                de convenios, comunícate con
-                                Vinculación Institucional.
+                                Área de atención y seguimiento
+                                de convenios institucionales.
 
                             </p>
 
@@ -1124,105 +3377,122 @@
 
                     </div>
 
-                    <div id="contacto-institucional">
-
-                    </div>
+                    <div id="contacto-institucional"></div>
 
                 </article>
 
             </section>
 
-            <!-- =====================================
-                 PIE DE PÁGINA
-            ====================================== -->
 
-            <footer class="footer">
+            <!-- ==================================
+                 PIE DE PÁGINA
+            =================================== -->
+
+            <footer class="footer-institucional">
 
                 <p>
 
-                    © <span id="anio-actual">2026</span>
+                    &copy; <span id="anio-actual"></span>
 
                     Universidad Motolinía del Pedregal.
 
-                </p>
-
-                <p>
-
-                    Portal de Consulta de Convenios |
-                    Vinculación Institucional
-
-                </p>
-
-                <p>
-
-                    <i class="fa-solid fa-eye"></i>
-
-                    Plataforma de consulta institucional.
+                    Vinculación Institucional.
 
                 </p>
 
             </footer>
 
-        </main>
+        <section id="registro" class="seccion seccion-registro" hidden>
+<div class="registro-encabezado"><div class="registro-identidad"><div class="registro-icono-principal"><i class="fa-solid fa-file-circle-plus"></i></div><span class="registro-linea-dorada"></span><div><h2>Registro de convenios</h2><p>Alta de instituciones y convenios</p></div></div><button type="button" class="btn btn-secundario" data-ir="dashboard">Regresar</button></div>
+<div class="registro-aviso"><i class="fa-solid fa-circle-info"></i><div><strong>Modo demostración</strong><p>Utiliza únicamente información ficticia. El guardado y la carga de archivos requieren la actualización del JavaScript.</p></div></div>
+<form id="form-registro-convenio" onsubmit="return false;">
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-folder-tree"></i><h3>Clasificación del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-categoria">Categoría del convenio *</label><select id="registro-categoria" name="categoria" required><option value="">Seleccionar</option><option value="prepas-semillero">Prepas semillero</option>
+<option value="gubernamentales">Gubernamentales</option>
+<option value="empresariales">Empresariales</option>
+<option value="beneficios">Beneficios a comunidad UMP</option>
+<option value="academico">Académico</option>
+<option value="intercambio">Intercambio</option>
+<option value="servicio-social">Servicio Social</option>
+<option value="practicas-profesionales">Prácticas Profesionales</option>
+<option value="bolsa-de-trabajo">Bolsa de Trabajo</option>
+</select></div><div class="registro-campo"><label for="registro-alcaldia">Alcaldía o ubicación *</label><select id="registro-alcaldia" name="alcaldia" required><option value="">Seleccionar</option><option value="alvaro-obregon">Álvaro Obregón</option>
+<option value="azcapotzalco">Azcapotzalco</option>
+<option value="benito-juarez">Benito Juárez</option>
+<option value="coyoacan">Coyoacán</option>
+<option value="cuajimalpa">Cuajimalpa</option>
+<option value="cuauhtemoc">Cuauhtémoc</option>
+<option value="gustavo-a-madero">Gustavo A. Madero</option>
+<option value="iztacalco">Iztacalco</option>
+<option value="iztapalapa">Iztapalapa</option>
+<option value="magdalena-contreras">Magdalena Contreras</option>
+<option value="miguel-hidalgo">Miguel Hidalgo</option>
+<option value="milpa-alta">Milpa Alta</option>
+<option value="tlahuac">Tláhuac</option>
+<option value="tlalpan">Tlalpan</option>
+<option value="venustiano-carranza">Venustiano Carranza</option>
+<option value="xochimilco">Xochimilco</option>
+<option value="estado-de-mexico">Estado de México</option>
+<option value="otros">Otros estados</option>
+</select></div></div></div></article>
+<div id="registro-ubicacion-adicional" hidden><div class="registro-campo"><label for="registro-municipio">Municipio, estado o país</label><input id="registro-municipio" name="municipio" type="text" ></div>
+</div><div class="registro-ruta"><i class="fa-solid fa-folder-open"></i><strong id="registro-ruta-destino">Convenios / Seleccionar categoría / Seleccionar ubicación</strong></div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-building"></i><h3>Datos de la institución</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-nombre">Nombre de la institución *</label><input id="registro-nombre" name="institucion" type="text" required></div>
+<div class="registro-campo"><label for="registro-siglas">Siglas</label><input id="registro-siglas" name="siglas" type="text" ></div>
+<div class="registro-campo"><label for="registro-tipo">Tipo de documento *</label><select id="registro-tipo" name="tipo" required><option value="">Seleccionar</option><option>Convenio de colaboración</option><option>Carta Compromiso de Descuento</option><option>Convenio específico</option><option>Convenio general</option><option>Convenio de beneficios</option><option>Carta de intención</option><option>Otro</option></select></div><div class="registro-campo"><label for="registro-fecha-documento">Fecha del documento</label><input id="registro-fecha-documento" name="fechaDocumento" type="date" ></div>
+<div class="registro-campo"><label for="registro-folio">Folio</label><input id="registro-folio" name="folio" type="text" readonly placeholder="Generación automática"></div>
+</div><div class="registro-campo"><label for="registro-descripcion">Descripción del convenio</label><textarea id="registro-descripcion" name="descripcion" rows="3"></textarea></div>
+</div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-location-dot"></i><h3>Domicilio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-calle">Calle o avenida</label><input id="registro-calle" name="calle" type="text" ></div>
+<div class="registro-campo"><label for="registro-numero">Número</label><input id="registro-numero" name="numero" type="text" ></div>
+<div class="registro-campo"><label for="registro-colonia">Colonia</label><input id="registro-colonia" name="colonia" type="text" ></div>
+<div class="registro-campo"><label for="registro-cp">Código postal</label><input id="registro-cp" name="codigoPostal" type="text" ></div>
+<div class="registro-campo"><label for="registro-ciudad">Ciudad o estado</label><input id="registro-ciudad" name="ciudad" type="text" ></div>
+</div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-calendar-days"></i><h3>Vigencia del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-fecha-firma">Fecha de firma</label><input id="registro-fecha-firma" name="fechaFirma" type="date" ></div>
+<div class="registro-campo"><label for="registro-fecha-inicio">Fecha de inicio</label><input id="registro-fecha-inicio" name="fechaInicio" type="date" ></div>
+<div class="registro-campo"><label for="registro-fecha-fin">Fecha de vencimiento</label><input id="registro-fecha-fin" name="fechaFin" type="date" ></div>
+</div><div class="registro-opciones-vigencia"><label class="registro-check"><input type="checkbox" id="registro-indefinido" name="vigenciaIndefinida"> Vigencia indefinida</label><label class="registro-check"><input type="checkbox" id="registro-pendiente" name="pendiente"> Pendiente de firma</label></div><div class="registro-estado-automatico">Estatus automático: <span id="registro-estado" class="estado sin-vigencia">Sin vigencia registrada</span></div></div></article>
+<div id="registro-datos-generales"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-address-card"></i><h3>Contacto institucional</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-contacto-nombre">Nombre</label><input id="registro-contacto-nombre" name="contactoNombre" type="text" ></div>
+<div class="registro-campo"><label for="registro-contacto-correo">Correo electrónico</label><input id="registro-contacto-correo" name="contactoCorreo" type="email" ></div>
+<div class="registro-campo"><label for="registro-contacto-telefono">Teléfono</label><input id="registro-contacto-telefono" name="contactoTelefono" type="tel" ></div>
+<div class="registro-campo"><label for="registro-contacto-cargo">Cargo</label><input id="registro-contacto-cargo" name="contactoCargo" type="text" ></div>
+<div class="registro-campo"><label for="registro-contacto-extension">Extensión</label><input id="registro-contacto-extension" name="contactoExtension" type="text" ></div>
+</div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-handshake"></i><h3>Beneficios y condiciones</h3></div><div class="registro-panel-contenido"><div class="registro-campo"><label for="registro-beneficios">Beneficios otorgados (uno por línea)</label><textarea id="registro-beneficios" name="beneficios" rows="3"></textarea></div>
+<div class="registro-campo"><label for="registro-requisitos">Requisitos (uno por línea)</label><textarea id="registro-requisitos" name="requisitos" rows="3"></textarea></div>
+<div class="registro-campo"><label for="registro-renovacion">Condiciones de renovación</label><textarea id="registro-renovacion" name="renovacion" rows="3"></textarea></div>
+<div class="registro-campo"><label for="registro-beneficiarios">Población beneficiaria</label><textarea id="registro-beneficiarios" name="beneficiarios" rows="3"></textarea></div>
+</div></article>
+</div><div id="registro-datos-prepa" hidden><div class="registro-grid registro-grid-2"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-user-tie"></i><h3>Director de la prepa</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-director-nombre">Nombre</label><input id="registro-director-nombre" name="directorNombre" type="text" ></div>
+<div class="registro-campo"><label for="registro-director-correo">Correo electrónico</label><input id="registro-director-correo" name="directorCorreo" type="email" ></div>
+<div class="registro-campo"><label for="registro-director-telefono">Teléfono</label><input id="registro-director-telefono" name="directorTelefono" type="tel" ></div>
+</div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-users"></i><h3>Orientador</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-orientador-nombre">Nombre</label><input id="registro-orientador-nombre" name="orientadorNombre" type="text" ></div>
+<div class="registro-campo"><label for="registro-orientador-correo">Correo electrónico</label><input id="registro-orientador-correo" name="orientadorCorreo" type="email" ></div>
+<div class="registro-campo"><label for="registro-orientador-telefono">Teléfono</label><input id="registro-orientador-telefono" name="orientadorTelefono" type="tel" ></div>
+</div></div></article>
+</div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-calendar-check"></i><h3>Actividades realizadas</h3></div><div class="registro-panel-contenido"><div class="registro-actividades"><div class="registro-actividad"><span>Entrega de placa</span><div class="registro-opciones"><label><input type="radio" name="entregaPlaca" value="true"> Sí</label><label><input type="radio" name="entregaPlaca" value="false" checked> No</label></div></div><div class="registro-actividad"><span>Entrega de carpeta</span><div class="registro-opciones"><label><input type="radio" name="entregaCarpeta" value="true"> Sí</label><label><input type="radio" name="entregaCarpeta" value="false" checked> No</label></div></div><div class="registro-actividad"><span>Visita a la UMP</span><div class="registro-opciones"><label><input type="radio" name="visitaUMP" value="true"> Sí</label><label><input type="radio" name="visitaUMP" value="false" checked> No</label></div></div><div class="registro-actividad"><span>Participación en fútbol interprepas</span><div class="registro-opciones"><label><input type="radio" name="futbolInterprepas" value="true"> Sí</label><label><input type="radio" name="futbolInterprepas" value="false" checked> No</label></div></div></div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-chalkboard"></i><h3>Pláticas realizadas</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-platica-nombre">Nombre de la plática</label><input id="registro-platica-nombre" name="platica-nombre" type="text" ></div>
+<div class="registro-campo"><label for="registro-platica-fecha">Fecha</label><input id="registro-platica-fecha" name="platica-fecha" type="date" ></div>
+</div><button type="button" id="registro-agregar-platica" class="btn btn-secundario">Agregar plática</button><ul id="registro-lista-platicas" class="registro-lista"><li>Sin pláticas registradas.</li></ul></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-graduation-cap"></i><h3>Alumnos inscritos en UMP</h3></div><div class="registro-panel-contenido"><div class="registro-campo"><label for="registro-total-alumnos">Total de alumnos inscritos</label><input id="registro-total-alumnos" name="totalInscritos" type="number" min="0" step="1"></div>
+<small>No introduzcas datos personales de alumnos.</small></div></article>
+</div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-file-pdf"></i><h3>Documentación del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-archivos"><label class="registro-zona-archivo" for="registro-pdf"><i class="fa-solid fa-cloud-arrow-up"></i> Adjuntar convenio PDF<input type="file" id="registro-pdf" name="pdf" accept=".pdf,application/pdf"></label><div id="registro-pdf-info" class="registro-archivo-info" hidden><span id="registro-pdf-nombre"></span><button type="button" id="registro-quitar-pdf" class="btn-accion">Quitar PDF</button></div><label class="registro-zona-archivo" for="registro-logo">Logo institucional<input type="file" id="registro-logo" name="logo" accept="image/jpeg,image/png"></label><div id="registro-logo-preview" hidden><img id="registro-logo-imagen" alt="Vista previa del logo"><button type="button" id="registro-quitar-logo">Quitar logo</button></div></div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-clipboard-list"></i><h3>Observaciones adicionales</h3></div><div class="registro-panel-contenido"><div class="registro-campo"><label for="registro-observaciones">Observaciones</label><textarea id="registro-observaciones" name="observaciones" rows="3"></textarea></div>
+</div></article>
+<div id="registro-mensaje" role="status" hidden></div><div class="registro-acciones"><button type="button" class="btn btn-secundario" data-ir="dashboard">Cancelar</button><button type="reset" class="btn btn-secundario" id="registro-limpiar">Limpiar</button><button type="submit" class="btn btn-primario" id="registro-guardar" disabled>Registrar convenio</button></div></form></section>
+</main>
 
     </div>
 
-    <!-- =====================================
-         MODAL DE INFORMACIÓN DEL CONVENIO
-    ====================================== -->
 
-    <dialog class="modal"
-            id="modal-detalle"
-            aria-labelledby="titulo-modal-detalles">
+    <!-- ==========================================
+         VISOR DE DOCUMENTOS PDF
+    =========================================== -->
 
-        <div class="modal-header">
-
-            <h2 id="titulo-modal-detalles">
-
-                Información del convenio
-
-            </h2>
-
-            <button type="button"
-                    class="btn-cerrar"
-                    data-cerrar="modal-detalle"
-                    aria-label="Cerrar información">
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-        </div>
-
-        <div class="modal-body"
-             id="contenido-detalle">
-
-        </div>
-
-        <div class="modal-footer">
-
-            <button type="button"
-                    class="btn btn-secundario"
-                    data-cerrar="modal-detalle">
-
-                Cerrar
-
-            </button>
-
-        </div>
-
-    </dialog>
-
-    <!-- =====================================
-         NUEVO VISOR PDF PERSONALIZADO
-         SIN BOTONES DE DESCARGA E IMPRESIÓN
-    ====================================== -->
-
-    <dialog class="modal modal-pdf"
-            id="modal-documento"
-            aria-labelledby="titulo-documento">
-
-        <!-- ENCABEZADO DEL VISOR -->
+    <dialog
+        class="modal modal-pdf"
+        id="modal-documento"
+        aria-labelledby="titulo-documento">
 
         <div class="modal-header">
 
@@ -1242,20 +3512,16 @@
 
                     </h2>
 
-                    <small>
-
-                        Universidad Motolinía del Pedregal
-
-                    </small>
+                    <small>Visor de documentos PDF</small>
 
                 </div>
 
             </div>
 
-            <button type="button"
-                    class="btn-cerrar"
-                    data-cerrar="modal-documento"
-                    aria-label="Cerrar documento">
+            <button
+                class="btn-cerrar"
+                data-cerrar="modal-documento"
+                aria-label="Cerrar documento">
 
                 <i class="fa-solid fa-xmark"></i>
 
@@ -1263,24 +3529,16 @@
 
         </div>
 
-        <!-- =====================================
-             BARRA DE HERRAMIENTAS PDF
-        ====================================== -->
+        <!-- CONTROLES DEL PDF -->
 
-        <div class="pdf-toolbar"
-             role="toolbar"
-             aria-label="Controles del documento">
-
-            <!-- NAVEGACIÓN DE PÁGINAS -->
+        <div class="pdf-toolbar">
 
             <div class="pdf-controles">
 
-                <button type="button"
-                        class="pdf-btn"
-                        id="pdf-anterior"
-                        title="Página anterior"
-                        aria-label="Página anterior"
-                        disabled>
+                <button
+                    class="pdf-btn"
+                    id="pdf-anterior"
+                    title="Página anterior">
 
                     <i class="fa-solid fa-chevron-left"></i>
 
@@ -1293,29 +3551,20 @@
                     <input
                         type="number"
                         id="pdf-pagina-actual"
-                        value="1"
                         min="1"
-                        max="1"
-                        aria-label="Número de página"
-                        disabled
-                    >
+                        value="1"
+                        aria-label="Número de página">
 
                     <span>de</span>
 
-                    <strong id="pdf-total-paginas">
-
-                        —
-
-                    </strong>
+                    <strong id="pdf-total-paginas">1</strong>
 
                 </div>
 
-                <button type="button"
-                        class="pdf-btn"
-                        id="pdf-siguiente"
-                        title="Página siguiente"
-                        aria-label="Página siguiente"
-                        disabled>
+                <button
+                    class="pdf-btn"
+                    id="pdf-siguiente"
+                    title="Página siguiente">
 
                     <i class="fa-solid fa-chevron-right"></i>
 
@@ -1323,47 +3572,40 @@
 
             </div>
 
-            <div class="pdf-separador"></div>
-
-            <!-- CONTROLES DE ZOOM -->
+            <span class="pdf-separador"></span>
 
             <div class="pdf-controles">
 
-                <button type="button"
-                        class="pdf-btn"
-                        id="pdf-zoom-menos"
-                        title="Reducir documento"
-                        aria-label="Reducir documento"
-                        disabled>
+                <button
+                    class="pdf-btn"
+                    id="pdf-zoom-menos"
+                    title="Reducir zoom">
 
                     <i class="fa-solid fa-minus"></i>
 
                 </button>
 
-                <span id="pdf-zoom-valor"
-                      class="pdf-zoom-valor">
+                <span
+                    class="pdf-zoom-valor"
+                    id="pdf-zoom-valor">
 
                     100%
 
                 </span>
 
-                <button type="button"
-                        class="pdf-btn"
-                        id="pdf-zoom-mas"
-                        title="Ampliar documento"
-                        aria-label="Ampliar documento"
-                        disabled>
+                <button
+                    class="pdf-btn"
+                    id="pdf-zoom-mas"
+                    title="Aumentar zoom">
 
                     <i class="fa-solid fa-plus"></i>
 
                 </button>
 
-                <button type="button"
-                        class="pdf-btn"
-                        id="pdf-ajustar"
-                        title="Ajustar al ancho"
-                        aria-label="Ajustar al ancho"
-                        disabled>
+                <button
+                    class="pdf-btn"
+                    id="pdf-ajustar"
+                    title="Ajustar documento">
 
                     <i class="fa-solid fa-arrows-left-right"></i>
 
@@ -1371,20 +3613,19 @@
 
             </div>
 
-            <div class="pdf-separador"></div>
-
-            <!-- PANTALLA COMPLETA -->
+            <span class="pdf-separador"></span>
 
             <div class="pdf-controles">
 
-                <button type="button"
-                        class="pdf-btn"
-                        id="pdf-pantalla-completa"
-                        title="Pantalla completa"
-                        aria-label="Pantalla completa">
+                <button
+                    class="pdf-btn"
+                    id="pdf-pantalla-completa"
+                    title="Pantalla completa">
 
-                    <i class="fa-solid fa-expand"
-                       id="pdf-icono-pantalla">
+                    <i
+                        class="fa-solid fa-expand"
+                        id="pdf-icono-pantalla">
+
                     </i>
 
                 </button>
@@ -1393,93 +3634,58 @@
 
         </div>
 
-        <!-- =====================================
-             ÁREA DE VISUALIZACIÓN DEL DOCUMENTO
-        ====================================== -->
+        <!-- VISUALIZACIÓN -->
 
-        <div class="visor-pdf"
-             id="visor-pdf">
+        <div class="visor-pdf" id="visor-pdf">
 
-            <!-- MENSAJE DE CARGA -->
-
-            <div class="pdf-cargando"
-                 id="pdf-cargando"
-                 role="status"
-                 aria-live="polite"
-                 hidden>
+            <div
+                class="pdf-cargando"
+                id="pdf-cargando"
+                hidden>
 
                 <i class="fa-solid fa-spinner fa-spin"></i>
 
-                <p>
-
-                    Cargando documento institucional...
-
-                </p>
+                <p>Cargando documento...</p>
 
             </div>
 
-            <!-- MENSAJE DE ERROR -->
-
-            <div class="pdf-error"
-                 id="pdf-error"
-                 role="alert"
-                 hidden>
+            <div
+                class="pdf-error"
+                id="pdf-error"
+                hidden>
 
                 <i class="fa-solid fa-triangle-exclamation"></i>
 
-                <h3>
+                <h3>Error al visualizar el documento</h3>
 
-                    Documento no disponible
+                <p id="pdf-error-mensaje"></p>
 
-                </h3>
+                <button
+                    class="btn btn-secundario"
+                    id="pdf-reintentar">
 
-                <p id="pdf-error-mensaje">
-
-                    No fue posible visualizar el documento.
-
-                </p>
-
-                <button type="button"
-                        class="btn btn-secundario"
-                        id="pdf-reintentar">
-
-                    <i class="fa-solid fa-arrows-rotate"></i>
-
-                    Intentar nuevamente
+                    Reintentar
 
                 </button>
 
             </div>
 
-            <!-- CONTENEDOR DE PÁGINAS -->
+            <div
+                class="pdf-contenedor-pagina"
+                id="pdf-contenedor-pagina"
+                hidden>
 
-            <div class="pdf-contenedor-pagina"
-                 id="pdf-contenedor-pagina"
-                 hidden>
-
-                <!-- PDF.JS DIBUJARÁ EL DOCUMENTO AQUÍ -->
-
-                <canvas id="pdf-canvas"
-                        aria-label="Página del documento PDF">
-
-                    Tu navegador no permite visualizar
-                    este documento.
-
-                </canvas>
+                <canvas id="pdf-canvas"></canvas>
 
             </div>
 
         </div>
 
-        <!-- =====================================
-             PIE DEL VISOR PDF
-        ====================================== -->
-
         <div class="modal-footer pdf-footer">
 
             <div class="pdf-aviso-consulta">
 
-                <i class="fa-solid fa-eye"></i>
+                <i class="fa-solid fa-circle-info"></i>
 
                 <span>
 
@@ -1489,13 +3695,11 @@
 
             </div>
 
-            <button type="button"
-                    class="btn btn-secundario"
-                    data-cerrar="modal-documento">
+            <button
+                class="btn btn-secundario"
+                data-cerrar="modal-documento">
 
-                <i class="fa-solid fa-xmark"></i>
-
-                Cerrar documento
+                Cerrar
 
             </button>
 
@@ -1503,9 +3707,10 @@
 
     </dialog>
 
-    <!-- =====================================
-         PLANTILLA DE CONVENIOS
-    ====================================== -->
+
+    <!-- ==========================================
+         PLANTILLA DE TARJETAS DE CONVENIOS
+    =========================================== -->
 
     <template id="plantilla-convenio">
 
@@ -1515,12 +3720,16 @@
 
                 <div class="convenio-logo">
 
-                    <img class="imagen-institucion"
-                         alt=""
-                         hidden>
+                    <img
+                        class="imagen-institucion"
+                        alt=""
+                        hidden>
 
-                    <i class="fa-solid fa-building-columns logo-alternativo">
-                    </i>
+                    <span class="logo-alternativo">
+
+                        <i class="fa-solid fa-building"></i>
+
+                    </span>
 
                 </div>
 
@@ -1536,25 +3745,25 @@
 
             </div>
 
-            <div class="convenio-estado">
+            <div class="convenio-card-body">
 
-                <span class="estado"></span>
+                <p class="convenio-descripcion"></p>
+
+                <div class="convenio-estado">
+
+                    <span class="estado"></span>
+
+                </div>
+
+                <div class="beneficios-resumen"></div>
 
             </div>
-
-            <p class="convenio-descripcion"></p>
 
             <div class="convenio-fechas">
 
                 <div>
 
-                    <small>
-
-                        <i class="fa-solid fa-calendar-check"></i>
-
-                        Inicio
-
-                    </small>
+                    <small>Fecha de inicio</small>
 
                     <strong class="fecha-inicio"></strong>
 
@@ -1562,13 +3771,7 @@
 
                 <div>
 
-                    <small>
-
-                        <i class="fa-solid fa-calendar-xmark"></i>
-
-                        Vencimiento
-
-                    </small>
+                    <small>Vencimiento</small>
 
                     <strong class="fecha-vencimiento"></strong>
 
@@ -1576,24 +3779,19 @@
 
             </div>
 
-            <div class="beneficios-resumen">
-
-            </div>
-
             <div class="convenio-card-footer">
 
-                <button type="button"
-                        class="btn btn-primario btn-consultar">
+                <button class="btn btn-primario btn-consultar">
 
-                    <i class="fa-solid fa-eye"></i>
+                    <i class="fa-regular fa-eye"></i>
 
-                    Consultar convenio
+                    Consultar
 
                 </button>
 
-                <button type="button"
-                        class="btn btn-secundario btn-ver-pdf"
-                        hidden>
+                <button
+                    class="btn btn-secundario btn-ver-pdf"
+                    hidden>
 
                     <i class="fa-solid fa-file-pdf"></i>
 
@@ -1607,31 +3805,151 @@
 
     </template>
 
-    <!-- =====================================
+
+    <!-- ==========================================
          PLANTILLA DE INSTITUCIONES
-    ====================================== -->
+    =========================================== -->
 
     <template id="plantilla-institucion">
 
-        <button type="button"
-                class="institucion-card">
+        <article class="institucion-card">
 
             <div class="institucion-logo">
 
-                <img class="imagen-institucion"
-                     alt=""
-                     hidden>
+                <img
+                    class="imagen-institucion"
+                    alt=""
+                    hidden>
 
-                <i class="fa-solid fa-building-columns logo-alternativo">
-                </i>
+                <span class="logo-alternativo">
+
+                    <i class="fa-solid fa-building"></i>
+
+                </span>
 
             </div>
 
-            <strong class="nombre-institucion"></strong>
+            <h3 class="nombre-institucion"></h3>
 
-            <small class="siglas-institucion"></small>
+            <p class="siglas-institucion"></p>
 
-        </button>
+            <button class="btn btn-secundario btn-consultar">
+
+                <i class="fa-regular fa-eye"></i>
+
+                Consultar
+
+            </button>
+
+        </article>
+
+    </template>
+
+
+    <!-- ==========================================
+         PLANTILLA DE FILAS POR UBICACIÓN
+    =========================================== -->
+
+    <template id="plantilla-fila-ubicacion">
+
+        <tr class="fila-institucion">
+
+            <td>
+
+                <div class="institucion-listado">
+
+                    <i class="fa-solid fa-landmark icono-institucion"></i>
+
+                    <div class="institucion-identidad-listado">
+
+                        <strong class="nombre-institucion"></strong>
+
+                        <small
+                            class="etiqueta-demostracion"
+                            hidden>
+
+                            Ejemplo demostrativo
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </td>
+
+            <td class="fecha-firma">
+
+                <div class="fecha-tabla">
+
+                    <i class="fa-regular fa-calendar-days"></i>
+
+                    <span class="texto-fecha-firma"></span>
+
+                </div>
+
+            </td>
+
+            <td class="fecha-vencimiento">
+
+                <div class="fecha-tabla">
+
+                    <i class="fa-regular fa-calendar-days icono-vencimiento"></i>
+
+                    <span class="texto-fecha-vencimiento"></span>
+
+                </div>
+
+            </td>
+
+            <td class="columna-estatus">
+
+                <span class="estado estado-listado">
+
+                    <i class="icono-estado"></i>
+
+                    <span class="texto-estado"></span>
+
+                </span>
+
+            </td>
+
+            <td class="columna-acciones">
+
+                <div class="acciones-listado">
+
+                    <button
+                        class="btn-accion btn-consultar"
+                        aria-label="Consultar convenio">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+    </template>
+
+
+    <!-- ==========================================
+         PLANTILLA DE ALUMNOS DEMOSTRATIVOS
+    =========================================== -->
+
+    <template id="plantilla-alumno-prepa">
+
+        <tr>
+
+            <td class="prepa-alumno-nombre"></td>
+
+            <td class="prepa-alumno-programa"></td>
+
+            <td class="prepa-alumno-periodo"></td>
+
+        </tr>
 
     </template>
 

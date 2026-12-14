@@ -1,4 +1,3 @@
-
 {
     "institucion": {
         "nombre": "Universidad Motolinía del Pedregal",
@@ -6,11 +5,11 @@
         "area": "Vinculación Institucional"
     },
 
-    "ultimaActualizacion": "2026-12-07",
+    "ultimaActualizacion": "2026-12-14",
 
     "convenios": [
         {
-            "id": "SEP-2026-001",
+            "id": "SEP-2027-001",
 
             "institucion": "Secretaría de Educación Pública",
 
@@ -18,7 +17,7 @@
 
             "titulo": "Carta Compromiso de Descuento",
 
-            "categoria": "Beneficios",
+            "categoria": "gubernamentales",
 
             "publicado": true,
 
@@ -26,13 +25,58 @@
 
             "visibilidad": "publico",
 
+            "demostracion": false,
+
+            "formalizado": false,
+
+            "registroLocal": false,
+
             "logo": "./img/logo-sep.jpeg",
 
             "descripcion": "Convenio de beneficios educativos dirigido al personal de la Secretaría de Educación Pública y sus familiares en línea directa, mediante becas y descuentos en los programas académicos de la Universidad Motolinía del Pedregal.",
 
-            "fechaInicio": "2026-01-15",
+            "alcaldia": "benito-juarez",
 
-            "fechaFin": "2026-12-31",
+            "ubicacion": "benito-juarez",
+
+            "domicilio": {
+                "calle": "Av. Universidad",
+                "numero": "1200, Nivel 3-10",
+                "colonia": "Xoco",
+                "alcaldia": "Benito Juárez",
+                "codigoPostal": "03330",
+                "ciudad": "Ciudad de México",
+                "estado": ""
+            },
+
+            "contacto": {
+                "nombre": "Lic. Edgar Armando López Leyva",
+                "cargo": "Enlace Administrativo de la Dirección General de Recursos Humanos y Organización",
+                "correo": "",
+                "telefono": "",
+                "extension": ""
+            },
+
+            "fechaDocumento": "2026-12-02",
+
+            "fechaFirma": "",
+
+            "fechaInicio": "2027-01-02",
+
+            "fechaFin": "2027-12-31",
+
+            "vigenciaIndefinida": false,
+
+            "estatus": "pendiente",
+
+            "programas": [],
+
+            "beneficiarios": [
+                "Personal de la Secretaría de Educación Pública",
+                "Cónyuges",
+                "Ascendientes en línea directa",
+                "Descendientes en línea directa"
+            ],
 
             "beneficios": [
                 {
@@ -58,16 +102,23 @@
             ],
 
             "requisitos": [
-                "Ser parte del personal de la Secretaría de Educación Pública o familiar en línea directa.",
-                "Comprobar el promedio académico correspondiente al beneficio solicitado.",
-                "Cumplir con los requisitos establecidos en los reglamentos internos de la Universidad.",
-                "El Doctorado en Diseño Interior y la Maestría en Gestión e Innovación Educativa cuentan con un tratamiento personalizado de becas y descuentos."
+                "Presentar identificación vigente y/o comprobante de pago con identificación que acredite la pertenencia a la SEP.",
+                "Realizar el proceso de admisión y entregar la documentación requerida para la inscripción.",
+                "Cumplir con los requisitos académicos, el perfil de ingreso y las políticas establecidas por la UMP.",
+                "Cumplir con el reglamento interno de la Universidad.",
+                "Estar al corriente de los pagos correspondientes."
             ],
 
             "renovacion": [
-                "El convenio actual tiene vigencia hasta el 31 de diciembre de 2026.",
-                "La continuidad de los beneficios para 2027 está sujeta a la confirmación de la renovación."
+                "Acreditar la pertenencia a la SEP en cada ciclo escolar.",
+                "Mantener un promedio mínimo de 9.",
+                "Cumplir con un mínimo del 80% de asistencia a clases.",
+                "No reprobar ninguna materia.",
+                "Estar al corriente de los pagos.",
+                "Cumplir con el Reglamento de Becas de la Universidad."
             ],
+
+            "observaciones": "El Doctorado en Diseño Interior y la Maestría en Gestión e Innovación Educativa cuentan con un tratamiento personalizado de becas. También podrán aplicarse promociones especiales superiores a los porcentajes establecidos cuando la Universidad las ofrezca al público en general.",
 
             "documentos": [
                 {
@@ -76,7 +127,27 @@
                 }
             ],
 
-            "actualizacion": "2026-12-07"
+            "apartados": [
+                {
+                    "titulo": "Formas de pago",
+                    "tipo": "lista",
+                    "anchoCompleto": false,
+                    "elementos": [
+                        "Transferencia bancaria",
+                        "Tarjeta de débito",
+                        "Tarjeta de crédito",
+                        "Efectivo en las instalaciones de la Universidad"
+                    ]
+                },
+                {
+                    "titulo": "Sede de la Universidad",
+                    "tipo": "texto",
+                    "anchoCompleto": false,
+                    "contenido": "Av. de las Fuentes No. 525, Col. Jardines del Pedregal, Alcaldía Álvaro Obregón, C.P. 01900, Ciudad de México."
+                }
+            ],
+
+            "actualizacion": "2026-12-14"
         }
     ]
 }
