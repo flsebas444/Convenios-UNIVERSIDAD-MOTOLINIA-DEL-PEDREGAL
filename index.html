@@ -33,7 +33,7 @@
 
     <!-- ESTILOS -->
 
-    <link rel="stylesheet" href="style.css?v=20261215">
+    <link rel="stylesheet" href="style.css?v=20261215-academico">
 
     <style>
         [hidden],
@@ -3439,6 +3439,370 @@
 </div><div class="gub-otros"><i class="fa-solid fa-handshake"></i><strong>Tiene otros convenios con la UMP</strong><span id="gub-otros-estado">—</span><span>Convenios adicionales:</span><div id="gub-otros-lista">—</div></div>
 <article class="gub-panel gub-complementario"><h3 class="gub-panel-titulo"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Beneficios y condiciones</h3><div class="gub-panel-contenido"><div class="gub-condicion"><h4>Beneficios</h4><ul id="gub-beneficios"></ul></div><div class="gub-condicion"><h4>Requisitos</h4><ul id="gub-requisitos"></ul></div><div class="gub-condicion"><h4>Beneficiarios</h4><ul id="gub-beneficiarios"></ul></div><div class="gub-condicion"><h4>Renovación</h4><ul id="gub-renovacion"></ul></div><div class="gub-campo"><span>Observaciones</span><span class="gub-valor" id="gub-observaciones">—</span></div></div></article>
 </section>
+<section aria-labelledby="acad-titulo" class="seccion seccion-detalle-academico" hidden="" id="detalle-academico">
+ <div class="acad-encabezado">
+  <div class="acad-identidad">
+   <i aria-hidden="true" class="fa-solid fa-graduation-cap">
+   </i>
+   <div>
+    <h2 id="acad-titulo">
+     Detalle del Convenio Académico
+    </h2>
+    <p>
+     Información y seguimiento del convenio
+    </p>
+   </div>
+  </div>
+  <div class="acad-acciones">
+   <button class="btn btn-secundario" id="acad-regresar" type="button">
+    <i class="fa-solid fa-arrow-left">
+    </i>
+    Regresar
+   </button>
+   <button class="btn btn-secundario" hidden="" id="acad-editar" type="button">
+    Editar en Registro
+   </button>
+   <button class="btn btn-primario" disabled="" id="acad-ver-pdf" type="button">
+    Visualizar PDF
+   </button>
+  </div>
+ </div>
+ <div class="aviso-demostracion" hidden="" id="acad-aviso-demostracion">
+  Convenio demostrativo. Información ficticia para fines de presentación.
+ </div>
+ <div class="acad-resumen">
+  <div class="acad-campo">
+   <span>
+    Institución
+   </span>
+   <span class="acad-valor" id="acad-institucion">
+    —
+   </span>
+  </div>
+  <div class="acad-campo">
+   <span>
+    Firma del convenio
+   </span>
+   <span class="acad-valor" id="acad-firma">
+    —
+   </span>
+  </div>
+  <div class="acad-campo">
+   <span>
+    Vencimiento
+   </span>
+   <span class="acad-valor" id="acad-vencimiento">
+    —
+   </span>
+  </div>
+  <div class="acad-campo">
+   <span>
+    Estatus
+   </span>
+   <span class="acad-valor" id="acad-estado">
+    —
+   </span>
+  </div>
+ </div>
+ <div class="acad-grid">
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-building-columns">
+    </i>
+    Datos de la institución
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Tipo de institución
+     </span>
+     <span class="acad-valor" id="acad-tipo">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Giro / ámbito
+     </span>
+     <span class="acad-valor" id="acad-ambito">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Descripción
+     </span>
+     <span class="acad-valor" id="acad-descripcion">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-location-dot">
+    </i>
+    Domicilio de la institución
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Dirección
+     </span>
+     <span class="acad-valor" id="acad-direccion">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Colonia
+     </span>
+     <span class="acad-valor" id="acad-colonia">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      C.P.
+     </span>
+     <span class="acad-valor" id="acad-cp">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Alcaldía
+     </span>
+     <span class="acad-valor" id="acad-alcaldia">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Ciudad
+     </span>
+     <span class="acad-valor" id="acad-ciudad">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-user">
+    </i>
+    Responsable de vinculación
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Nombre
+     </span>
+     <span class="acad-valor" id="acad-responsable-nombre">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Puesto
+     </span>
+     <span class="acad-valor" id="acad-responsable-puesto">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Correo
+     </span>
+     <span class="acad-valor" id="acad-responsable-correo">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Teléfono
+     </span>
+     <span class="acad-valor" id="acad-responsable-telefono">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-user">
+    </i>
+    Contacto
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Nombre
+     </span>
+     <span class="acad-valor" id="acad-seguimiento-nombre">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Puesto
+     </span>
+     <span class="acad-valor" id="acad-seguimiento-puesto">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Correo
+     </span>
+     <span class="acad-valor" id="acad-seguimiento-correo">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Teléfono
+     </span>
+     <span class="acad-valor" id="acad-seguimiento-telefono">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+ </div>
+ <div class="acad-actividades">
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-calendar-check">
+    </i>
+    Actividades realizadas
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-tabla-scroll">
+     <table class="acad-tabla">
+      <thead>
+       <tr>
+        <th>
+         Actividad
+        </th>
+        <th>
+         Fecha
+        </th>
+        <th>
+         Comentarios
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>
+         <span id="acad-actividad-clase-espejo-estado">
+          —
+         </span>
+         Clase espejo
+        </td>
+        <td id="acad-actividad-clase-espejo-fecha">
+         —
+        </td>
+        <td id="acad-actividad-clase-espejo-comentarios">
+         —
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <span id="acad-actividad-sinodales-estado">
+          —
+         </span>
+         Apoyo de sinodales
+        </td>
+        <td id="acad-actividad-sinodales-fecha">
+         —
+        </td>
+        <td id="acad-actividad-sinodales-comentarios">
+         —
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <span id="acad-actividad-congreso-estado">
+          —
+         </span>
+         Congreso
+        </td>
+        <td id="acad-actividad-congreso-fecha">
+         —
+        </td>
+        <td id="acad-actividad-congreso-comentarios">
+         —
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <span id="acad-actividad-otra-estado">
+          —
+         </span>
+         Otra
+        </td>
+        <td id="acad-actividad-otra-fecha">
+         —
+        </td>
+        <td id="acad-actividad-otra-comentarios">
+         —
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </article>
+ </div>
+ <article class="acad-panel acad-complementario">
+  <h3 class="acad-panel-titulo">
+   <i aria-hidden="true" class="fa-solid fa-handshake">
+   </i>
+   Beneficios y condiciones
+  </h3>
+  <div class="acad-panel-contenido">
+   <div class="acad-condicion">
+    <h4>
+     Beneficios
+    </h4>
+    <ul id="acad-beneficios">
+    </ul>
+   </div>
+   <div class="acad-condicion">
+    <h4>
+     Requisitos
+    </h4>
+    <ul id="acad-requisitos">
+    </ul>
+   </div>
+   <div class="acad-condicion">
+    <h4>
+     Beneficiarios
+    </h4>
+    <ul id="acad-beneficiarios">
+    </ul>
+   </div>
+   <div class="acad-condicion">
+    <h4>
+     Renovación
+    </h4>
+    <ul id="acad-renovacion">
+    </ul>
+   </div>
+   <div class="acad-campo">
+    <span>
+     Observaciones
+    </span>
+    <span class="acad-valor" id="acad-observaciones">
+     —
+    </span>
+   </div>
+  </div>
+ </article>
+</section>
+
 <section id="detalle-empresarial" class="seccion seccion-detalle-empresarial" hidden aria-labelledby="emp-titulo">
 <div class="emp-encabezado"><div class="emp-identidad"><i class="fa-solid fa-building" aria-hidden="true"></i><div><h2 id="emp-titulo">Detalle del Convenio Empresarial</h2><p>Información y seguimiento del convenio</p></div></div><div class="emp-acciones"><button type="button" id="emp-regresar" class="btn btn-secundario"><i class="fa-solid fa-arrow-left"></i> Regresar</button><button type="button" id="emp-editar" class="btn btn-secundario" hidden>Editar en Registro</button><button type="button" id="emp-ver-pdf" class="btn btn-primario" disabled>Visualizar PDF</button></div></div>
 <div id="emp-aviso-demostracion" class="aviso-demostracion" hidden>Convenio demostrativo. Información ficticia para fines de presentación.</div>
@@ -3532,6 +3896,233 @@
 </div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-calendar-check"></i><h3>Actividades realizadas</h3></div><div class="registro-panel-contenido"><div class="emp-tabla-scroll"><table class="emp-tabla registro-emp-tabla"><thead><tr><th>Actividad</th><th>Fecha</th><th>Comentarios</th></tr></thead><tbody><tr><td><label><input type="checkbox" id="registro-emp-actividad-reunion" name="emp-actividad-reunion"> Reunión de vinculación</label></td><td><input type="date" id="registro-emp-actividad-reunion-fecha" name="emp-actividad-reunion-fecha" aria-label="Fecha: Reunión de vinculación"></td><td><input type="text" id="registro-emp-actividad-reunion-comentarios" name="emp-actividad-reunion-comentarios" aria-label="Comentarios: Reunión de vinculación" placeholder="Comentarios..."></td></tr><tr><td><label><input type="checkbox" id="registro-emp-actividad-platica" name="emp-actividad-platica"> Plática informativa</label></td><td><input type="date" id="registro-emp-actividad-platica-fecha" name="emp-actividad-platica-fecha" aria-label="Fecha: Plática informativa"></td><td><input type="text" id="registro-emp-actividad-platica-comentarios" name="emp-actividad-platica-comentarios" aria-label="Comentarios: Plática informativa" placeholder="Comentarios..."></td></tr><tr><td><label><input type="checkbox" id="registro-emp-actividad-visita" name="emp-actividad-visita"> Visita a la UMP</label></td><td><input type="date" id="registro-emp-actividad-visita-fecha" name="emp-actividad-visita-fecha" aria-label="Fecha: Visita a la UMP"></td><td><input type="text" id="registro-emp-actividad-visita-comentarios" name="emp-actividad-visita-comentarios" aria-label="Comentarios: Visita a la UMP" placeholder="Comentarios..."></td></tr><tr><td><label><input id="registro-emp-actividad-feria" name="emp-actividad-feria" type="checkbox"/> Feria de beneficios</label></td><td><input aria-label="Fecha: Feria de beneficios" id="registro-emp-actividad-feria-fecha" name="emp-actividad-feria-fecha" type="date"/></td><td><input aria-label="Comentarios: Feria de beneficios" id="registro-emp-actividad-feria-comentarios" name="emp-actividad-feria-comentarios" placeholder="Comentarios..." type="text"/></td></tr><tr><td><label><input type="checkbox" id="registro-emp-actividad-otra" name="emp-actividad-otra"> Otra</label></td><td><input type="date" id="registro-emp-actividad-otra-fecha" name="emp-actividad-otra-fecha" aria-label="Fecha: Otra"></td><td><input type="text" id="registro-emp-actividad-otra-comentarios" name="emp-actividad-otra-comentarios" aria-label="Comentarios: Otra" placeholder="Comentarios..."></td></tr></tbody></table></div><div class="registro-campo"><label for="registro-emp-otra-nombre">Especificar otra actividad</label><input id="registro-emp-otra-nombre" name="emp-otra-nombre" type="text" ></div></div></article>
 <article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-graduation-cap"></i><h3>Personas inscritas de esta empresa</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-emp-licenciatura">Licenciatura</label><input id="registro-emp-licenciatura" name="emp-licenciatura" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-emp-maestria">Maestría</label><input id="registro-emp-maestria" name="emp-maestria" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-emp-especialidad">Especialidad</label><input id="registro-emp-especialidad" name="emp-especialidad" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-emp-doctorado">Doctorado</label><input id="registro-emp-doctorado" name="emp-doctorado" type="number" min="0" step="1"></div></div><p>Total de personas inscritas: <output id="registro-emp-total" aria-live="polite">—</output></p><small>Registra únicamente cantidades, sin datos personales de estudiantes.</small></div></article>
 <article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-handshake"></i><h3>Otros convenios con la UMP</h3></div><div class="registro-panel-contenido"><fieldset><legend>¿Tiene otros convenios?</legend><label><input type="radio" name="emp-otros" value="si"> Sí</label> <label><input type="radio" name="emp-otros" value="no"> No</label></fieldset><div id="registro-emp-otros-lista" hidden><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="practicas-profesionales"> Prácticas profesionales</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="bolsa-de-trabajo"> Bolsa de trabajo</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="academico"> Colaboración académica</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="servicio-social"> Servicio social</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="intercambio"> Intercambio</label></div></div></article>
+</div>
+
+<div hidden="" id="registro-datos-academico">
+ <div class="registro-aviso">
+  <i class="fa-solid fa-landmark">
+  </i>
+  <div>
+   <strong>
+    Información exclusiva de Convenios académicos
+   </strong>
+   <p>
+    Utiliza datos de prueba mientras el portal no cuente con permisos de acceso.
+   </p>
+  </div>
+ </div>
+ <article class="registro-panel">
+  <div class="registro-panel-titulo">
+   <i class="fa-solid fa-building-columns">
+   </i>
+   <h3>
+    Datos de la institución
+   </h3>
+  </div>
+  <div class="registro-panel-contenido">
+   <div class="registro-grid registro-grid-2">
+    <div class="registro-campo">
+     <label for="registro-acad-tipo">
+      Tipo de institución
+     </label>
+     <select disabled="" id="registro-acad-tipo" name="acad-tipo">
+      <option value="">
+       Seleccionar
+      </option>
+      <option value="Universidad pública">
+       Universidad pública
+      </option>
+      <option value="Universidad privada">
+       Universidad privada
+      </option>
+      <option value="Instituto de educación superior">
+       Instituto de educación superior
+      </option>
+      <option value="Centro de investigación">
+       Centro de investigación
+      </option>
+      <option value="Otra institución educativa">
+       Otra institución educativa
+      </option>
+     </select>
+    </div>
+    <div class="registro-campo">
+     <label for="registro-acad-ambito">
+      Giro / ámbito
+     </label>
+     <input disabled="" id="registro-acad-ambito" name="acad-ambito" type="text"/>
+    </div>
+   </div>
+  </div>
+ </article>
+ <div class="registro-grid registro-grid-2">
+  <article class="registro-panel">
+   <div class="registro-panel-titulo">
+    <i class="fa-solid fa-user">
+    </i>
+    <h3>
+     Responsable de vinculación
+    </h3>
+   </div>
+   <div class="registro-panel-contenido">
+    <div class="registro-grid registro-grid-2">
+     <div class="registro-campo">
+      <label for="registro-acad-responsable-nombre">
+       Nombre
+      </label>
+      <input disabled="" id="registro-acad-responsable-nombre" name="acad-responsable-nombre" type="text"/>
+     </div>
+     <div class="registro-campo">
+      <label for="registro-acad-responsable-puesto">
+       Puesto
+      </label>
+      <input disabled="" id="registro-acad-responsable-puesto" name="acad-responsable-puesto" type="text"/>
+     </div>
+     <div class="registro-campo">
+      <label for="registro-acad-responsable-correo">
+       Correo
+      </label>
+      <input disabled="" id="registro-acad-responsable-correo" name="acad-responsable-correo" type="email"/>
+     </div>
+     <div class="registro-campo">
+      <label for="registro-acad-responsable-telefono">
+       Teléfono
+      </label>
+      <input disabled="" id="registro-acad-responsable-telefono" name="acad-responsable-telefono" type="tel"/>
+     </div>
+    </div>
+   </div>
+  </article>
+  <article class="registro-panel">
+   <div class="registro-panel-titulo">
+    <i class="fa-solid fa-user">
+    </i>
+    <h3>
+     Contacto
+    </h3>
+   </div>
+   <div class="registro-panel-contenido">
+    <div class="registro-grid registro-grid-2">
+     <div class="registro-campo">
+      <label for="registro-acad-seguimiento-nombre">
+       Nombre
+      </label>
+      <input disabled="" id="registro-acad-seguimiento-nombre" name="acad-seguimiento-nombre" type="text"/>
+     </div>
+     <div class="registro-campo">
+      <label for="registro-acad-seguimiento-puesto">
+       Puesto
+      </label>
+      <input disabled="" id="registro-acad-seguimiento-puesto" name="acad-seguimiento-puesto" type="text"/>
+     </div>
+     <div class="registro-campo">
+      <label for="registro-acad-seguimiento-correo">
+       Correo
+      </label>
+      <input disabled="" id="registro-acad-seguimiento-correo" name="acad-seguimiento-correo" type="email"/>
+     </div>
+     <div class="registro-campo">
+      <label for="registro-acad-seguimiento-telefono">
+       Teléfono
+      </label>
+      <input disabled="" id="registro-acad-seguimiento-telefono" name="acad-seguimiento-telefono" type="tel"/>
+     </div>
+    </div>
+   </div>
+  </article>
+ </div>
+ <article class="registro-panel">
+  <div class="registro-panel-titulo">
+   <i class="fa-solid fa-calendar-check">
+   </i>
+   <h3>
+    Actividades realizadas
+   </h3>
+  </div>
+  <div class="registro-panel-contenido">
+   <div class="acad-tabla-scroll">
+    <table class="acad-tabla registro-acad-tabla">
+     <thead>
+      <tr>
+       <th>
+        Actividad
+       </th>
+       <th>
+        Fecha
+       </th>
+       <th>
+        Comentarios
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        <label>
+         <input disabled="" id="registro-acad-actividad-clase-espejo" name="acad-actividad-clase-espejo" type="checkbox"/>
+         Clase espejo
+        </label>
+       </td>
+       <td>
+        <input aria-label="Fecha: Clase espejo" disabled="" id="registro-acad-actividad-clase-espejo-fecha" name="acad-actividad-clase-espejo-fecha" type="date"/>
+       </td>
+       <td>
+        <input aria-label="Comentarios: Clase espejo" disabled="" id="registro-acad-actividad-clase-espejo-comentarios" name="acad-actividad-clase-espejo-comentarios" placeholder="Comentarios..." type="text"/>
+       </td>
+      </tr>
+      <tr>
+       <td>
+        <label>
+         <input disabled="" id="registro-acad-actividad-sinodales" name="acad-actividad-sinodales" type="checkbox"/>
+         Apoyo de sinodales
+        </label>
+       </td>
+       <td>
+        <input aria-label="Fecha: Apoyo de sinodales" disabled="" id="registro-acad-actividad-sinodales-fecha" name="acad-actividad-sinodales-fecha" type="date"/>
+       </td>
+       <td>
+        <input aria-label="Comentarios: Apoyo de sinodales" disabled="" id="registro-acad-actividad-sinodales-comentarios" name="acad-actividad-sinodales-comentarios" placeholder="Comentarios..." type="text"/>
+       </td>
+      </tr>
+      <tr>
+       <td>
+        <label>
+         <input disabled="" id="registro-acad-actividad-congreso" name="acad-actividad-congreso" type="checkbox"/>
+         Congreso
+        </label>
+       </td>
+       <td>
+        <input aria-label="Fecha: Congreso" disabled="" id="registro-acad-actividad-congreso-fecha" name="acad-actividad-congreso-fecha" type="date"/>
+       </td>
+       <td>
+        <input aria-label="Comentarios: Congreso" disabled="" id="registro-acad-actividad-congreso-comentarios" name="acad-actividad-congreso-comentarios" placeholder="Comentarios..." type="text"/>
+       </td>
+      </tr>
+      <tr>
+       <td>
+        <label>
+         <input disabled="" id="registro-acad-actividad-otra" name="acad-actividad-otra" type="checkbox"/>
+         Otra
+        </label>
+       </td>
+       <td>
+        <input aria-label="Fecha: Otra" disabled="" id="registro-acad-actividad-otra-fecha" name="acad-actividad-otra-fecha" type="date"/>
+       </td>
+       <td>
+        <input aria-label="Comentarios: Otra" disabled="" id="registro-acad-actividad-otra-comentarios" name="acad-actividad-otra-comentarios" placeholder="Comentarios..." type="text"/>
+       </td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="registro-campo">
+    <label for="registro-acad-otra-nombre">
+     Especificar otra actividad
+    </label>
+    <input disabled="" id="registro-acad-otra-nombre" name="acad-otra-nombre" type="text"/>
+   </div>
+  </div>
+ </article>
 </div>
 
 <div id="registro-datos-generales"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-address-card"></i><h3>Contacto institucional</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-contacto-nombre">Nombre</label><input id="registro-contacto-nombre" name="contactoNombre" type="text" ></div>

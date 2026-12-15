@@ -5088,3 +5088,67 @@ button.prepa-opcion:focus-visible {
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { #contacto .contacto-autoridad:hover { transform:translateY(-4px); box-shadow:0 12px 28px #071d4320; } }
 @media (prefers-reduced-motion:reduce) { #contacto .contacto-autoridad { transition:none; } }
 @media (max-width:760px) { #contacto .contacto-autoridades, #contacto .contacto-grid { grid-template-columns:1fr; gap:16px; } #contacto .contacto-encabezado { gap:12px; } #contacto .contacto-encabezado > i { font-size:34px; } #contacto .contacto-autoridad-contenido { padding:0 16px 22px; } #contacto .contacto-informacion { padding:16px; } }
+
+
+/* Ficha y registro de convenios académicos */
+.seccion-detalle-academico { color: var(--azul-marino); font-size: 14px; }
+.acad-encabezado { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.acad-identidad { display:flex; align-items:center; gap:16px; min-width:0; }
+.acad-identidad > i { font-size:48px; color:var(--azul-marino); }
+.acad-identidad > div { border-left:4px solid var(--dorado); padding-left:14px; }
+.acad-identidad h2 { font-family:'Roboto Condensed',sans-serif; font-size:clamp(23px,2.3vw,34px); line-height:1.12; margin:0 0 5px; color:var(--azul-oscuro); }
+.acad-identidad p { margin:0; color:var(--azul-marino); font-size:16px; }
+.acad-acciones { display:flex; flex-wrap:wrap; gap:8px; }
+.acad-resumen { display:grid; grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)); background:linear-gradient(110deg,#f4f8fc,#e7f0fa); border:1px solid #d5e3f0; border-radius:10px; padding:12px; gap:0; margin-bottom:14px; }
+.acad-resumen .acad-campo { display:flex; flex-direction:column; align-items:stretch; gap:5px; padding:0 14px; border-right:2px solid var(--dorado); }
+.acad-resumen .acad-campo:last-child { border-right:0; }
+.acad-resumen .acad-campo > span:first-child { font-weight:700; }
+.acad-resumen #acad-institucion { font-weight:700; }
+.acad-resumen #acad-estado { background:transparent; border:0; padding:0; display:flex; align-items:center; }
+.acad-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+.acad-panel { min-width:0; border:1px solid #afc5dc; border-radius:11px; background:linear-gradient(180deg,#d5e7f8 0,#edf5fc 34px,#fff 75px); overflow:hidden; }
+.acad-panel-titulo { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; background:linear-gradient(100deg,#0c2b60,#064780); color:#fff; padding:8px 14px; margin:0; border-radius:0 8px 8px 0; font-family:'Roboto Condensed',sans-serif; font-size:18px; font-weight:700; line-height:1.2; }
+.acad-panel-titulo i { flex-shrink:0; font-size:21px; }
+.acad-panel-contenido { padding:12px 14px; min-width:0; }
+.acad-campo { display:grid; grid-template-columns:minmax(85px,30%) minmax(0,1fr); align-items:start; gap:8px; margin-bottom:5px; }
+.acad-campo:last-child { margin-bottom:0; }
+.acad-campo > span:first-child { font-weight:600; padding-top:5px; color:var(--azul-oscuro); }
+.acad-valor { display:block; min-width:0; min-height:29px; padding:5px 9px; background:#f5f7fa; border:1px solid #c3cfdd; border-radius:6px; line-height:1.35; overflow-wrap:anywhere; }
+.acad-panel:has(#acad-direccion) .acad-panel-contenido { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; }
+.acad-panel:has(#acad-direccion) .acad-campo { margin:0; grid-template-columns:minmax(42px,32%) minmax(0,1fr); }
+.acad-panel:has(#acad-direccion) .acad-campo:first-child { grid-column:1/-1; grid-template-columns:minmax(85px,15%) minmax(0,1fr); }
+.acad-tabla-scroll { overflow-x:auto; max-width:100%; }
+.acad-tabla { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; color:var(--azul-oscuro); }
+.acad-tabla th { background:var(--azul-marino); color:white; padding:8px; text-align:center; font-weight:600; }
+.acad-tabla th:first-child { border-radius:6px 0 0 0; }
+.acad-tabla th:last-child { border-radius:0 6px 0 0; }
+.acad-tabla td { border-bottom:1px solid #d2dce8; border-right:1px solid #d2dce8; padding:7px; vertical-align:middle; overflow-wrap:anywhere; }
+.acad-tabla td:first-child { border-left:1px solid #d2dce8; font-weight:600; }
+.acad-tabla td:nth-child(2) { white-space:nowrap; }
+.acad-tabla tbody tr:nth-child(even) { background:#f0f5fb; }
+.acad-tabla td > span:first-child { margin-right:5px; }
+.acad-tabla .fa-square-check,.acad-tabla .fa-check-square { color:#1765b0; }
+.acad-complementario .acad-panel-contenido { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.acad-complementario .acad-campo { grid-column:1/-1; }
+.acad-condicion h4 { margin:0 0 7px; color:var(--azul-marino); }
+.acad-condicion ul { margin:0; padding-left:20px; line-height:1.55; overflow-wrap:anywhere; }
+/* Campos exclusivos del formulario de registro academico */
+#registro-datos-academico .registro-panel-titulo h3 { line-height:1.25; }
+#registro-datos-academico .registro-acad-tabla { min-width:580px; margin-bottom:14px; }
+.registro-acad-tabla input:not([type=checkbox]) { width:100%; min-width:0; padding:7px; border:1px solid #c3cfdd; border-radius:5px; font:inherit; background:#fff; color:var(--azul-marino); }
+#registro-datos-academico input[type=checkbox],#registro-datos-academico input[type=radio] { accent-color:var(--azul-marino); }
+
+
+.acad-actividades { margin-bottom:14px; }
+.acad-tabla { min-width:460px; }
+.acad-tabla th:first-child { width:29%; }
+.acad-tabla th:nth-child(2) { width:19%; }
+.acad-tabla td:nth-child(2) { text-align:center; }
+.acad-tabla td:last-child { line-height:1.4; }
+#registro-datos-academico .registro-acad-tabla { min-width:580px; }
+#registro-datos-academico .registro-panel-contenido:has(.registro-acad-tabla) { overflow-x:auto; }
+#registro-datos-academico .registro-acad-tabla label { display:flex; align-items:center; gap:8px; }
+#registro-datos-academico .registro-acad-tabla input[type=checkbox] { width:17px; height:17px; flex:none; }
+@media(max-width:1150px) { .acad-resumen { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .acad-resumen .acad-campo:nth-child(2) { border-right:0; } .acad-panel:has(#acad-direccion) .acad-panel-contenido { grid-template-columns:1fr; } .acad-panel:has(#acad-direccion) .acad-campo { grid-template-columns:minmax(85px,30%) minmax(0,1fr); } }
+@media(max-width:850px) { .acad-grid,.acad-complementario .acad-panel-contenido { grid-template-columns:1fr; } .acad-encabezado { align-items:flex-start; } }
+@media(max-width:520px) { .acad-resumen { grid-template-columns:1fr; } .acad-resumen .acad-campo { border-right:0; padding:0; } .acad-identidad > i { font-size:32px; } .acad-panel-titulo { font-size:16px; } .acad-panel-contenido { padding:10px; } .acad-campo { grid-template-columns:1fr; gap:3px; } .acad-panel:has(#acad-direccion) .acad-campo,.acad-panel:has(#acad-direccion) .acad-campo:first-child { grid-template-columns:1fr; } }
