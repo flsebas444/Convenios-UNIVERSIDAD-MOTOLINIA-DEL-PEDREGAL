@@ -746,7 +746,7 @@ function configurarNavegacion() {
 
         if (boton.dataset.seccion) {
 
-            cambiarSeccion(boton.dataset.seccion);
+            cambiarSeccion(boton.dataset.seccion === "convenios" && !categoriaSeleccionada ? "dashboard" : boton.dataset.seccion);
 
         }
 
@@ -1092,9 +1092,8 @@ function seleccionarCategoria(categoria) {
 function seleccionarUbicacion(ubicacion) {
 
     if (!categoriaSeleccionada) {
-
-        categoriaSeleccionada = "gubernamentales";
-
+        cambiarSeccion("dashboard");
+        return;
     }
 
     ubicacionSeleccionada = ubicacionClave(ubicacion);
@@ -5516,15 +5515,24 @@ abrirDetallePrepa = function(convenio) {
     rutaSegura = ruta => urls.has(ruta) ? ruta : rutaOriginal(ruta);
     const datosPrepaOriginal = generarDatosPrepa;
     generarDatosPrepa = convenio => convenio.registroLocal ? datosPrepaOriginal({...convenio, demostracion:false}) : datosPrepaOriginal(convenio);
+    // Una sola apertura, independiente de la inicialización visual del formulario.
+    let aperturaDB;
+    const asegurarDB = () => aperturaDB || (aperturaDB = abrirDB().then(base => (db = base)));
     const cargarOriginal = cargarConvenios;
     cargarConvenios = async function() {
         await cargarOriginal();
-        if (!db) return;
-        (await leer()).forEach(incorporar);
-        refrescar(); await actualizarSelector();
+        try {
+            await asegurarDB();
+            (await leer()).forEach(incorporar);
+            await actualizarSelector();
+            refrescar();
+        } catch (error) {
+            console.error('Error al recuperar registros locales:', error);
+            mostrarMensaje('No se pudieron recuperar los registros locales. No borres los datos del navegador.', 'error');
+        }
     };
     function refrescar() {
-        actualizarIndicadores(); mostrarInstituciones(); mostrarDocumentos(); mostrarConvenios();
+        for (const render of [actualizarIndicadores, mostrarInstituciones, mostrarDocumentos, mostrarConvenios]) { try { render(); } catch(error) { console.error("Error de visualización:", error); } }
         if (seccionActual === 'convenios') mostrarConveniosUbicacion();
         if (seccionActual === 'beneficios-listado') mostrarListadoBeneficios();
     }
@@ -5571,7 +5579,7 @@ abrirDetallePrepa = function(convenio) {
         if(!db || !campo('prepa-existente')) return;
         const select=campo('prepa-existente'), previo=select.value;
         select.replaceChildren(new Option('Seleccionar preparatoria',''));
-        (await leer()).filter(r=>r.categoria==='prepas-semillero').sort((a,b)=>a.institucion.localeCompare(b.institucion,'es')).forEach(r=>select.add(new Option(r.institucion+' — '+nombreUbicacion(r.alcaldia),r.id)));
+        (await leer()).filter(r=>categoriaClave(r.categoria)==='prepas-semillero').sort((a,b)=>a.institucion.localeCompare(b.institucion,'es')).forEach(r=>select.add(new Option(r.institucion+' — '+nombreUbicacion(r.alcaldia),r.id)));
         select.value=previo; select.disabled=false;
         campo('editar-prepa').disabled=!select.value; campo('nueva-prepa').disabled=false;
     }
@@ -5642,12 +5650,13 @@ abrirDetallePrepa = function(convenio) {
         campo('pdf').addEventListener('change',archivos); campo('logo').addEventListener('change',archivos);
         for(const tipo of ['pdf','logo']) campo('quitar-'+tipo).onclick=()=>{campo(tipo).value=''; if(tipo==='pdf') pdfAnterior=null; else logoAnterior=null; archivos();};
         campo('agregar-platica').onclick=()=>{if(!v('platica-nombre') || !v('platica-fecha')) {mensaje('Escribe el nombre y fecha de la plática.','error');return;} platicas.push({nombre:v('platica-nombre'),fecha:v('platica-fecha')}); campo('platica-nombre').value='';campo('platica-fecha').value='';pintarPlaticas();mensaje('');};
-        const nuevoFolio=()=> 'LOCAL-'+crypto.randomUUID();
+        const nuevoFolio=()=> 'LOCAL-'+(crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''));
         form.addEventListener('reset',()=>setTimeout(()=>{editando=null; inicioAutomatico=''; pdfAnterior=null; logoAnterior=null; campo('categoria').disabled=false; campo('guardar').textContent='Registrar convenio'; campo('modo-edicion').textContent='Nuevo registro local'; platicas=[];pintarPlaticas();archivos();actualizar();campo('folio').value=nuevoFolio();mensaje('');},0));
-        actualizar(); campo('folio').value=nuevoFolio(); campo('modo-edicion').textContent='Nuevo registro local';
-        try { db=await abrirDB(); (await leer()).forEach(incorporar); refrescar(); await actualizarSelector(); campo('guardar').disabled=false; } catch(e) {mensaje('No se pudo habilitar el almacenamiento local.','error');return;}
+        try { await asegurarDB(); await actualizarSelector(); } catch(e) { console.error(e); mensaje('No se pudo habilitar el almacenamiento local.','error');return; }
+        try { actualizar(); campo('folio').value=nuevoFolio(); campo('modo-edicion').textContent='Nuevo registro local'; campo('guardar').disabled=false; }
+        catch(e) { console.error('Error al preparar el formulario:',e); mensaje('No se pudo preparar el formulario. Revisa la consola.','error'); campo('guardar').disabled=true; }
         campo('prepa-existente').onchange=()=>campo('editar-prepa').disabled=!campo('prepa-existente').value;
-        campo('editar-prepa').onclick=async()=>{try { const r=(await leer()).find(x=>x.id===campo('prepa-existente').value && x.categoria==='prepas-semillero'); if(r) cargarEdicion(r); } catch(e){mensaje('No se pudo cargar la preparatoria.','error');}};
+        campo('editar-prepa').onclick=async()=>{try { const r=(await leer()).find(x=>x.id===campo('prepa-existente').value && categoriaClave(x.categoria)==='prepas-semillero'); if(r) cargarEdicion(r); } catch(e){mensaje('No se pudo cargar la preparatoria.','error');}};
         campo('nueva-prepa').onclick=()=>{form.reset();setTimeout(()=>{campo('categoria').value='prepas-semillero';actualizar();},0);};
         form.addEventListener('submit',async e=>{
             e.preventDefault(); if(guardando || !form.reportValidity()) return;
