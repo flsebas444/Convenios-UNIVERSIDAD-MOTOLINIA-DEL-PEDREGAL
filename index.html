@@ -33,7 +33,7 @@
 
     <!-- ESTILOS -->
 
-    <link rel="stylesheet" href="style.css?v=20261215-academico">
+    <link rel="stylesheet" href="style.css?v=20261215-intercambio">
 
     <style>
         [hidden],
@@ -163,7 +163,7 @@
                 <button
                     type="button"
                     class="menu-item activo"
-                    data-seccion="dashboard">
+                    data-seccion="inicio">
 
                     <i class="fa-solid fa-house"></i>
 
@@ -174,7 +174,7 @@
                 <button
                     type="button"
                     class="menu-item"
-                    data-seccion="ubicacion">
+                    data-seccion="dashboard">
 
                     <i class="fa-solid fa-handshake"></i>
 
@@ -184,6 +184,7 @@
 
                 </button>
 
+                <button type="button" class="menu-item" data-seccion="ubicaciones-general"><i class="fa-solid fa-map-location-dot"></i><span>Convenios por ubicación</span></button>
                 <button type="button" class="menu-item" data-seccion="registro"><i class="fa-solid fa-file-circle-plus"></i><span>Registro</span></button>
 
                 <button
@@ -276,7 +277,7 @@
                 <button
                     type="button"
                     class="ruta-inicio"
-                    data-ir="dashboard">
+                    data-ir="inicio">
 
                     <i class="fa-solid fa-house"></i>
 
@@ -286,7 +287,7 @@
 
                 <span class="ruta-separador">/</span>
 
-                <span id="titulo-pagina">Convenios</span>
+                <span id="titulo-pagina">Inicio</span>
 
             </nav>
 
@@ -310,9 +311,176 @@
                  INICIO - CATEGORÍAS
             =================================== -->
 
-            <section
-                class="seccion activo"
-                id="dashboard">
+            <section class="seccion activo seccion-inicio" id="inicio">
+  <div class="inicio-banner" aria-label="Bienvenida institucional">
+    <div class="inicio-banner-decoracion" aria-hidden="true"><i class="fa-solid fa-globe"></i><span></span><span></span><span></span></div>
+    <div class="inicio-banner-texto"><p class="inicio-antetitulo">Vinculación Institucional</p><h1 id="inicio-banner-titulo">¡Bienvenido!</h1><p id="inicio-banner-subtitulo">Sistema de Gestión y Control de Convenios</p><p>Universidad Motolinía del Pedregal</p><em>Ardens et Lucens</em></div>
+    <div class="inicio-banner-controles"><button type="button" id="inicio-anterior" aria-label="Mensaje anterior"><i class="fa-solid fa-chevron-left"></i></button><div class="inicio-puntos" aria-label="Mensajes de bienvenida"><button type="button" data-inicio-slide="0" aria-label="Bienvenida" aria-pressed="true"></button><button type="button" data-inicio-slide="1" aria-label="Conectamos instituciones" aria-pressed="false"></button><button type="button" data-inicio-slide="2" aria-label="Creamos oportunidades" aria-pressed="false"></button></div><button type="button" id="inicio-siguiente" aria-label="Mensaje siguiente"><i class="fa-solid fa-chevron-right"></i></button><button type="button" id="inicio-pausa" aria-label="Pausar animación"><i class="fa-solid fa-pause"></i></button></div>
+  </div>
+  <div class="inicio-presentacion"><h2>Explora nuestra plataforma</h2><p>Encuentra la información que necesitas.</p></div>
+  <div class="inicio-accesos"><button type="button" class="inicio-acceso" data-ir="dashboard"><span class="inicio-acceso-icono"><i class="fa-solid fa-handshake"></i></span><strong>Convenios</strong><span>Explora por categoría.</span><i class="fa-solid fa-arrow-right inicio-acceso-flecha" aria-hidden="true"></i></button>
+<button type="button" class="inicio-acceso" data-ir="ubicaciones-general"><span class="inicio-acceso-icono"><i class="fa-solid fa-map-location-dot"></i></span><strong>Convenios por ubicación</strong><span>Consulta por zona geográfica.</span><i class="fa-solid fa-arrow-right inicio-acceso-flecha" aria-hidden="true"></i></button>
+<button type="button" class="inicio-acceso" data-ir="catalogos"><span class="inicio-acceso-icono"><i class="fa-solid fa-landmark"></i></span><strong>Instituciones</strong><span>Directorio institucional.</span><i class="fa-solid fa-arrow-right inicio-acceso-flecha" aria-hidden="true"></i></button>
+<button type="button" class="inicio-acceso" data-ir="consulta"><span class="inicio-acceso-icono"><i class="fa-solid fa-magnifying-glass"></i></span><strong>Consulta</strong><span>Encuentra un convenio.</span><i class="fa-solid fa-arrow-right inicio-acceso-flecha" aria-hidden="true"></i></button>
+</div><article class="inicio-ayuda"><div class="inicio-ayuda-icono"><i class="fa-solid fa-robot"></i></div><div><h2>¿Necesitas ayuda?</h2><p>Conoce al Asistente Virtual UMP. Encuentra convenios y recibe orientación para navegar por nuestra plataforma.</p><button type="button" id="inicio-abrir-bot"><i class="fa-solid fa-comments"></i> Iniciar conversación</button></div></article>
+<div class="inicio-lema"><strong>Humanamente Motolinía</strong><em>Ardens et Lucens</em><span>Universidad Motolinía del Pedregal</span></div></section>
+<section class="seccion seccion-ubicacion" id="ubicaciones-general" hidden><div class="encabezado-seccion"><div><h2>Convenios por ubicación</h2><span class="linea-dorada"></span><p>Selecciona una ubicación para consultar convenios de todas las categorías.</p></div></div><div class="ubicaciones-grid" id="ubicaciones-general-grid"><button class="ubicacion-card" data-ubicacion-general="alvaro-obregon">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Álvaro Obregón</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="azcapotzalco">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Azcapotzalco</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="benito-juarez">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Benito Juárez</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="coyoacan">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Coyoacán</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="cuajimalpa">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Cuajimalpa</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="cuauhtemoc">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Cuauhtémoc</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="gustavo-a-madero">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Gustavo A. Madero</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="iztacalco">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Iztacalco</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="iztapalapa">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Iztapalapa</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="magdalena-contreras">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Magdalena Contreras</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="miguel-hidalgo">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Miguel Hidalgo</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="milpa-alta">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Milpa Alta</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="tlahuac">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Tláhuac</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="tlalpan">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Tlalpan</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="venustiano-carranza">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Venustiano Carranza</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="xochimilco">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Xochimilco</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card ubicacion-edomex" data-ubicacion-general="estado-de-mexico">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-map"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Estado de México</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card ubicacion-otros" data-ubicacion-general="otros">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-earth-americas"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Otros estados</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button><button class="ubicacion-card" data-ubicacion-general="todos">
+<div class="ubicacion-icono">
+<i class="fa-solid fa-map-location-dot"></i>
+</div>
+<div class="ubicacion-texto">
+<h3>Todas las ubicaciones</h3>
+<span class="ubicacion-linea"></span>
+</div>
+</button></div></section>
+<section class="seccion" id="ubicaciones-resultados" hidden><div class="encabezado-seccion"><div><h2 id="ubicaciones-resultados-titulo">Convenios por ubicación</h2><p id="ubicaciones-resultados-total" aria-live="polite"></p></div><button type="button" data-ir="ubicaciones-general">Regresar</button></div><label for="ubicaciones-resultados-buscar">Buscar institución</label><input type="search" id="ubicaciones-resultados-buscar" placeholder="Nombre de la institución"><div class="tabla-contenedor"><table class="tabla-convenios"><thead><tr><th>Institución</th><th>Categoría</th><th>Vencimiento</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody id="ubicaciones-resultados-tabla"></tbody></table></div></section>
+<section
+                class="seccion"
+                id="dashboard" hidden>
 
                 <div class="titulo-sistema">
 
@@ -3802,6 +3970,286 @@
   </div>
  </article>
 </section>
+<section aria-labelledby="int-titulo" class="seccion seccion-detalle-intercambio" hidden="" id="detalle-intercambio">
+ <div class="acad-encabezado">
+  <div class="acad-identidad">
+   <i aria-hidden="true" class="fa-solid fa-globe">
+   </i>
+   <div>
+    <h2 id="int-titulo">
+     Detalle del Convenio de Intercambio
+    </h2>
+    <p>
+     Programa de movilidad e intercambio académico
+    </p>
+   </div>
+  </div>
+  <div class="acad-acciones">
+   <button class="btn btn-secundario" id="int-regresar" type="button">
+    <i class="fa-solid fa-arrow-left">
+    </i>
+    Regresar
+   </button>
+   <button class="btn btn-secundario" hidden="" id="int-editar" type="button">
+    Editar en Registro
+   </button>
+   <button class="btn btn-primario" disabled="" id="int-ver-pdf" type="button">
+    Visualizar PDF
+   </button>
+  </div>
+ </div>
+ <div class="aviso-demostracion" hidden="" id="int-aviso-demostracion">
+  Convenio demostrativo. Información ficticia para fines de presentación.
+ </div>
+ <div class="acad-resumen">
+  <div class="acad-campo">
+   <span>
+    Institución
+   </span>
+   <span class="acad-valor" id="int-institucion">
+    —
+   </span>
+  </div>
+  <div class="acad-campo">
+   <span>
+    Firma del convenio
+   </span>
+   <span class="acad-valor" id="int-firma">
+    —
+   </span>
+  </div>
+  <div class="acad-campo">
+   <span>
+    Vencimiento
+   </span>
+   <span class="acad-valor" id="int-vencimiento">
+    —
+   </span>
+  </div>
+  <div class="acad-campo">
+   <span>
+    Estatus
+   </span>
+   <span class="acad-valor" id="int-estado">
+    —
+   </span>
+  </div>
+ </div>
+ <div class="acad-grid">
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-building-columns">
+    </i>
+    Datos de la institución
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Tipo de institución
+     </span>
+     <span class="acad-valor" id="int-tipo">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Giro / ámbito
+     </span>
+     <span class="acad-valor" id="int-ambito">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Descripción
+     </span>
+     <span class="acad-valor" id="int-descripcion">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-location-dot">
+    </i>
+    Domicilio de la institución
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Dirección
+     </span>
+     <span class="acad-valor" id="int-direccion">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Colonia
+     </span>
+     <span class="acad-valor" id="int-colonia">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      C.P.
+     </span>
+     <span class="acad-valor" id="int-cp">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      País
+     </span>
+     <span class="acad-valor" id="int-pais">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Ciudad
+     </span>
+     <span class="acad-valor" id="int-ciudad">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-user">
+    </i>
+    Responsable de vinculación
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Nombre
+     </span>
+     <span class="acad-valor" id="int-responsable-nombre">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Puesto
+     </span>
+     <span class="acad-valor" id="int-responsable-puesto">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Correo
+     </span>
+     <span class="acad-valor" id="int-responsable-correo">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Teléfono
+     </span>
+     <span class="acad-valor" id="int-responsable-telefono">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+  <article class="acad-panel">
+   <h3 class="acad-panel-titulo">
+    <i aria-hidden="true" class="fa-solid fa-user">
+    </i>
+    Contacto
+   </h3>
+   <div class="acad-panel-contenido">
+    <div class="acad-campo">
+     <span>
+      Nombre
+     </span>
+     <span class="acad-valor" id="int-seguimiento-nombre">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Puesto
+     </span>
+     <span class="acad-valor" id="int-seguimiento-puesto">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Correo
+     </span>
+     <span class="acad-valor" id="int-seguimiento-correo">
+      —
+     </span>
+    </div>
+    <div class="acad-campo">
+     <span>
+      Teléfono
+     </span>
+     <span class="acad-valor" id="int-seguimiento-telefono">
+      —
+     </span>
+    </div>
+   </div>
+  </article>
+ </div>
+ <div class="acad-actividades">
+<article class="acad-panel int-areas"><h3 class="acad-panel-titulo">Áreas de colaboración del intercambio</h3><div class="acad-panel-contenido int-areas-grid"><div class="int-area" id="int-area-estudiantil"><i class="fa-solid fa-plane" aria-hidden="true"></i><span>Movilidad estudiantil</span></div><div class="int-area" id="int-area-docente"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Movilidad docente</span></div><div class="int-area" id="int-area-estancias"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Estancias académicas</span></div><div class="int-area" id="int-area-proyectos"><i class="fa-solid fa-laptop" aria-hidden="true"></i><span>Proyectos colaborativos</span></div><div class="int-area" id="int-area-otras"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Otras actividades</span></div></div></article><article class="acad-panel int-actividades"><h3 class="acad-panel-titulo">Actividades realizadas</h3><div class="acad-panel-contenido acad-tabla-scroll"><table class="acad-tabla"><thead><tr><th>Actividad</th><th>Fecha</th><th>Participantes</th><th>Comentarios</th></tr></thead><tbody id="int-actividades-lista"><tr><td colspan="4">Sin actividades registradas.</td></tr></tbody></table></div></article>
+ </div>
+ <article class="acad-panel acad-complementario">
+  <h3 class="acad-panel-titulo">
+   <i aria-hidden="true" class="fa-solid fa-handshake">
+   </i>
+   Beneficios y condiciones
+  </h3>
+  <div class="acad-panel-contenido">
+   <div class="acad-condicion">
+    <h4>
+     Beneficios
+    </h4>
+    <ul id="int-beneficios">
+    </ul>
+   </div>
+   <div class="acad-condicion">
+    <h4>
+     Requisitos
+    </h4>
+    <ul id="int-requisitos">
+    </ul>
+   </div>
+   <div class="acad-condicion">
+    <h4>
+     Beneficiarios
+    </h4>
+    <ul id="int-beneficiarios">
+    </ul>
+   </div>
+   <div class="acad-condicion">
+    <h4>
+     Renovación
+    </h4>
+    <ul id="int-renovacion">
+    </ul>
+   </div>
+   <div class="acad-campo">
+    <span>
+     Observaciones
+    </span>
+    <span class="acad-valor" id="int-observaciones">
+     —
+    </span>
+   </div>
+  </div>
+ </article>
+</section>
 
 <section id="detalle-empresarial" class="seccion seccion-detalle-empresarial" hidden aria-labelledby="emp-titulo">
 <div class="emp-encabezado"><div class="emp-identidad"><i class="fa-solid fa-building" aria-hidden="true"></i><div><h2 id="emp-titulo">Detalle del Convenio Empresarial</h2><p>Información y seguimiento del convenio</p></div></div><div class="emp-acciones"><button type="button" id="emp-regresar" class="btn btn-secundario"><i class="fa-solid fa-arrow-left"></i> Regresar</button><button type="button" id="emp-editar" class="btn btn-secundario" hidden>Editar en Registro</button><button type="button" id="emp-ver-pdf" class="btn btn-primario" disabled>Visualizar PDF</button></div></div>
@@ -4125,6 +4573,7 @@
  </article>
 </div>
 
+<div id="registro-datos-intercambio" hidden><div class="registro-aviso"><i class="fa-solid fa-globe"></i><div><strong>Información exclusiva de Intercambio</strong><p>Utiliza únicamente datos ficticios durante la etapa de prueba.</p></div></div><article class="registro-panel"><div class="registro-panel-titulo"><h3>Datos de la institución</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-int-tipo">Tipo de institución</label><input disabled id="registro-int-tipo" name="int-tipo" type="text"></div><div class="registro-campo"><label for="registro-int-ambito">Giro / ámbito</label><input disabled id="registro-int-ambito" name="int-ambito" type="text"></div><div class="registro-campo"><label for="registro-int-pais">País</label><input disabled id="registro-int-pais" name="int-pais" type="text"></div></div></div></article><article class="registro-panel"><div class="registro-panel-titulo"><h3>Responsable de vinculación</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-int-responsable-nombre">Nombre</label><input disabled id="registro-int-responsable-nombre" name="int-responsable-nombre" type="text"></div><div class="registro-campo"><label for="registro-int-responsable-puesto">Puesto</label><input disabled id="registro-int-responsable-puesto" name="int-responsable-puesto" type="text"></div><div class="registro-campo"><label for="registro-int-responsable-correo">Correo electrónico</label><input disabled id="registro-int-responsable-correo" name="int-responsable-correo" type="email"></div><div class="registro-campo"><label for="registro-int-responsable-telefono">Teléfono</label><input disabled id="registro-int-responsable-telefono" name="int-responsable-telefono" type="tel"></div></div></div></article><article class="registro-panel"><div class="registro-panel-titulo"><h3>Contacto</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-int-seguimiento-nombre">Nombre</label><input disabled id="registro-int-seguimiento-nombre" name="int-seguimiento-nombre" type="text"></div><div class="registro-campo"><label for="registro-int-seguimiento-puesto">Puesto</label><input disabled id="registro-int-seguimiento-puesto" name="int-seguimiento-puesto" type="text"></div><div class="registro-campo"><label for="registro-int-seguimiento-correo">Correo electrónico</label><input disabled id="registro-int-seguimiento-correo" name="int-seguimiento-correo" type="email"></div><div class="registro-campo"><label for="registro-int-seguimiento-telefono">Teléfono</label><input disabled id="registro-int-seguimiento-telefono" name="int-seguimiento-telefono" type="tel"></div></div></div></article><article class="registro-panel"><div class="registro-panel-titulo"><h3>Áreas de colaboración</h3></div><div class="registro-panel-contenido"><div class="int-areas-grid"><label class="registro-check"><input disabled type="checkbox" id="registro-int-area-estudiantil" name="int-area" value="estudiantil"> Movilidad estudiantil</label><label class="registro-check"><input disabled type="checkbox" id="registro-int-area-docente" name="int-area" value="docente"> Movilidad docente</label><label class="registro-check"><input disabled type="checkbox" id="registro-int-area-estancias" name="int-area" value="estancias"> Estancias académicas</label><label class="registro-check"><input disabled type="checkbox" id="registro-int-area-proyectos" name="int-area" value="proyectos"> Proyectos colaborativos</label><label class="registro-check"><input disabled type="checkbox" id="registro-int-area-otras" name="int-area" value="otras"> Otras actividades</label></div></div></article><article class="registro-panel"><div class="registro-panel-titulo"><h3>Actividades realizadas</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-int-actividad">Actividad</label><input disabled id="registro-int-actividad" name="int-actividad" type="text"></div><div class="registro-campo"><label for="registro-int-fecha">Fecha o periodo</label><input disabled id="registro-int-fecha" name="int-fecha" type="text"></div><div class="registro-campo"><label for="registro-int-participantes">Participantes</label><input disabled id="registro-int-participantes" name="int-participantes" type="text"></div><div class="registro-campo"><label for="registro-int-comentarios">Comentarios</label><input disabled id="registro-int-comentarios" name="int-comentarios" type="text"></div></div><button disabled type="button" class="btn btn-secundario" id="registro-int-agregar-actividad">Agregar actividad</button><div class="acad-tabla-scroll"><table class="acad-tabla"><thead><tr><th>Actividad</th><th>Fecha</th><th>Participantes</th><th>Comentarios</th><th>Acciones</th></tr></thead><tbody id="registro-int-actividades-lista"></tbody></table></div></div></article></div>
 <div id="registro-datos-generales"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-address-card"></i><h3>Contacto institucional</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-contacto-nombre">Nombre</label><input id="registro-contacto-nombre" name="contactoNombre" type="text" ></div>
 <div class="registro-campo"><label for="registro-contacto-correo">Correo electrónico</label><input id="registro-contacto-correo" name="contactoCorreo" type="email" ></div>
 <div class="registro-campo"><label for="registro-contacto-telefono">Teléfono</label><input id="registro-contacto-telefono" name="contactoTelefono" type="tel" ></div>
@@ -4627,6 +5076,7 @@
 
     </template>
 
+<div class="ump-bot" id="ump-bot"><section class="ump-bot-panel" id="ump-bot-panel" aria-labelledby="ump-bot-titulo" hidden><header class="ump-bot-header"><i class="fa-solid fa-robot"></i><div><h2 id="ump-bot-titulo">Asistente Virtual UMP</h2><small>Orientación institucional</small></div><button type="button" id="ump-bot-cerrar" aria-label="Minimizar asistente"><i class="fa-solid fa-minus"></i></button></header><div class="ump-bot-mensajes" id="ump-bot-mensajes" role="log" aria-live="polite"><p class="ump-bot-respuesta">¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte?</p></div><div class="ump-bot-opciones"><button type="button" data-bot-pregunta="Consultar convenios">Consultar convenios</button><button type="button" data-bot-pregunta="Buscar por ubicación">Buscar por ubicación</button><button type="button" data-bot-pregunta="Consultar vigencias">Consultar vigencias</button><button type="button" data-bot-pregunta="Contacto institucional">Contacto institucional</button></div><form id="ump-bot-form"><input id="ump-bot-pregunta" type="text" maxlength="300" aria-label="Pregunta al asistente" placeholder="Escribe tu pregunta..." required><button type="submit" aria-label="Enviar pregunta"><i class="fa-solid fa-paper-plane"></i></button></form><small class="ump-bot-pie">Asistente automatizado · No compartas datos personales.</small></section><button type="button" id="ump-bot-toggle" aria-label="Abrir asistente virtual" aria-expanded="false" aria-controls="ump-bot-panel"><i class="fa-solid fa-robot"></i></button></div>
 </body>
 
 </html>

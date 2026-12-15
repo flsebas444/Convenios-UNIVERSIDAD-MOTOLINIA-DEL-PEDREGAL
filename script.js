@@ -567,7 +567,7 @@ async function iniciarPortal() {
 
     cargarFiltroUbicaciones();
 
-    cambiarSeccion("dashboard");
+    cambiarSeccion("inicio");
 
     aplicarVista("tabla");
 
@@ -605,6 +605,7 @@ async function iniciarPortal() {
         }
 
         actualizarVigenciaDetalle();
+        if (seccionActual === "ubicaciones-resultados") pintarUbicacionGeneral();
 
     }, 60000);
 
@@ -827,7 +828,7 @@ function cambiarSeccion(id) {
 
     const equivalencias = {
 
-        inicio: "dashboard",
+
 
         instituciones: "catalogos",
 
@@ -875,7 +876,7 @@ function cambiarSeccion(id) {
         "detalle-convenio",
 
         "detalle-prepa",
-        "detalle-gubernamental", "detalle-empresarial", "detalle-academico",
+        "detalle-gubernamental", "detalle-empresarial", "detalle-academico", "detalle-intercambio",
 
         "beneficios-tipos", "beneficios-listado",
 
@@ -888,12 +889,12 @@ function cambiarSeccion(id) {
 
         const nombre = boton.dataset.seccion;
 
-        const activo = nombre === id ||
+        const activo = nombre === id || (id === "ubicaciones-resultados" && nombre === "ubicaciones-general") ||
 
             (
                 seccionesConvenios.includes(id) &&
 
-                ["ubicacion", "convenios"].includes(nombre)
+                nombre === (id.startsWith("detalle-") && seccionAnterior === "ubicaciones-resultados" ? "ubicaciones-general" : "dashboard")
             );
 
         boton.classList.toggle("activo", activo);
@@ -922,6 +923,7 @@ function cambiarSeccion(id) {
 
 
     actualizarRuta();
+    if (id === "ubicaciones-resultados") pintarUbicacionGeneral();
     if (id === "beneficios-listado") mostrarListadoBeneficios();
 
     if (id === "convenios") {
@@ -985,6 +987,10 @@ function actualizarRuta() {
 
     const nombres = {
 
+        inicio: "Bienvenida",
+        "ubicaciones-general": "Convenios por ubicación",
+        "ubicaciones-resultados": "Convenios por ubicación / " + nombreUbicacion(ubicacionGeneral),
+        registro: "Registro",
         dashboard: "Convenios",
 
         ubicacion: "Seleccionar ubicación",
@@ -1031,7 +1037,7 @@ function actualizarRuta() {
 
     if (
 
-        ["detalle-convenio", "detalle-prepa", "detalle-gubernamental", "detalle-empresarial", "detalle-academico"]
+        ["detalle-convenio", "detalle-prepa", "detalle-gubernamental", "detalle-empresarial", "detalle-academico", "detalle-intercambio"]
 
             .includes(seccionActual) &&
 
@@ -2738,7 +2744,7 @@ function abrirDetalle(id) {
 
         "detalle-convenio",
 
-        "detalle-prepa", "detalle-gubernamental", "detalle-empresarial", "detalle-academico"
+        "detalle-prepa", "detalle-gubernamental", "detalle-empresarial", "detalle-academico", "detalle-intercambio"
 
     ].includes(seccionActual)) {
 
@@ -2750,6 +2756,7 @@ function abrirDetalle(id) {
     convenioSeleccionado = convenio;
 
 
+    if (convenio.categoria === "intercambio") { abrirDetalleIntercambio(convenio); return; }
     if (convenio.categoria === "academico") { abrirDetalleAcademico(convenio); return; }
     if (convenio.categoria === "empresariales") { abrirDetalleEmpresarial(convenio); return; }
     if (convenio.categoria === "gubernamentales") { abrirDetalleGubernamental(convenio); return; }
@@ -2975,6 +2982,7 @@ function actualizarVigenciaDetalle() {
     if (!convenioSeleccionado) return;
 
     const estado = obtenerEstado(convenioSeleccionado);
+    if (seccionActual === "detalle-intercambio") contenidoHTML("int-estado", generarEstado(convenioSeleccionado));
     if (seccionActual === "detalle-academico") contenidoHTML("acad-estado", generarEstado(convenioSeleccionado));
     if (seccionActual === "detalle-empresarial") contenidoHTML("emp-estado", generarEstado(convenioSeleccionado));
     if (seccionActual === "detalle-gubernamental") contenidoHTML("gub-estado", generarEstado(convenioSeleccionado));
@@ -5565,7 +5573,7 @@ abrirDetallePrepa = function(convenio) {
             campo(id).hidden = !visible;
             campo(id).querySelectorAll('input,select,textarea,button').forEach(el => el.disabled = !visible);
         }
-        actualizarGubRegistro(); actualizarEmpRegistro(); actualizarRegistroBeneficio(); actualizarAcadRegistro();
+        actualizarGubRegistro(); actualizarEmpRegistro(); actualizarRegistroBeneficio(); actualizarAcadRegistro(); actualizarIntRegistro();
         actualizarFechas(evento);
         campo('ruta-destino').textContent = 'Convenios / ' + (CATEGORIAS[v('categoria')]?.nombre || 'Seleccionar categoría') + ' / ' + (UBICACIONES[v('alcaldia')] || 'Seleccionar ubicación');
     }
@@ -5600,6 +5608,7 @@ abrirDetallePrepa = function(convenio) {
         for(const k of GUB_NIV) campo('gub-'+k).value=g.inscritos?.[k]??'';
         document.querySelectorAll('[name="gub-otros"]').forEach(el=>el.checked=el.value===g.otros);
         document.querySelectorAll('[name="gub-adicionales"]').forEach(el=>el.checked=(g.adicionales||[]).includes(el.value));
+        cargarIntRegistro(r);
         const acad=r.academico||{};
         for(const k of ['tipo','ambito']) campo('acad-'+k).value=acad[k]||'';
         for(const t of ['responsable','seguimiento']) for(const k of ['nombre','puesto','correo','telefono']) campo('acad-'+t+'-'+k).value=acad[t]?.[k]||'';
@@ -5643,6 +5652,7 @@ abrirDetallePrepa = function(convenio) {
         abrirDetalleGeneral=function(c){detalleOriginal(c); editarBeneficio.hidden=!(c.categoria==='beneficios'&&c.registroLocal); if(c.categoria==='beneficios'){const obs=elemento('ficha-observaciones');obs.textContent=[c.observaciones,c.beneficioWeb,c.beneficioSucursales].filter(Boolean).join(' · ')||'Sin observaciones.';}};
         editarBeneficio.onclick=async()=>{try{const r=(await leer()).find(x=>x.id===convenioSeleccionado?.id&&x.categoria==='beneficios');if(r){cambiarSeccion('registro');cargarEdicion(r);}}catch(e){console.error(e);mostrarMensaje('No se pudo abrir la edición.','error');}};
         elemento('gub-editar').onclick=async()=>{try{const r=(await leer()).find(x=>x.id===convenioSeleccionado?.id && x.categoria==='gubernamentales');if(r){cambiarSeccion('registro');cargarEdicion(r);}}catch(e){console.error(e);mostrarMensaje('No se pudo abrir la edición.','error');}};
+        elemento('int-editar').onclick=async()=>{try{await asegurarDB();const r=(await leer()).find(x=>x.id===convenioSeleccionado?.id&&x.categoria==='intercambio');if(r){cambiarSeccion('registro');cargarEdicion(r);}}catch(e){console.error(e);mostrarMensaje('No se pudo abrir la edición.','error');}};
         elemento('acad-editar').onclick=async()=>{try{const r=(await leer()).find(x=>x.id===convenioSeleccionado?.id&&x.categoria==='academico');if(r){cambiarSeccion('registro');cargarEdicion(r);}}catch(e){console.error(e);mostrarMensaje('No se pudo abrir la edición.','error');}};
         elemento('emp-editar').onclick=async()=>{try{const r=(await leer()).find(x=>x.id===convenioSeleccionado?.id && x.categoria==='empresariales');if(r){cambiarSeccion('registro');cargarEdicion(r);}}catch(e){console.error(e);mostrarMensaje('No se pudo abrir la edición.','error');}};
         setInterval(()=>{if(seccionActual==='registro') actualizarFechas();},60000);
@@ -5651,7 +5661,7 @@ abrirDetallePrepa = function(convenio) {
         for(const tipo of ['pdf','logo']) campo('quitar-'+tipo).onclick=()=>{campo(tipo).value=''; if(tipo==='pdf') pdfAnterior=null; else logoAnterior=null; archivos();};
         campo('agregar-platica').onclick=()=>{if(!v('platica-nombre') || !v('platica-fecha')) {mensaje('Escribe el nombre y fecha de la plática.','error');return;} platicas.push({nombre:v('platica-nombre'),fecha:v('platica-fecha')}); campo('platica-nombre').value='';campo('platica-fecha').value='';pintarPlaticas();mensaje('');};
         const nuevoFolio=()=> 'LOCAL-'+(crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''));
-        form.addEventListener('reset',()=>setTimeout(()=>{editando=null; inicioAutomatico=''; pdfAnterior=null; logoAnterior=null; campo('categoria').disabled=false; campo('guardar').textContent='Registrar convenio'; campo('modo-edicion').textContent='Nuevo registro local'; platicas=[];pintarPlaticas();archivos();actualizar();campo('folio').value=nuevoFolio();mensaje('');},0));
+        form.addEventListener('reset',()=>setTimeout(()=>{editando=null; inicioAutomatico=''; pdfAnterior=null; logoAnterior=null; campo('categoria').disabled=false; campo('guardar').textContent='Registrar convenio'; campo('modo-edicion').textContent='Nuevo registro local'; platicas=[];cargarIntRegistro({});pintarPlaticas();archivos();actualizar();campo('folio').value=nuevoFolio();mensaje('');},0));
         try { await asegurarDB(); await actualizarSelector(); } catch(e) { console.error(e); mensaje('No se pudo habilitar el almacenamiento local.','error');return; }
         try { actualizar(); campo('folio').value=nuevoFolio(); campo('modo-edicion').textContent='Nuevo registro local'; campo('guardar').disabled=false; }
         catch(e) { console.error('Error al preparar el formulario:',e); mensaje('No se pudo preparar el formulario. Revisa la consola.','error'); campo('guardar').disabled=true; }
@@ -5694,6 +5704,11 @@ abrirDetallePrepa = function(convenio) {
             if(registro.categoria==='academico') {
                 const contactoAcad=t=>Object.fromEntries(['nombre','puesto','correo','telefono'].map(k=>[k,v('acad-'+t+'-'+k)]));
                 registro.academico={tipo:v('acad-tipo'),ambito:v('acad-ambito'),responsable:contactoAcad('responsable'),seguimiento:contactoAcad('seguimiento'),actividades:Object.fromEntries(ACAD_ACT.map(k=>[k,{realizada:campo('acad-actividad-'+k).checked,fecha:v('acad-actividad-'+k+'-fecha'),comentarios:v('acad-actividad-'+k+'-comentarios')}])),otraNombre:v('acad-otra-nombre')};
+            }
+            if(registro.categoria==='intercambio') {
+                if (INT_CAMPOS.some(k=>v('int-'+k))) { mensaje('Agrega o cancela la actividad pendiente antes de guardar.','error'); return; }
+                registro.intercambio={tipo:v('int-tipo'),ambito:v('int-ambito'),pais:v('int-pais'),responsable:contactoInt('responsable'),seguimiento:contactoInt('seguimiento'),areas:[...form.querySelectorAll('[name="int-area"]:checked')].map(el=>el.value),actividades:actividadesInt.map(a=>({...a}))};
+                registro.domicilio.pais=registro.intercambio.pais;
             }
             guardando=true; campo('guardar').disabled=true; campo('editar-prepa').disabled=true; campo('nueva-prepa').disabled=true;
             try {await guardar(registro); incorporar(registro); refrescar(); await actualizarSelector(); form.reset(); setTimeout(()=>{mensaje('Convenio guardado localmente: '+registro.institucion,'exito'); const b=document.createElement('button'); b.type='button'; b.className='btn btn-secundario'; b.textContent='Ver convenio'; b.onclick=()=>abrirDetalle(registro.id); campo('mensaje').append(document.createTextNode(' '),b);},0);}
@@ -5823,20 +5838,21 @@ const ACAD_ACT=["clase-espejo","sinodales","congreso","otra"];
  const texto=x=>x==null?'':Array.isArray(x)?x.map(texto).filter(Boolean).join('\n'):typeof x==='object'?Object.entries(x).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>k+': '+texto(v)).join(' | '):typeof x==='boolean'?(x?'Sí':'No'):String(x);
  const fecha=x=>{const d=convertirFecha(x);return d?new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())):null;};
  const dias=c=>{const d=convertirFecha(c.fechaFin);return d&&!c.vigenciaIndefinida?diferenciaDias(d,fechaHoy()):null;};
- const contacto=(c,p)=>{const g=c.academico||c.empresarial||c.gubernamental||{}, pre=c.prepa||{};return p==='director'?pre.director||c.director||{}:p==='orientador'?pre.orientador||c.orientador||{}:p==='responsable'?g.responsable||{}:p==='seguimiento'?g.seguimiento||c.contacto||{}:c.contacto||{};};
+ const contacto=(c,p)=>{const g=c.intercambio||c.academico||c.empresarial||c.gubernamental||{}, pre=c.prepa||{};return p==='director'?pre.director||c.director||{}:p==='orientador'?pre.orientador||c.orientador||{}:p==='responsable'?g.responsable||{}:p==='seguimiento'?g.seguimiento||c.contacto||{}:c.contacto||{};};
  const colsContacto=(p,t)=>['nombre','cargo','correo','telefono','extension'].map(k=>[t+' — '+({nombre:'Nombre',cargo:'Cargo',correo:'Correo',telefono:'Teléfono',extension:'Extensión'}[k]),c=>{const x=contacto(c,p);return k==='cargo'?x.cargo||x.puesto:x[k];}]);
  const base=[['Folio',c=>c.id],['Institución',c=>c.institucion],['Siglas',c=>c.siglas],['Categoría',c=>nombreCategoria(c.categoria)],['Tipo de convenio',c=>c.titulo],['Tipo de beneficio',c=>c.categoria==='beneficios'?TIPOS_BENEFICIO[tipoBeneficioDe(c)]:''],['Ubicación',c=>nombreUbicacion(c.ubicacion)],['Domicilio',c=>typeof c.domicilio==='string'?c.domicilio:[c.domicilio?.calle,c.domicilio?.numero,c.domicilio?.colonia,c.domicilio?.codigoPostal,c.domicilio?.alcaldia,c.domicilio?.ciudad,c.domicilio?.estado].filter(Boolean).join(', ')],['Fecha de firma',c=>fecha(c.fechaFirma)],['Inicio de vigencia',c=>fecha(c.fechaInicio)],['Vencimiento',c=>c.vigenciaIndefinida?null:fecha(c.fechaFin)],['Días restantes',dias],['Estatus',c=>ESTADOS[obtenerEstado(c)]?.nombre||obtenerEstado(c)],['Origen',c=>c.registroLocal?(c.demostracion?'Registro local de prueba':'Registro local'):c.demostracion?'Demostración':'JSON']];
  const contactos=[...colsContacto('contacto','Contacto general'),...colsContacto('director','Director'),...colsContacto('orientador','Orientador'),...colsContacto('responsable','Responsable de beneficios'),...colsContacto('seguimiento','Seguimiento')];
  const extra=[['Página web',c=>c.beneficioWeb],['Sucursales',c=>c.beneficioSucursales],['Fecha del documento',c=>fecha(c.fechaDocumento)],['Descripción',c=>c.descripcion],['Beneficios',c=>c.beneficios],['Requisitos',c=>c.requisitos],['Beneficiarios',c=>c.beneficiarios],['Renovación',c=>c.renovacion],['Observaciones',c=>c.observaciones],['Documentos (nombres)',c=>c.documentos?.map(d=>d.nombre)],['Apartados adicionales',c=>c.apartados],['Actualización',c=>fecha(c.actualizacion)]];
  const prepa=[...['entregaPlaca','entregaCarpeta','visitaUMP','futbolInterprepas'].map((k,i)=>[['Entrega de placa','Entrega de carpeta','Visita UMP','Futbol interprepas'][i],c=>c.prepa?.actividades?.[k]??c.actividades?.[k]]),['Pláticas',c=>c.prepa?.platicas||c.platicas],['Total inscritos',c=>c.totalInscritos]];
  const gub=[['Tipo de institución',c=>c.gubernamental?.tipo],['Ámbito',c=>c.gubernamental?.ambito],...GUB_ACT.flatMap(k=>[['Actividad '+k,c=>c.gubernamental?.actividades?.[k]?.realizada],['Fecha '+k,c=>fecha(c.gubernamental?.actividades?.[k]?.fecha)],['Comentarios '+k,c=>c.gubernamental?.actividades?.[k]?.comentarios]]),['Otra actividad',c=>c.gubernamental?.otraNombre],...GUB_NIV.map(k=>['Inscritos '+k,c=>c.gubernamental?.inscritos?.[k]]),['Total inscritos',c=>{const a=GUB_NIV.map(k=>c.gubernamental?.inscritos?.[k]);return a.every(x=>x==null)?null:a.reduce((s,x)=>s+(Number(x)||0),0);}],['Otros convenios',c=>({si:'Sí',no:'No'}[c.gubernamental?.otros]||'')],['Convenios adicionales',c=>c.gubernamental?.adicionales?.map(nombreCategoria)]];
+ const intercambio=[['Tipo de institución',c=>c.intercambio?.tipo],['Ámbito',c=>c.intercambio?.ambito],['País',c=>c.intercambio?.pais||c.domicilio?.pais],['Áreas de colaboración',c=>lista(c.intercambio?.areas).map(k=>INT_AREAS[k]||k).join('; ')],['Actividades',c=>lista(c.intercambio?.actividades).map(a=>[a.actividad,a.fecha,a.participantes,a.comentarios].filter(Boolean).join(' | ')).join('\n')]];
  const acad=[['Tipo de institución',c=>c.academico?.tipo],['Ámbito académico',c=>c.academico?.ambito],...ACAD_ACT.flatMap(k=>[['Actividad '+k,c=>c.academico?.actividades?.[k]?.realizada],['Fecha '+k,c=>fecha(c.academico?.actividades?.[k]?.fecha)],['Comentarios '+k,c=>c.academico?.actividades?.[k]?.comentarios]]),['Otra actividad',c=>c.academico?.otraNombre]];
  const emp=[['Razón social',c=>c.empresarial?.razonSocial],['Nombre comercial',c=>c.empresarial?.nombreComercial],['Tipo de empresa',c=>c.empresarial?.tipo],['Giro empresarial',c=>c.empresarial?.ambito],...EMP_ACT.flatMap(k=>[['Actividad '+k,c=>c.empresarial?.actividades?.[k]?.realizada],['Fecha '+k,c=>fecha(c.empresarial?.actividades?.[k]?.fecha)],['Comentarios '+k,c=>c.empresarial?.actividades?.[k]?.comentarios]]),['Otra actividad',c=>c.empresarial?.otraNombre],...GUB_NIV.map(k=>['Inscritos '+k,c=>c.empresarial?.inscritos?.[k]]),['Total inscritos',c=>{const a=GUB_NIV.map(k=>c.empresarial?.inscritos?.[k]);return a.every(x=>x==null)?null:a.reduce((s,x)=>s+(Number(x)||0),0);}],['Otros convenios',c=>({si:'Sí',no:'No'}[c.empresarial?.otros]||'')],['Convenios adicionales',c=>c.empresarial?.adicionales?.map(nombreCategoria)]];
  function seleccion(){const cat=el('categoria').value,ubi=el('alcaldia').value,est=el('estado').value,orden=el('orden').value;return convenios.filter(c=>(incluirEnReportes(c)||el('demo').checked)&&(cat==='todos'||c.categoria===cat)&&(ubi==='todos'||c.ubicacion===ubi)&&(est==='todos'||obtenerEstado(c)===est)).sort((a,b)=>{const n=a.institucion.localeCompare(b.institucion,'es');if(orden==='nombre')return n;if(orden==='categoria')return nombreCategoria(a.categoria).localeCompare(nombreCategoria(b.categoria),'es')||n;const x=dias(a),y=dias(b);return x==null?(y==null?n:1):y==null?-1:(orden==='vencimiento-desc'?y-x:x-y)||n;});}
  let ocupado=false;
  function actualizar(){if(!el('resultado'))return;const n=seleccion().length;for(const t of tipos)elemento('exportar-'+t).disabled=ocupado||!datosCargados||!n||!window.ExcelJS; if(!ocupado)el('resultado').textContent=!window.ExcelJS?'No se cargó ExcelJS. Revisa tu conexión y recarga la página.':!datosCargados?'Esperando la carga de convenios…':`${n} convenios disponibles para exportar.`;}
  function hoja(lib,nombre,cols,items){const h=lib.addWorksheet(nombre,{views:[{state:'frozen',ySplit:1}]});h.columns=cols.map(([header])=>({header,width:Math.min(44,Math.max(18,header.length+3))}));const head=h.getRow(1);head.height=30;head.eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C2B60'}};c.font={bold:true,color:{argb:'FFFFFFFF'}};c.alignment={vertical:'middle',wrapText:true};});for(const item of items){const r=h.addRow(cols.map(([,fn])=>{const v=fn(item);return v instanceof Date||typeof v==='number'?v:texto(v).slice(0,32767);}));r.eachCell((c,i)=>{c.alignment={vertical:'top',wrapText:true};if(c.value instanceof Date)c.numFmt='dd/mm/yyyy';if(cols[i-1][0]==='Estatus'){const color={vigente:'FFE2F3E7','por-vencer':'FFFFE9AE',vencido:'FFFADADA',pendiente:'FFE5EAF5',indefinido:'FFE7E7E7'}[obtenerEstado(item)]||'FFF2F2F2';c.fill={type:'pattern',pattern:'solid',fgColor:{argb:color}};c.font={bold:true};}});}h.autoFilter={from:{row:1,column:1},to:{row:Math.max(1,h.rowCount),column:cols.length}};return h;}
- async function descargar(tipo){if(ocupado)return;const items=seleccion();if(!items.length||!window.ExcelJS)return;ocupado=true;actualizar();el('resultado').textContent='Generando archivo Excel…';try{const lib=new window.ExcelJS.Workbook();lib.creator='Universidad Motolinía del Pedregal';const general=[...base,...contactos,['Observaciones',c=>c.observaciones]];if(tipo==='vencimientos'){hoja(lib,'Vencimientos',[...base,...contactos,['Renovación',c=>c.renovacion],['Observaciones',c=>c.observaciones]],items);}else{hoja(lib,'General',general,items);if(tipo==='completo'){for(const k of Object.keys(CATEGORIAS)){const subset=items.filter(c=>c.categoria===k);if(!subset.length)continue;hoja(lib,nombreCategoria(k).slice(0,31),[...base,...contactos,...extra,...(k==='prepas-semillero'?prepa:k==='gubernamentales'?gub:k==='empresariales'?emp:k==='academico'?acad:[])],subset);}}}const buffer=await lib.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download=`UMP-convenios-${tipo}-${sumarDias(fechaHoy(),0)}.xlsx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('resultado').textContent=`Archivo generado: ${items.length} convenios.`;}catch(e){console.error(e);el('resultado').textContent='No se pudo generar el Excel. Revisa la consola del navegador.';}finally{ocupado=false;for(const t of tipos)elemento('exportar-'+t).disabled=!seleccion().length||!window.ExcelJS;}}
+ async function descargar(tipo){if(ocupado)return;const items=seleccion();if(!items.length||!window.ExcelJS)return;ocupado=true;actualizar();el('resultado').textContent='Generando archivo Excel…';try{const lib=new window.ExcelJS.Workbook();lib.creator='Universidad Motolinía del Pedregal';const general=[...base,...contactos,['Observaciones',c=>c.observaciones]];if(tipo==='vencimientos'){hoja(lib,'Vencimientos',[...base,...contactos,['Renovación',c=>c.renovacion],['Observaciones',c=>c.observaciones]],items);}else{hoja(lib,'General',general,items);if(tipo==='completo'){for(const k of Object.keys(CATEGORIAS)){const subset=items.filter(c=>c.categoria===k);if(!subset.length)continue;hoja(lib,nombreCategoria(k).slice(0,31),[...base,...contactos,...extra,...(k==='prepas-semillero'?prepa:k==='gubernamentales'?gub:k==='empresariales'?emp:k==='academico'?acad:k==='intercambio'?intercambio:[])],subset);}}}const buffer=await lib.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download=`UMP-convenios-${tipo}-${sumarDias(fechaHoy(),0)}.xlsx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('resultado').textContent=`Archivo generado: ${items.length} convenios.`;}catch(e){console.error(e);el('resultado').textContent='No se pudo generar el Excel. Revisa la consola del navegador.';}finally{ocupado=false;for(const t of tipos)elemento('exportar-'+t).disabled=!seleccion().length||!window.ExcelJS;}}
  const anterior=actualizarIndicadores;actualizarIndicadores=function(){anterior();actualizar();};
  document.addEventListener('DOMContentLoaded',()=>{const form=elemento('form-exportacion');if(!form)return;form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('change',actualizar);for(const t of tipos)elemento('exportar-'+t).addEventListener('click',()=>descargar(t));actualizar();});
 })();
@@ -5924,3 +5940,75 @@ function abrirDetalleAcademico(c){
  const pdf=elemento('acad-ver-pdf'); pdf.disabled=!c.documentos?.length; pdf.onclick=()=>abrirPDF(c.id);
  cambiarSeccion('detalle-academico'); actualizarVigenciaDetalle();
 }
+/* Intercambio: ficha, registro y actividades. */
+const INT_AREAS={estudiantil:'Movilidad estudiantil',docente:'Movilidad docente',estancias:'Estancias académicas',proyectos:'Proyectos colaborativos',otras:'Otras actividades'};
+const INT_CAMPOS=['actividad','fecha','participantes','comentarios'];
+let actividadesInt=[], indiceInt=-1;
+function campoInt(k){return elemento('registro-int-'+k);}
+function contactoInt(t){return Object.fromEntries(['nombre','puesto','correo','telefono'].map(k=>[k,campoInt(t+'-'+k)?.value.trim()||'']));}
+function limpiarActividadInt(){indiceInt=-1;for(const k of INT_CAMPOS)campoInt(k).value='';campoInt('agregar-actividad').textContent='Agregar actividad';}
+function pintarActividadesInt(){
+ const tbody=campoInt('actividades-lista'); if(!tbody)return; tbody.replaceChildren();
+ if(!actividadesInt.length){tbody.innerHTML='<tr><td colspan="5">Sin actividades registradas.</td></tr>';return;}
+ actividadesInt.forEach((a,i)=>{const tr=document.createElement('tr');for(const k of INT_CAMPOS){const td=document.createElement('td');td.textContent=a[k]||'—';tr.append(td);}const td=document.createElement('td');for(const accion of ['Editar','Quitar']){const b=document.createElement('button');b.type='button';b.className='btn btn-secundario';b.textContent=accion;b.onclick=()=>{if(accion==='Editar'){indiceInt=i;for(const k of INT_CAMPOS)campoInt(k).value=a[k]||'';campoInt('agregar-actividad').textContent='Actualizar actividad';}else{actividadesInt.splice(i,1);limpiarActividadInt();pintarActividadesInt();}};td.append(b);}tr.append(td);tbody.append(tr);});
+}
+function cargarIntRegistro(r){const g=r.intercambio||{};for(const k of ['tipo','ambito','pais'])campoInt(k).value=g[k]|| (k==='pais'?r.domicilio?.pais||'':'');for(const t of ['responsable','seguimiento'])for(const k of ['nombre','puesto','correo','telefono'])campoInt(t+'-'+k).value=g[t]?.[k]||'';for(const k of Object.keys(INT_AREAS))campoInt('area-'+k).checked=lista(g.areas).includes(k);actividadesInt=lista(g.actividades).map(a=>({...a}));limpiarActividadInt();pintarActividadesInt();}
+function actualizarIntRegistro(){const panel=elemento('registro-datos-intercambio');if(!panel)return;const visible=valor('registro-categoria')==='intercambio';panel.hidden=!visible;panel.querySelectorAll('input,button,select,textarea').forEach(el=>el.disabled=!visible);}
+document.addEventListener('DOMContentLoaded',()=>{const b=campoInt('agregar-actividad');if(!b)return;b.onclick=()=>{const a=Object.fromEntries(INT_CAMPOS.map(k=>[k,campoInt(k).value.trim()]));if(!a.actividad){campoInt('actividad').focus();return;}if(indiceInt>=0)actividadesInt[indiceInt]=a;else actividadesInt.push(a);limpiarActividadInt();pintarActividadesInt();};const cancelar=document.createElement('button');cancelar.type='button';cancelar.className='btn btn-secundario';cancelar.textContent='Cancelar actividad';cancelar.onclick=limpiarActividadInt;b.after(cancelar);actualizarIntRegistro();pintarActividadesInt();});
+function abrirDetalleIntercambio(c){
+ const g=c.intercambio||{},d=c.domicilio||{};const poner=(k,x)=>escribir('int-'+k,textoDisponible(x));
+ poner('institucion',c.institucion);poner('firma',formatearFecha(c.fechaFirma));poner('vencimiento',fechaVencimiento(c));poner('tipo',g.tipo);poner('ambito',g.ambito);poner('descripcion',c.descripcion);poner('direccion',typeof d==='string'?d:[d.calle,d.numero].filter(Boolean).join(' '));poner('colonia',d.colonia);poner('cp',d.codigoPostal);poner('ciudad',d.ciudad);poner('pais',g.pais||d.pais);
+ for(const t of ['responsable','seguimiento'])for(const k of ['nombre','puesto','correo','telefono'])poner(t+'-'+k,g[t]?.[k]??(t==='seguimiento'?c.contacto?.[k==='puesto'?'cargo':k]:undefined));
+ for(const k of Object.keys(INT_AREAS)){const el=elemento('int-area-'+k);const activo=lista(g.areas).includes(k);el.classList.toggle('activo',activo);el.classList.toggle('inactivo',!activo);el.title=activo?'Área seleccionada':'Área no seleccionada';}
+ const tbody=elemento('int-actividades-lista');tbody.replaceChildren();if(!lista(g.actividades).length)tbody.innerHTML='<tr><td colspan="4">Sin actividades registradas.</td></tr>';else for(const a of g.actividades){const tr=document.createElement('tr');for(const k of INT_CAMPOS){const td=document.createElement('td');td.textContent=a[k]||'—';tr.append(td);}tbody.append(tr);}
+ for(const k of ['beneficios','requisitos','beneficiarios','renovacion']){const ul=elemento('int-'+k);if(!ul)continue;ul.replaceChildren();for(const x of c[k]?.length?c[k]:['Sin información registrada.']){const li=document.createElement('li');li.textContent=typeof x==='string'?x:[x.porcentaje,x.titulo||x.nombre,x.descripcion].filter(Boolean).join(' — ');ul.append(li);}}
+ poner('observaciones',c.observaciones);mostrar('int-aviso-demostracion',c.demostracion);mostrar('int-editar',c.registroLocal);elemento('int-regresar').onclick=regresarDetalle;const pdf=elemento('int-ver-pdf');pdf.disabled=!c.documentos?.length;pdf.onclick=()=>abrirPDF(c.id);cambiarSeccion('detalle-intercambio');actualizarVigenciaDetalle();
+}
+
+
+/* INICIO, CONSULTA GEOGRÁFICA Y ASISTENTE VIRTUAL */
+let ubicacionGeneral = 'todos';
+const registrosConsultaInicio = () => convenios.filter(c => !c.demostracion || c.registroLocal === true);
+function pintarUbicacionGeneral(){
+ const tabla=elemento('ubicaciones-resultados-tabla'); if(!tabla)return;
+ const q=normalizar(valor('ubicaciones-resultados-buscar'));
+ const items=registrosConsultaInicio().filter(c=>(ubicacionGeneral==='todos'||c.ubicacion===ubicacionGeneral)&&normalizar(c.institucion+' '+c.siglas).includes(q)).sort((a,b)=>a.institucion.localeCompare(b.institucion,'es'));
+ escribir('ubicaciones-resultados-titulo',nombreUbicacion(ubicacionGeneral));
+ escribir('ubicaciones-resultados-total',items.length+' convenios encontrados');
+ tabla.innerHTML=items.map(c=>`<tr><td><div class="institucion-listado">${generarLogoListado(c)}<div><strong>${escapar(c.institucion)}</strong>${c.demostracion?'<small>Registro de prueba</small>':''}</div></div></td><td>${escapar(nombreCategoria(c.categoria))}</td><td>${escapar(fechaVencimiento(c))}</td><td>${generarEstado(c)}</td><td><button type="button" class="btn-accion" data-consultar="${escapar(c.id)}" aria-label="Consultar convenio"><i class="fa-regular fa-eye"></i></button></td></tr>`).join('')||'<tr><td colspan="5">No hay convenios registrados para esta búsqueda.</td></tr>';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const mensajes=['¡Bienvenido!','Conectamos instituciones','Creamos oportunidades'];
+ let slide=0, pausa=matchMedia('(prefers-reduced-motion: reduce)').matches, encima=false;
+ const banner=elemento('inicio')?.querySelector('.inicio-banner');
+ function pintarSlide(n){slide=(n+mensajes.length)%mensajes.length;escribir('inicio-banner-titulo',mensajes[slide]);$$('[data-inicio-slide]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.inicioSlide)===slide)));}
+ function pintarPausa(){const b=elemento('inicio-pausa');if(!b)return;b.setAttribute('aria-label',pausa?'Reanudar animación':'Pausar animación');b.innerHTML=`<i class="fa-solid fa-${pausa?'play':'pause'}"></i>`;}
+ escuchar('inicio-anterior','click',()=>pintarSlide(slide-1)); escuchar('inicio-siguiente','click',()=>pintarSlide(slide+1)); escuchar('inicio-pausa','click',()=>{pausa=!pausa;pintarPausa();});
+ $$('[data-inicio-slide]').forEach(b=>b.addEventListener('click',()=>pintarSlide(Number(b.dataset.inicioSlide))));
+ banner?.addEventListener('mouseenter',()=>encima=true);banner?.addEventListener('mouseleave',()=>encima=false);pintarPausa();
+ setInterval(()=>{if(!pausa&&!encima&&!document.hidden&&seccionActual==='inicio'&&!banner?.contains(document.activeElement))pintarSlide(slide+1);},5000);
+ $$('[data-ubicacion-general]').forEach(b=>b.addEventListener('click',()=>{ubicacionGeneral=b.dataset.ubicacionGeneral;asignarValor('ubicaciones-resultados-buscar','');cambiarSeccion('ubicaciones-resultados');}));
+ escuchar('ubicaciones-resultados-buscar','input',pintarUbicacionGeneral);
+ const panel=elemento('ump-bot-panel'), toggle=elemento('ump-bot-toggle'), log=elemento('ump-bot-mensajes'), input=elemento('ump-bot-pregunta');
+ if(!panel||!toggle||!log||!input)return;
+ function abrirBot(abierto){panel.hidden=!abierto;toggle.setAttribute('aria-expanded',String(abierto));toggle.setAttribute('aria-label',abierto?'Minimizar asistente':'Abrir asistente virtual');if(abierto)input.focus();else toggle.focus();}
+ function mensaje(texto,usuario=false){const p=document.createElement('p');p.className=usuario?'ump-bot-usuario':'ump-bot-respuesta';p.textContent=texto;log.append(p);return p;}
+ function acceso(texto,accion){const b=document.createElement('button');b.type='button';b.textContent=texto;b.onclick=()=>{accion();abrirBot(false);};log.append(b);}
+ function responder(texto){const t=normalizar(texto.trim());if(!t)return;mensaje(texto,true);input.value='';
+ const items=registrosConsultaInicio();
+ const encontrados=items.filter(c=>{const nombre=normalizar(c.institucion), siglas=normalizar(c.siglas||'');return (nombre.length>3&&(t.includes(nombre)||(t.length>=4&&nombre.includes(t))))||(siglas.length>=2&&t.split(/[^a-z0-9]+/).includes(siglas));});
+ const ubi=Object.entries(UBICACIONES).find(([k,n])=>k!=='todos'&&normalizar(n).length>3&&t.includes(normalizar(n)));
+ if(encontrados.length){mensaje('Encontré '+encontrados.length+' convenio(s).');for(const c of encontrados.slice(0,6)){const estado=ESTADOS[obtenerEstado(c)]?.nombre||'';let detalle=c.institucion+' — '+nombreCategoria(c.categoria)+'. '+estado+'. Vencimiento: '+fechaVencimiento(c)+(c.demostracion?' (Registro de prueba)':'');if(/beneficio|descuento/.test(t)){detalle+='\n'+(c.beneficios||[]).map(x=>typeof x==='string'?x:[x.porcentaje,x.titulo||x.nombre,x.descripcion].filter(Boolean).join(' ')).join('; ');}mensaje(detalle);acceso('Consultar '+c.institucion,()=>abrirDetalle(c.id));}}
+ else if(ubi){mensaje('Consulta los convenios registrados en '+ubi[1]+'.');acceso('Ver ubicación',()=>{ubicacionGeneral=ubi[0];asignarValor('ubicaciones-resultados-buscar','');cambiarSeccion('ubicaciones-resultados');});}
+ else if(/contact|correo|telefono/.test(t)){mensaje('Puedes comunicarte con los responsables institucionales desde Contacto.');acceso('Ir a Contacto',()=>cambiarSeccion('contacto'));}
+ else if(/vigencia|vence|vencimiento|vencido/.test(t)){mensaje('Escribe el nombre o las siglas de una institución para consultar su vigencia. También puedes utilizar los filtros de Consulta.');acceso('Ir a Consulta',()=>cambiarSeccion('consulta'));}
+ else if(/ubicacion|alcaldia|zona/.test(t)){mensaje('Selecciona una ubicación para consultar convenios de todas las categorías.');acceso('Ver ubicaciones',()=>cambiarSeccion('ubicaciones-general'));}
+ else if(/documento|pdf/.test(t)){mensaje('Consulta los documentos disponibles en el sistema.');acceso('Ver documentos',()=>cambiarSeccion('documentos'));}
+ else {const cat=Object.entries(CATEGORIAS).find(([k,v])=>t.includes(normalizar(v.nombre))||t.includes(normalizar(k.replaceAll('-',' '))));if(cat){mensaje('Puedes explorar esta categoría desde el sistema.');acceso(cat[1].nombre,()=>seleccionarCategoria(cat[0]));}else if(/convenio|categoria/.test(t)){mensaje('Disponemos de nueve categorías de convenios.');acceso('Ver categorías',()=>cambiarSeccion('dashboard'));}else{mensaje('No encontré una coincidencia. Escribe el nombre o las siglas de una institución, una alcaldía o pregunta por convenios, documentos o contacto.');acceso('Buscar en Consulta',()=>cambiarSeccion('consulta'));}}
+ log.scrollTop=log.scrollHeight;
+ }
+ toggle.onclick=()=>abrirBot(panel.hidden);escuchar('ump-bot-cerrar','click',()=>abrirBot(false));escuchar('inicio-abrir-bot','click',()=>abrirBot(true));
+ $$('[data-bot-pregunta]').forEach(b=>b.addEventListener('click',()=>responder(b.dataset.botPregunta)));
+ elemento('ump-bot-form').addEventListener('submit',e=>{e.preventDefault();responder(input.value);});
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape')abrirBot(false);});
+});
