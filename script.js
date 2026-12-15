@@ -4204,11 +4204,18 @@ function generarAlumnosPrepa(alumnos) {
    REPORTES Y ESTADÍSTICAS
 ===================================================== */
 
+// Cambiar a false después de la presentación para excluir pruebas locales
+// del directorio, reportes y documentos, sin borrar sus registros.
+const INCLUIR_PRUEBAS_LOCALES_EN_REPORTES = true;
+function incluirEnReportes(item) {
+    return !item.demostracion || (INCLUIR_PRUEBAS_LOCALES_EN_REPORTES && item.registroLocal === true);
+}
+
 function actualizarIndicadores() {
 
     const reales = convenios.filter(
 
-        item => !item.demostracion
+        incluirEnReportes
 
     );
 
@@ -4317,7 +4324,7 @@ function mostrarInstituciones() {
 
     convenios
 
-        .filter(item => !item.demostracion)
+        .filter(incluirEnReportes)
 
         .forEach(item => {
 
@@ -4370,6 +4377,7 @@ function mostrarInstituciones() {
                         </h3>
 
                         <p>${escapar(item.siglas)}</p>
+                        ${item.demostracion ? '<small class="etiqueta-demostracion">Registro de prueba</small>' : ''}
 
                         <button
 
@@ -4410,7 +4418,7 @@ function mostrarDocumentos() {
 
     convenios
 
-        .filter(item => !item.demostracion)
+        .filter(incluirEnReportes)
 
         .forEach(convenio => {
 
@@ -5794,13 +5802,13 @@ function abrirDetalleEmpresarial(c){
  const dias=c=>{const d=convertirFecha(c.fechaFin);return d&&!c.vigenciaIndefinida?diferenciaDias(d,fechaHoy()):null;};
  const contacto=(c,p)=>{const g=c.empresarial||c.gubernamental||{}, pre=c.prepa||{};return p==='director'?pre.director||c.director||{}:p==='orientador'?pre.orientador||c.orientador||{}:p==='responsable'?g.responsable||{}:p==='seguimiento'?g.seguimiento||c.contacto||{}:c.contacto||{};};
  const colsContacto=(p,t)=>['nombre','cargo','correo','telefono','extension'].map(k=>[t+' — '+({nombre:'Nombre',cargo:'Cargo',correo:'Correo',telefono:'Teléfono',extension:'Extensión'}[k]),c=>{const x=contacto(c,p);return k==='cargo'?x.cargo||x.puesto:x[k];}]);
- const base=[['Folio',c=>c.id],['Institución',c=>c.institucion],['Siglas',c=>c.siglas],['Categoría',c=>nombreCategoria(c.categoria)],['Tipo de convenio',c=>c.titulo],['Tipo de beneficio',c=>c.categoria==='beneficios'?TIPOS_BENEFICIO[tipoBeneficioDe(c)]:''],['Ubicación',c=>nombreUbicacion(c.ubicacion)],['Domicilio',c=>typeof c.domicilio==='string'?c.domicilio:[c.domicilio?.calle,c.domicilio?.numero,c.domicilio?.colonia,c.domicilio?.codigoPostal,c.domicilio?.alcaldia,c.domicilio?.ciudad,c.domicilio?.estado].filter(Boolean).join(', ')],['Fecha de firma',c=>fecha(c.fechaFirma)],['Inicio de vigencia',c=>fecha(c.fechaInicio)],['Vencimiento',c=>c.vigenciaIndefinida?null:fecha(c.fechaFin)],['Días restantes',dias],['Estatus',c=>ESTADOS[obtenerEstado(c)]?.nombre||obtenerEstado(c)],['Origen',c=>c.registroLocal?'Registro local':c.demostracion?'Demostración':'JSON']];
+ const base=[['Folio',c=>c.id],['Institución',c=>c.institucion],['Siglas',c=>c.siglas],['Categoría',c=>nombreCategoria(c.categoria)],['Tipo de convenio',c=>c.titulo],['Tipo de beneficio',c=>c.categoria==='beneficios'?TIPOS_BENEFICIO[tipoBeneficioDe(c)]:''],['Ubicación',c=>nombreUbicacion(c.ubicacion)],['Domicilio',c=>typeof c.domicilio==='string'?c.domicilio:[c.domicilio?.calle,c.domicilio?.numero,c.domicilio?.colonia,c.domicilio?.codigoPostal,c.domicilio?.alcaldia,c.domicilio?.ciudad,c.domicilio?.estado].filter(Boolean).join(', ')],['Fecha de firma',c=>fecha(c.fechaFirma)],['Inicio de vigencia',c=>fecha(c.fechaInicio)],['Vencimiento',c=>c.vigenciaIndefinida?null:fecha(c.fechaFin)],['Días restantes',dias],['Estatus',c=>ESTADOS[obtenerEstado(c)]?.nombre||obtenerEstado(c)],['Origen',c=>c.registroLocal?(c.demostracion?'Registro local de prueba':'Registro local'):c.demostracion?'Demostración':'JSON']];
  const contactos=[...colsContacto('contacto','Contacto general'),...colsContacto('director','Director'),...colsContacto('orientador','Orientador'),...colsContacto('responsable','Responsable de beneficios'),...colsContacto('seguimiento','Seguimiento')];
  const extra=[['Página web',c=>c.beneficioWeb],['Sucursales',c=>c.beneficioSucursales],['Fecha del documento',c=>fecha(c.fechaDocumento)],['Descripción',c=>c.descripcion],['Beneficios',c=>c.beneficios],['Requisitos',c=>c.requisitos],['Beneficiarios',c=>c.beneficiarios],['Renovación',c=>c.renovacion],['Observaciones',c=>c.observaciones],['Documentos (nombres)',c=>c.documentos?.map(d=>d.nombre)],['Apartados adicionales',c=>c.apartados],['Actualización',c=>fecha(c.actualizacion)]];
  const prepa=[...['entregaPlaca','entregaCarpeta','visitaUMP','futbolInterprepas'].map((k,i)=>[['Entrega de placa','Entrega de carpeta','Visita UMP','Futbol interprepas'][i],c=>c.prepa?.actividades?.[k]??c.actividades?.[k]]),['Pláticas',c=>c.prepa?.platicas||c.platicas],['Total inscritos',c=>c.totalInscritos]];
  const gub=[['Tipo de institución',c=>c.gubernamental?.tipo],['Ámbito',c=>c.gubernamental?.ambito],...GUB_ACT.flatMap(k=>[['Actividad '+k,c=>c.gubernamental?.actividades?.[k]?.realizada],['Fecha '+k,c=>fecha(c.gubernamental?.actividades?.[k]?.fecha)],['Comentarios '+k,c=>c.gubernamental?.actividades?.[k]?.comentarios]]),['Otra actividad',c=>c.gubernamental?.otraNombre],...GUB_NIV.map(k=>['Inscritos '+k,c=>c.gubernamental?.inscritos?.[k]]),['Total inscritos',c=>{const a=GUB_NIV.map(k=>c.gubernamental?.inscritos?.[k]);return a.every(x=>x==null)?null:a.reduce((s,x)=>s+(Number(x)||0),0);}],['Otros convenios',c=>({si:'Sí',no:'No'}[c.gubernamental?.otros]||'')],['Convenios adicionales',c=>c.gubernamental?.adicionales?.map(nombreCategoria)]];
  const emp=[['Razón social',c=>c.empresarial?.razonSocial],['Nombre comercial',c=>c.empresarial?.nombreComercial],['Tipo de empresa',c=>c.empresarial?.tipo],['Giro empresarial',c=>c.empresarial?.ambito],...EMP_ACT.flatMap(k=>[['Actividad '+k,c=>c.empresarial?.actividades?.[k]?.realizada],['Fecha '+k,c=>fecha(c.empresarial?.actividades?.[k]?.fecha)],['Comentarios '+k,c=>c.empresarial?.actividades?.[k]?.comentarios]]),['Otra actividad',c=>c.empresarial?.otraNombre],...GUB_NIV.map(k=>['Inscritos '+k,c=>c.empresarial?.inscritos?.[k]]),['Total inscritos',c=>{const a=GUB_NIV.map(k=>c.empresarial?.inscritos?.[k]);return a.every(x=>x==null)?null:a.reduce((s,x)=>s+(Number(x)||0),0);}],['Otros convenios',c=>({si:'Sí',no:'No'}[c.empresarial?.otros]||'')],['Convenios adicionales',c=>c.empresarial?.adicionales?.map(nombreCategoria)]];
- function seleccion(){const cat=el('categoria').value,ubi=el('alcaldia').value,est=el('estado').value,orden=el('orden').value;return convenios.filter(c=>(!c.demostracion||c.registroLocal||el('demo').checked)&&(cat==='todos'||c.categoria===cat)&&(ubi==='todos'||c.ubicacion===ubi)&&(est==='todos'||obtenerEstado(c)===est)).sort((a,b)=>{const n=a.institucion.localeCompare(b.institucion,'es');if(orden==='nombre')return n;if(orden==='categoria')return nombreCategoria(a.categoria).localeCompare(nombreCategoria(b.categoria),'es')||n;const x=dias(a),y=dias(b);return x==null?(y==null?n:1):y==null?-1:(orden==='vencimiento-desc'?y-x:x-y)||n;});}
+ function seleccion(){const cat=el('categoria').value,ubi=el('alcaldia').value,est=el('estado').value,orden=el('orden').value;return convenios.filter(c=>(incluirEnReportes(c)||el('demo').checked)&&(cat==='todos'||c.categoria===cat)&&(ubi==='todos'||c.ubicacion===ubi)&&(est==='todos'||obtenerEstado(c)===est)).sort((a,b)=>{const n=a.institucion.localeCompare(b.institucion,'es');if(orden==='nombre')return n;if(orden==='categoria')return nombreCategoria(a.categoria).localeCompare(nombreCategoria(b.categoria),'es')||n;const x=dias(a),y=dias(b);return x==null?(y==null?n:1):y==null?-1:(orden==='vencimiento-desc'?y-x:x-y)||n;});}
  let ocupado=false;
  function actualizar(){if(!el('resultado'))return;const n=seleccion().length;for(const t of tipos)elemento('exportar-'+t).disabled=ocupado||!datosCargados||!n||!window.ExcelJS; if(!ocupado)el('resultado').textContent=!window.ExcelJS?'No se cargó ExcelJS. Revisa tu conexión y recarga la página.':!datosCargados?'Esperando la carga de convenios…':`${n} convenios disponibles para exportar.`;}
  function hoja(lib,nombre,cols,items){const h=lib.addWorksheet(nombre,{views:[{state:'frozen',ySplit:1}]});h.columns=cols.map(([header])=>({header,width:Math.min(44,Math.max(18,header.length+3))}));const head=h.getRow(1);head.height=30;head.eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C2B60'}};c.font={bold:true,color:{argb:'FFFFFFFF'}};c.alignment={vertical:'middle',wrapText:true};});for(const item of items){const r=h.addRow(cols.map(([,fn])=>{const v=fn(item);return v instanceof Date||typeof v==='number'?v:texto(v).slice(0,32767);}));r.eachCell((c,i)=>{c.alignment={vertical:'top',wrapText:true};if(c.value instanceof Date)c.numFmt='dd/mm/yyyy';if(cols[i-1][0]==='Estatus'){const color={vigente:'FFE2F3E7','por-vencer':'FFFFE9AE',vencido:'FFFADADA',pendiente:'FFE5EAF5',indefinido:'FFE7E7E7'}[obtenerEstado(item)]||'FFF2F2F2';c.fill={type:'pattern',pattern:'solid',fgColor:{argb:color}};c.font={bold:true};}});}h.autoFilter={from:{row:1,column:1},to:{row:Math.max(1,h.rowCount),column:cols.length}};return h;}
