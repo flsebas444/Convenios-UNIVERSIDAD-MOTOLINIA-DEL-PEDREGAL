@@ -44,6 +44,7 @@
 
     <!-- JAVASCRIPT -->
 
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
     <script src="script.js" defer></script>
 
 </head>
@@ -112,6 +113,19 @@
         </div>
 
         <div class="acciones-encabezado">
+            <div class="avisos-vigencia">
+                <button type="button" id="avisos-campana" class="avisos-campana" aria-label="Notificaciones de vigencia" aria-expanded="false" aria-controls="avisos-panel">
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i><span id="avisos-contador" hidden>0</span>
+                </button>
+                <section id="avisos-panel" class="avisos-panel" aria-labelledby="avisos-titulo" hidden>
+                    <div class="avisos-cabecera"><h2 id="avisos-titulo">Notificaciones de vigencia</h2><button type="button" id="avisos-cerrar" aria-label="Cerrar notificaciones">&times;</button></div>
+                    <label class="avisos-filtro">Mostrar <select id="avisos-filtro"><option value="todos">Todas las alertas</option><option value="proximos">Por vencer (60 días)</option><option value="vencidos">Vencidos</option></select></label>
+                    <label class="avisos-pruebas"><input type="checkbox" id="avisos-pruebas"> Incluir registros locales de prueba</label>
+                    <p id="avisos-resumen" aria-live="polite"></p>
+                    <div id="avisos-lista" class="avisos-lista"></div>
+                    <small class="avisos-pie">Actualización automática mientras la página esté abierta.</small>
+                </section>
+            </div>
 
             <div class="perfil-usuario">
 
@@ -2510,95 +2524,44 @@
                  TIPOS DE BENEFICIOS
             =================================== -->
 
-            <section
-                class="seccion"
-                id="beneficios-tipos"
-                hidden>
-
-                <div class="encabezado-seccion">
-
-                    <div>
-
-                        <h2>Tipos de beneficios</h2>
-
-                        <span class="linea-dorada"></span>
-
-                    </div>
-
+            <section class="seccion seccion-beneficios-tipos" id="beneficios-tipos" hidden>
+                <div class="beneficios-portada">
+                    <div class="beneficios-identidad"><i class="fa-solid fa-gift" aria-hidden="true"></i><span class="beneficios-separador" aria-hidden="true"></span><div><h2>Beneficios a la comunidad UMP</h2><p>Descuentos y promociones para alumnos, colaboradores y comunidad universitaria</p></div></div>
+                    <div class="beneficios-acciones"><button type="button" id="beneficios-nuevo" class="btn btn-primario" disabled><i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo beneficio</button></div>
                 </div>
-
                 <div class="beneficios-categorias-grid">
-
-                    <button
-                        class="beneficio-categoria-card"
-                        data-beneficio="salud">
-
-                        <i class="fa-solid fa-heart-pulse"></i>
-
-                        <h3>Salud</h3>
-
-                    </button>
-
-                    <button
-                        class="beneficio-categoria-card"
-                        data-beneficio="educacion">
-
-                        <i class="fa-solid fa-graduation-cap"></i>
-
-                        <h3>Educación</h3>
-
-                    </button>
-
-                    <button
-                        class="beneficio-categoria-card"
-                        data-beneficio="comercio">
-
-                        <i class="fa-solid fa-cart-shopping"></i>
-
-                        <h3>Comercio</h3>
-
-                    </button>
-
-                    <button
-                        class="beneficio-categoria-card"
-                        data-beneficio="deporte">
-
-                        <i class="fa-solid fa-futbol"></i>
-
-                        <h3>Deporte</h3>
-
-                    </button>
-
-                    <button
-                        class="beneficio-categoria-card"
-                        data-beneficio="cultura">
-
-                        <i class="fa-solid fa-masks-theater"></i>
-
-                        <h3>Cultura</h3>
-
-                    </button>
-
-                    <button
-                        class="beneficio-categoria-card"
-                        data-beneficio="otros">
-
-                        <i class="fa-solid fa-ellipsis"></i>
-
-                        <h3>Otros</h3>
-
-                    </button>
-
+                    <button type="button" class="beneficio-categoria-card" data-beneficio="entretenimiento"><i class="fa-solid fa-film" aria-hidden="true"></i><h3>Entretenimiento</h3><svg class="beneficio-onda" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q100 36 200 0 V36 H0 Z" fill="currentColor"/></svg></button>
+                    <button type="button" class="beneficio-categoria-card" data-beneficio="salud-belleza"><i class="fa-solid fa-spa" aria-hidden="true"></i><h3>Salud y belleza</h3><svg class="beneficio-onda" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q100 36 200 0 V36 H0 Z" fill="currentColor"/></svg></button>
+                    <button type="button" class="beneficio-categoria-card" data-beneficio="comida"><i class="fa-solid fa-utensils" aria-hidden="true"></i><h3>Comida</h3><svg class="beneficio-onda" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q100 36 200 0 V36 H0 Z" fill="currentColor"/></svg></button>
+                    <button type="button" class="beneficio-categoria-card" data-beneficio="viajes-turismo"><i class="fa-solid fa-plane" aria-hidden="true"></i><h3>Viajes y turismo</h3><svg class="beneficio-onda" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q100 36 200 0 V36 H0 Z" fill="currentColor"/></svg></button>
+                    <button type="button" class="beneficio-categoria-card" data-beneficio="otros"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><h3>Otros</h3><svg class="beneficio-onda" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q100 36 200 0 V36 H0 Z" fill="currentColor"/></svg></button>
                 </div>
-
-                <button
-                    class="btn btn-secundario"
-                    data-ir="dashboard">
-
-                    Regresar
-
-                </button>
-
+                <button type="button" class="btn btn-secundario" data-ir="dashboard">Regresar</button>
+            </section>
+            <section class="seccion seccion-beneficios-listado" id="beneficios-listado" hidden>
+                <div class="beneficios-portada beneficios-portada-listado">
+                    <div class="beneficios-identidad"><i class="fa-solid fa-gift" aria-hidden="true"></i><span class="beneficios-separador" aria-hidden="true"></span><div><h2>Beneficios a la comunidad UMP</h2><p>Descuentos y promociones para alumnos, colaboradores y comunidad universitaria</p></div></div>
+                </div>
+                <nav class="beneficios-pestanas" aria-label="Tipos de beneficio">
+                    <button type="button" class="beneficio-pestana" data-beneficio="entretenimiento" aria-pressed="false"><i class="fa-solid fa-film" aria-hidden="true"></i><span>Entretenimiento</span></button>
+                    <button type="button" class="beneficio-pestana" data-beneficio="salud-belleza" aria-pressed="false"><i class="fa-solid fa-spa" aria-hidden="true"></i><span>Salud y belleza</span></button>
+                    <button type="button" class="beneficio-pestana" data-beneficio="comida" aria-pressed="false"><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Comida</span></button>
+                    <button type="button" class="beneficio-pestana" data-beneficio="viajes-turismo" aria-pressed="false"><i class="fa-solid fa-plane" aria-hidden="true"></i><span>Viajes y turismo</span></button>
+                    <button type="button" class="beneficio-pestana" data-beneficio="otros" aria-pressed="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>Otros</span></button>
+                </nav>
+                <div class="beneficios-listado-herramientas">
+                    <h3 id="beneficios-listado-titulo">Beneficios</h3>
+                    <div class="beneficios-filtros"><label for="beneficios-buscar">Buscar institución</label><input type="search" id="beneficios-buscar" placeholder="Nombre del establecimiento"><label for="beneficios-ubicacion">Ubicación</label><select id="beneficios-ubicacion"><option value="todos">Todas las ubicaciones</option></select></div>
+                    <button type="button" class="btn btn-secundario" data-ir="beneficios-tipos"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Regresar</button>
+                </div>
+                <p id="beneficios-contador" role="status"></p>
+                <div class="tabla-responsive beneficios-tabla-contenedor">
+                    <table class="tabla-convenios tabla-beneficios-detalle" aria-labelledby="beneficios-listado-titulo">
+                        <thead><tr><th scope="col">Nombre del establecimiento</th><th scope="col">Categoría</th><th scope="col">Beneficio</th><th scope="col">Vigencia</th><th scope="col">Información <small>(Contacto y comentarios adicionales)</small></th></tr></thead>
+                        <tbody id="beneficios-tabla"></tbody>
+                    </table>
+                </div>
+                <p id="beneficios-sin-resultados" hidden>No hay beneficios registrados en esta categoría.</p>
             </section>
 
 
@@ -2963,6 +2926,72 @@
                     </div>
 
                 </div>
+
+                <!-- EXPORTACIÓN DE CONVENIOS: uso administrativo de prueba -->
+                <article class="exportacion-panel" id="exportacion-convenios" aria-labelledby="exportacion-titulo">
+                    <header class="exportacion-encabezado">
+                        <i class="fa-solid fa-file-excel" aria-hidden="true"></i>
+                        <div><h3 id="exportacion-titulo">Exportación de convenios a Excel</h3>
+                        <p>Genera reportes y bases de datos por categoría y vencimiento.</p></div>
+                    </header>
+                    <p class="exportacion-aviso"><i class="fa-solid fa-lock" aria-hidden="true"></i> Módulo de prueba administrativa. No constituye un control de acceso. No incorporar datos confidenciales hasta habilitar autenticación.</p>
+                    <form id="form-exportacion" class="exportacion-form">
+                        <div class="exportacion-filtros">
+                            <div class="exportacion-campo"><label for="exportacion-categoria">Categoría</label>
+                                <select id="exportacion-categoria" name="categoria"><option value="todos">Todas las categorías</option>
+<option value="prepas-semillero">Prepas semillero</option>
+<option value="gubernamentales">Gubernamentales</option>
+<option value="empresariales">Empresariales</option>
+<option value="beneficios">Beneficios a comunidad UMP</option>
+<option value="academico">Académico</option>
+<option value="intercambio">Intercambio</option>
+<option value="servicio-social">Servicio Social</option>
+<option value="practicas-profesionales">Prácticas Profesionales</option>
+<option value="bolsa-de-trabajo">Bolsa de Trabajo</option></select></div>
+                            <div class="exportacion-campo"><label for="exportacion-alcaldia">Alcaldía o ubicación</label>
+                                <select id="exportacion-alcaldia" name="alcaldia"><option value="todos">Todas las ubicaciones</option>
+<option value="alvaro-obregon">Álvaro Obregón</option>
+<option value="azcapotzalco">Azcapotzalco</option>
+<option value="benito-juarez">Benito Juárez</option>
+<option value="coyoacan">Coyoacán</option>
+<option value="cuajimalpa">Cuajimalpa</option>
+<option value="cuauhtemoc">Cuauhtémoc</option>
+<option value="gustavo-a-madero">Gustavo A. Madero</option>
+<option value="iztacalco">Iztacalco</option>
+<option value="iztapalapa">Iztapalapa</option>
+<option value="magdalena-contreras">Magdalena Contreras</option>
+<option value="miguel-hidalgo">Miguel Hidalgo</option>
+<option value="milpa-alta">Milpa Alta</option>
+<option value="tlahuac">Tláhuac</option>
+<option value="tlalpan">Tlalpan</option>
+<option value="venustiano-carranza">Venustiano Carranza</option>
+<option value="xochimilco">Xochimilco</option>
+<option value="estado-de-mexico">Estado de México</option>
+<option value="otros">Otros estados</option></select></div>
+                            <div class="exportacion-campo"><label for="exportacion-estado">Estatus</label>
+                                <select id="exportacion-estado" name="estado">
+                                    <option value="todos">Todos los estatus</option>
+                                    <option value="vigente">Vigente</option><option value="por-vencer">Por vencer</option>
+                                    <option value="vencido">Vencido</option><option value="pendiente">Pendiente</option>
+                                    <option value="indefinido">Indefinido</option><option value="sin-vigencia">Sin vigencia registrada</option>
+                                </select></div>
+                            <div class="exportacion-campo"><label for="exportacion-orden">Ordenar por</label>
+                                <select id="exportacion-orden" name="orden">
+                                    <option value="vencimiento-asc">Vencimiento más próximo (vencidos primero)</option>
+                                    <option value="vencimiento-desc">Vencimiento más lejano</option>
+                                    <option value="nombre">Institución (A-Z)</option><option value="categoria">Categoría</option>
+                                </select></div>
+                        </div>
+                        <label class="exportacion-check"><input type="checkbox" id="exportacion-demo" name="demostraciones"> Incluir convenios de demostración</label>
+                        <p class="exportacion-nota">Los registros locales capturados se incluirán; los ejemplos automáticos se excluyen de forma predeterminada. Las fechas sin vencimiento se colocarán al final al ordenar por fecha.</p>
+                        <div class="exportacion-opciones">
+                            <button type="button" class="exportacion-boton" id="exportar-general" disabled><i class="fa-solid fa-file-excel" aria-hidden="true"></i><span><strong>Reporte general</strong><small>Instituciones, responsables, contactos y vigencias.</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+                            <button type="button" class="exportacion-boton" id="exportar-completo" disabled><i class="fa-solid fa-database" aria-hidden="true"></i><span><strong>Base de datos completa</strong><small>Hojas por categoría, directores, orientadores, contactos, actividades, inscritos, beneficios y observaciones.</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+                            <button type="button" class="exportacion-boton" id="exportar-vencimientos" disabled><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span><strong>Reporte de vencimientos</strong><small>Fechas, días restantes y seguimiento de renovaciones.</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+                        </div>
+                        <p id="exportacion-resultado" class="exportacion-resultado" role="status" aria-live="polite">Descarga pendiente de activar mediante JavaScript.</p>
+                    </form>
+                </article>
 
                 <div class="estadisticas-grid">
 
@@ -3402,9 +3431,42 @@
 
             </footer>
 
+<section id="detalle-gubernamental" class="seccion seccion-detalle-gubernamental" hidden aria-labelledby="gub-titulo">
+<div class="gub-encabezado"><div class="gub-identidad"><i class="fa-solid fa-landmark" aria-hidden="true"></i><div><h2 id="gub-titulo">Detalle del Convenio Gubernamental</h2><p>Información y seguimiento del convenio</p></div></div><div class="gub-acciones"><button type="button" id="gub-regresar" class="btn btn-secundario"><i class="fa-solid fa-arrow-left"></i> Regresar</button><button type="button" id="gub-editar" class="btn btn-secundario" hidden>Editar en Registro</button><button type="button" id="gub-ver-pdf" class="btn btn-primario" disabled>Visualizar PDF</button></div></div>
+<div id="gub-aviso-demostracion" class="aviso-demostracion" hidden>Convenio demostrativo. Información ficticia para fines de presentación.</div>
+<div class="gub-resumen"><div class="gub-campo"><span>Institución</span><span class="gub-valor" id="gub-institucion">—</span></div><div class="gub-campo"><span>Firma del convenio</span><span class="gub-valor" id="gub-firma">—</span></div><div class="gub-campo"><span>Vencimiento</span><span class="gub-valor" id="gub-vencimiento">—</span></div><div class="gub-campo"><span>Estatus</span><span class="gub-valor" id="gub-estado">—</span></div></div>
+<div class="gub-grid"><article class="gub-panel "><h3 class="gub-panel-titulo"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Datos de la institución</h3><div class="gub-panel-contenido"><div class="gub-campo"><span>Tipo de institución</span><span class="gub-valor" id="gub-tipo">—</span></div><div class="gub-campo"><span>Giro / ámbito</span><span class="gub-valor" id="gub-ambito">—</span></div><div class="gub-campo"><span>Descripción</span><span class="gub-valor" id="gub-descripcion">—</span></div></div></article>
+<article class="gub-panel "><h3 class="gub-panel-titulo"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Domicilio de la institución</h3><div class="gub-panel-contenido"><div class="gub-campo"><span>Dirección</span><span class="gub-valor" id="gub-direccion">—</span></div><div class="gub-campo"><span>Colonia</span><span class="gub-valor" id="gub-colonia">—</span></div><div class="gub-campo"><span>C.P.</span><span class="gub-valor" id="gub-cp">—</span></div><div class="gub-campo"><span>Alcaldía</span><span class="gub-valor" id="gub-alcaldia">—</span></div><div class="gub-campo"><span>Ciudad</span><span class="gub-valor" id="gub-ciudad">—</span></div></div></article>
+<article class="gub-panel "><h3 class="gub-panel-titulo"><i class="fa-solid fa-user" aria-hidden="true"></i> Responsable del área de beneficios a colaboradores</h3><div class="gub-panel-contenido"><div class="gub-campo"><span>Nombre</span><span class="gub-valor" id="gub-responsable-nombre">—</span></div><div class="gub-campo"><span>Puesto</span><span class="gub-valor" id="gub-responsable-puesto">—</span></div><div class="gub-campo"><span>Correo</span><span class="gub-valor" id="gub-responsable-correo">—</span></div><div class="gub-campo"><span>Teléfono</span><span class="gub-valor" id="gub-responsable-telefono">—</span></div></div></article>
+<article class="gub-panel "><h3 class="gub-panel-titulo"><i class="fa-solid fa-user" aria-hidden="true"></i> Contacto de seguimiento</h3><div class="gub-panel-contenido"><div class="gub-campo"><span>Nombre</span><span class="gub-valor" id="gub-seguimiento-nombre">—</span></div><div class="gub-campo"><span>Puesto</span><span class="gub-valor" id="gub-seguimiento-puesto">—</span></div><div class="gub-campo"><span>Correo</span><span class="gub-valor" id="gub-seguimiento-correo">—</span></div><div class="gub-campo"><span>Teléfono</span><span class="gub-valor" id="gub-seguimiento-telefono">—</span></div></div></article>
+</div><div class="gub-grid gub-grid-inferior"><article class="gub-panel "><h3 class="gub-panel-titulo"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Actividades realizadas</h3><div class="gub-panel-contenido"><div class="gub-tabla-scroll"><table class="gub-tabla"><thead><tr><th>Actividad</th><th>Fecha</th><th>Comentarios</th></tr></thead><tbody><tr><td><span id="gub-actividad-reunion-estado">—</span> Reunión de vinculación</td><td id="gub-actividad-reunion-fecha">—</td><td id="gub-actividad-reunion-comentarios">—</td></tr><tr><td><span id="gub-actividad-platica-estado">—</span> Plática informativa</td><td id="gub-actividad-platica-fecha">—</td><td id="gub-actividad-platica-comentarios">—</td></tr><tr><td><span id="gub-actividad-visita-estado">—</span> Visita a la UMP</td><td id="gub-actividad-visita-fecha">—</td><td id="gub-actividad-visita-comentarios">—</td></tr><tr><td><span id="gub-actividad-otra-estado">—</span> Otra</td><td id="gub-actividad-otra-fecha">—</td><td id="gub-actividad-otra-comentarios">—</td></tr></tbody></table></div></div></article>
+<article class="gub-panel "><h3 class="gub-panel-titulo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Personas inscritas de esta institución</h3><div class="gub-panel-contenido"><div class="gub-inscritos"><div class="gub-total"><i class="fa-solid fa-users"></i><strong id="gub-total-inscritos">—</strong><span>Personas inscritas en la UMP</span></div><div><div class="gub-campo"><span>Licenciatura</span><span class="gub-valor" id="gub-licenciatura">—</span></div><div class="gub-campo"><span>Maestría</span><span class="gub-valor" id="gub-maestria">—</span></div><div class="gub-campo"><span>Especialidad</span><span class="gub-valor" id="gub-especialidad">—</span></div><div class="gub-campo"><span>Doctorado</span><span class="gub-valor" id="gub-doctorado">—</span></div></div></div></div></article>
+</div><div class="gub-otros"><i class="fa-solid fa-handshake"></i><strong>Tiene otros convenios con la UMP</strong><span id="gub-otros-estado">—</span><span>Convenios adicionales:</span><div id="gub-otros-lista">—</div></div>
+<article class="gub-panel gub-complementario"><h3 class="gub-panel-titulo"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Beneficios y condiciones</h3><div class="gub-panel-contenido"><div class="gub-condicion"><h4>Beneficios</h4><ul id="gub-beneficios"></ul></div><div class="gub-condicion"><h4>Requisitos</h4><ul id="gub-requisitos"></ul></div><div class="gub-condicion"><h4>Beneficiarios</h4><ul id="gub-beneficiarios"></ul></div><div class="gub-condicion"><h4>Renovación</h4><ul id="gub-renovacion"></ul></div><div class="gub-campo"><span>Observaciones</span><span class="gub-valor" id="gub-observaciones">—</span></div></div></article>
+</section>
+<section id="detalle-empresarial" class="seccion seccion-detalle-empresarial" hidden aria-labelledby="emp-titulo">
+<div class="emp-encabezado"><div class="emp-identidad"><i class="fa-solid fa-building" aria-hidden="true"></i><div><h2 id="emp-titulo">Detalle del Convenio Empresarial</h2><p>Información y seguimiento del convenio</p></div></div><div class="emp-acciones"><button type="button" id="emp-regresar" class="btn btn-secundario"><i class="fa-solid fa-arrow-left"></i> Regresar</button><button type="button" id="emp-editar" class="btn btn-secundario" hidden>Editar en Registro</button><button type="button" id="emp-ver-pdf" class="btn btn-primario" disabled>Visualizar PDF</button></div></div>
+<div id="emp-aviso-demostracion" class="aviso-demostracion" hidden>Convenio demostrativo. Información ficticia para fines de presentación.</div>
+<div class="emp-resumen"><div class="emp-campo"><span>Empresa</span><span class="emp-valor" id="emp-institucion">—</span></div><div class="emp-campo"><span>Firma del convenio</span><span class="emp-valor" id="emp-firma">—</span></div><div class="emp-campo"><span>Vencimiento</span><span class="emp-valor" id="emp-vencimiento">—</span></div><div class="emp-campo"><span>Estatus</span><span class="emp-valor" id="emp-estado">—</span></div></div>
+<div class="emp-grid"><article class="emp-panel "><h3 class="emp-panel-titulo"><i class="fa-solid fa-building" aria-hidden="true"></i> Datos de la empresa</h3><div class="emp-panel-contenido"><div class="emp-campo"><span>Razón social</span><span class="emp-valor" id="emp-razon-social">—</span></div><div class="emp-campo"><span>Nombre comercial</span><span class="emp-valor" id="emp-nombre-comercial">—</span></div><div class="emp-campo"><span>Tipo de empresa</span><span class="emp-valor" id="emp-tipo">—</span></div><div class="emp-campo"><span>Giro empresarial</span><span class="emp-valor" id="emp-ambito">—</span></div><div class="emp-campo"><span>Descripción</span><span class="emp-valor" id="emp-descripcion">—</span></div></div></article>
+<article class="emp-panel "><h3 class="emp-panel-titulo"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Domicilio de la empresa</h3><div class="emp-panel-contenido"><div class="emp-campo"><span>Dirección</span><span class="emp-valor" id="emp-direccion">—</span></div><div class="emp-campo"><span>Colonia</span><span class="emp-valor" id="emp-colonia">—</span></div><div class="emp-campo"><span>C.P.</span><span class="emp-valor" id="emp-cp">—</span></div><div class="emp-campo"><span>Alcaldía</span><span class="emp-valor" id="emp-alcaldia">—</span></div><div class="emp-campo"><span>Ciudad</span><span class="emp-valor" id="emp-ciudad">—</span></div></div></article>
+<article class="emp-panel "><h3 class="emp-panel-titulo"><i class="fa-solid fa-user" aria-hidden="true"></i> Responsable del área de beneficios a colaboradores</h3><div class="emp-panel-contenido"><div class="emp-campo"><span>Nombre</span><span class="emp-valor" id="emp-responsable-nombre">—</span></div><div class="emp-campo"><span>Puesto</span><span class="emp-valor" id="emp-responsable-puesto">—</span></div><div class="emp-campo"><span>Correo</span><span class="emp-valor" id="emp-responsable-correo">—</span></div><div class="emp-campo"><span>Teléfono</span><span class="emp-valor" id="emp-responsable-telefono">—</span></div></div></article>
+<article class="emp-panel "><h3 class="emp-panel-titulo"><i class="fa-solid fa-user" aria-hidden="true"></i> Contacto de seguimiento</h3><div class="emp-panel-contenido"><div class="emp-campo"><span>Nombre</span><span class="emp-valor" id="emp-seguimiento-nombre">—</span></div><div class="emp-campo"><span>Puesto</span><span class="emp-valor" id="emp-seguimiento-puesto">—</span></div><div class="emp-campo"><span>Correo</span><span class="emp-valor" id="emp-seguimiento-correo">—</span></div><div class="emp-campo"><span>Teléfono</span><span class="emp-valor" id="emp-seguimiento-telefono">—</span></div></div></article>
+</div><div class="emp-grid emp-grid-inferior"><article class="emp-panel "><h3 class="emp-panel-titulo"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Actividades realizadas</h3><div class="emp-panel-contenido"><div class="emp-tabla-scroll"><table class="emp-tabla"><thead><tr><th>Actividad</th><th>Fecha</th><th>Comentarios</th></tr></thead><tbody><tr><td><span id="emp-actividad-reunion-estado">—</span> Reunión de vinculación</td><td id="emp-actividad-reunion-fecha">—</td><td id="emp-actividad-reunion-comentarios">—</td></tr><tr><td><span id="emp-actividad-platica-estado">—</span> Plática informativa</td><td id="emp-actividad-platica-fecha">—</td><td id="emp-actividad-platica-comentarios">—</td></tr><tr><td><span id="emp-actividad-visita-estado">—</span> Visita a la UMP</td><td id="emp-actividad-visita-fecha">—</td><td id="emp-actividad-visita-comentarios">—</td></tr><tr><td><span id="emp-actividad-feria-estado">—</span> Feria de beneficios</td><td id="emp-actividad-feria-fecha">—</td><td id="emp-actividad-feria-comentarios">—</td></tr><tr><td><span id="emp-actividad-otra-estado">—</span> Otra</td><td id="emp-actividad-otra-fecha">—</td><td id="emp-actividad-otra-comentarios">—</td></tr></tbody></table></div></div></article>
+<article class="emp-panel "><h3 class="emp-panel-titulo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Personas inscritas de esta empresa</h3><div class="emp-panel-contenido"><div class="emp-inscritos"><div class="emp-total"><i class="fa-solid fa-users"></i><strong id="emp-total-inscritos">—</strong><span>Personas inscritas en la UMP</span></div><div><div class="emp-campo"><span>Licenciatura</span><span class="emp-valor" id="emp-licenciatura">—</span></div><div class="emp-campo"><span>Maestría</span><span class="emp-valor" id="emp-maestria">—</span></div><div class="emp-campo"><span>Especialidad</span><span class="emp-valor" id="emp-especialidad">—</span></div><div class="emp-campo"><span>Doctorado</span><span class="emp-valor" id="emp-doctorado">—</span></div></div></div></div></article>
+</div><div class="emp-otros"><i class="fa-solid fa-handshake"></i><strong>Tiene otros convenios con la UMP</strong><span id="emp-otros-estado">—</span><span>Convenios adicionales:</span><div id="emp-otros-lista">—</div></div>
+<article class="emp-panel emp-complementario"><h3 class="emp-panel-titulo"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Beneficios y condiciones</h3><div class="emp-panel-contenido"><div class="emp-condicion"><h4>Beneficios</h4><ul id="emp-beneficios"></ul></div><div class="emp-condicion"><h4>Requisitos</h4><ul id="emp-requisitos"></ul></div><div class="emp-condicion"><h4>Beneficiarios</h4><ul id="emp-beneficiarios"></ul></div><div class="emp-condicion"><h4>Renovación</h4><ul id="emp-renovacion"></ul></div><div class="emp-campo"><span>Observaciones</span><span class="emp-valor" id="emp-observaciones">—</span></div></div></article>
+</section>
+
         <section id="registro" class="seccion seccion-registro" hidden>
-<div class="registro-encabezado"><div class="registro-identidad"><div class="registro-icono-principal"><i class="fa-solid fa-file-circle-plus"></i></div><span class="registro-linea-dorada"></span><div><h2>Registro de convenios</h2><p>Alta de instituciones y convenios</p></div></div><button type="button" class="btn btn-secundario" data-ir="dashboard">Regresar</button></div>
+<div class="registro-encabezado"><div class="registro-identidad"><div class="registro-icono-principal"><i class="fa-solid fa-file-circle-plus"></i></div><span class="registro-linea-dorada"></span><div><h2>Registro de convenios</h2><p>Alta de instituciones y seguimiento de convenios</p></div></div><button type="button" class="btn btn-secundario" data-ir="dashboard">Regresar</button></div>
 <div class="registro-aviso"><i class="fa-solid fa-circle-info"></i><div><strong>Modo demostración</strong><p>Utiliza únicamente información ficticia. El guardado y la carga de archivos requieren la actualización del JavaScript.</p></div></div>
+<article id="registro-gestion-prepas" class="registro-panel" hidden>
+<div class="registro-panel-titulo"><i class="fa-solid fa-school"></i><h3>Seguimiento de Prepas semillero</h3></div>
+<div class="registro-panel-contenido"><div class="registro-grid registro-grid-2">
+<div class="registro-campo"><label for="registro-prepa-existente">Preparatoria registrada</label><select id="registro-prepa-existente" disabled><option value="">Seleccionar preparatoria</option></select></div>
+<div class="registro-campo"><label>Acciones</label><div class="registro-acciones"><button type="button" id="registro-editar-prepa" class="btn btn-secundario" disabled>Editar preparatoria</button><button type="button" id="registro-nueva-prepa" class="btn btn-secundario" disabled>Nueva preparatoria</button></div></div></div>
+<p id="registro-modo-edicion" role="status">La edición estará disponible al actualizar el JavaScript.</p></div></article>
 <form id="form-registro-convenio" onsubmit="return false;">
 <article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-folder-tree"></i><h3>Clasificación del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-categoria">Categoría del convenio *</label><select id="registro-categoria" name="categoria" required><option value="">Seleccionar</option><option value="prepas-semillero">Prepas semillero</option>
 <option value="gubernamentales">Gubernamentales</option>
@@ -3415,7 +3477,7 @@
 <option value="servicio-social">Servicio Social</option>
 <option value="practicas-profesionales">Prácticas Profesionales</option>
 <option value="bolsa-de-trabajo">Bolsa de Trabajo</option>
-</select></div><div class="registro-campo"><label for="registro-alcaldia">Alcaldía o ubicación *</label><select id="registro-alcaldia" name="alcaldia" required><option value="">Seleccionar</option><option value="alvaro-obregon">Álvaro Obregón</option>
+</select></div><div class="registro-campo" id="registro-tipo-beneficio-contenedor" hidden><label for="registro-tipo-beneficio">Tipo de beneficio *</label><select id="registro-tipo-beneficio" name="tipoBeneficio" disabled><option value="">Seleccionar</option><option value="entretenimiento">Entretenimiento</option><option value="salud-belleza">Salud y belleza</option><option value="comida">Comida</option><option value="viajes-turismo">Viajes y turismo</option><option value="otros">Otros</option></select></div><div class="registro-campo"><label for="registro-alcaldia">Alcaldía o ubicación *</label><select id="registro-alcaldia" name="alcaldia" required><option value="">Seleccionar</option><option value="alvaro-obregon">Álvaro Obregón</option>
 <option value="azcapotzalco">Azcapotzalco</option>
 <option value="benito-juarez">Benito Juárez</option>
 <option value="coyoacan">Coyoacán</option>
@@ -3435,34 +3497,60 @@
 <option value="otros">Otros estados</option>
 </select></div></div></div></article>
 <div id="registro-ubicacion-adicional" hidden><div class="registro-campo"><label for="registro-municipio">Municipio, estado o país</label><input id="registro-municipio" name="municipio" type="text" ></div>
-</div><div class="registro-ruta"><i class="fa-solid fa-folder-open"></i><strong id="registro-ruta-destino">Convenios / Seleccionar categoría / Seleccionar ubicación</strong></div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-building"></i><h3>Datos de la institución</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-nombre">Nombre de la institución *</label><input id="registro-nombre" name="institucion" type="text" required></div>
-<div class="registro-campo"><label for="registro-siglas">Siglas</label><input id="registro-siglas" name="siglas" type="text" ></div>
-<div class="registro-campo"><label for="registro-tipo">Tipo de documento *</label><select id="registro-tipo" name="tipo" required><option value="">Seleccionar</option><option>Convenio de colaboración</option><option>Carta Compromiso de Descuento</option><option>Convenio específico</option><option>Convenio general</option><option>Convenio de beneficios</option><option>Carta de intención</option><option>Otro</option></select></div><div class="registro-campo"><label for="registro-fecha-documento">Fecha del documento</label><input id="registro-fecha-documento" name="fechaDocumento" type="date" ></div>
+</div><div id="registro-beneficio-aviso" class="registro-aviso" hidden><i class="fa-solid fa-gift"></i><div><strong>Registro simplificado de beneficios</strong><p>Captura el establecimiento, descuento, vigencia y contacto. La ubicación y el PDF son opcionales.</p></div></div><div class="registro-ruta"><i class="fa-solid fa-folder-open"></i><strong id="registro-ruta-destino">Convenios / Seleccionar categoría / Seleccionar ubicación</strong></div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-building"></i><h3>Datos de la institución</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-nombre">Nombre de la institución *</label><input id="registro-nombre" name="institucion" type="text" required></div>
+<div class="registro-campo" data-ocultar-beneficio><label for="registro-siglas">Siglas</label><input id="registro-siglas" name="siglas" type="text" ></div>
+<div class="registro-campo" data-ocultar-beneficio><label for="registro-tipo">Tipo de documento *</label><select id="registro-tipo" name="tipo" required><option value="">Seleccionar</option><option>Convenio de colaboración</option><option>Carta Compromiso de Descuento</option><option>Convenio específico</option><option>Convenio general</option><option>Convenio de beneficios</option><option>Carta de intención</option><option>Otro</option></select></div><div class="registro-campo" data-ocultar-beneficio><label for="registro-fecha-documento">Fecha del documento</label><input id="registro-fecha-documento" name="fechaDocumento" type="date" ></div>
 <div class="registro-campo"><label for="registro-folio">Folio</label><input id="registro-folio" name="folio" type="text" readonly placeholder="Generación automática"></div>
-</div><div class="registro-campo"><label for="registro-descripcion">Descripción del convenio</label><textarea id="registro-descripcion" name="descripcion" rows="3"></textarea></div>
+</div><div class="registro-campo" data-ocultar-beneficio><label for="registro-descripcion">Descripción del convenio</label><textarea id="registro-descripcion" name="descripcion" rows="3"></textarea></div>
 </div></article>
-<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-location-dot"></i><h3>Domicilio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-calle">Calle o avenida</label><input id="registro-calle" name="calle" type="text" ></div>
+<article class="registro-panel" data-ocultar-beneficio><div class="registro-panel-titulo"><i class="fa-solid fa-location-dot"></i><h3>Domicilio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-calle">Calle o avenida</label><input id="registro-calle" name="calle" type="text" ></div>
 <div class="registro-campo"><label for="registro-numero">Número</label><input id="registro-numero" name="numero" type="text" ></div>
 <div class="registro-campo"><label for="registro-colonia">Colonia</label><input id="registro-colonia" name="colonia" type="text" ></div>
 <div class="registro-campo"><label for="registro-cp">Código postal</label><input id="registro-cp" name="codigoPostal" type="text" ></div>
 <div class="registro-campo"><label for="registro-ciudad">Ciudad o estado</label><input id="registro-ciudad" name="ciudad" type="text" ></div>
 </div></div></article>
-<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-calendar-days"></i><h3>Vigencia del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-fecha-firma">Fecha de firma</label><input id="registro-fecha-firma" name="fechaFirma" type="date" ></div>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-calendar-days"></i><h3>Vigencia del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo" data-ocultar-beneficio><label for="registro-fecha-firma">Fecha de firma</label><input id="registro-fecha-firma" name="fechaFirma" type="date" ></div>
 <div class="registro-campo"><label for="registro-fecha-inicio">Fecha de inicio</label><input id="registro-fecha-inicio" name="fechaInicio" type="date" ></div>
-<div class="registro-campo"><label for="registro-fecha-fin">Fecha de vencimiento</label><input id="registro-fecha-fin" name="fechaFin" type="date" ></div>
-</div><div class="registro-opciones-vigencia"><label class="registro-check"><input type="checkbox" id="registro-indefinido" name="vigenciaIndefinida"> Vigencia indefinida</label><label class="registro-check"><input type="checkbox" id="registro-pendiente" name="pendiente"> Pendiente de firma</label></div><div class="registro-estado-automatico">Estatus automático: <span id="registro-estado" class="estado sin-vigencia">Sin vigencia registrada</span></div></div></article>
+<div class="registro-campo"><label for="registro-duracion">Duración del convenio</label>
+<select id="registro-duracion" name="duracion" aria-describedby="registro-ayuda-vigencia">
+<option value="1" selected>1 año (predeterminado)</option>
+<option value="2">2 años</option><option value="3">3 años</option>
+<option value="4">4 años</option><option value="5">5 años</option>
+<option value="personalizada">Fecha personalizada</option>
+<option value="indefinida">Vigencia indefinida</option>
+</select></div>
+<div class="registro-campo"><label for="registro-fecha-fin">Fecha de vencimiento</label><input id="registro-fecha-fin" name="fechaFin" type="date" aria-describedby="registro-ayuda-vigencia"></div>
+<div class="registro-campo"><label for="registro-dias-restantes">Días restantes</label><output id="registro-dias-restantes" aria-live="polite">—</output></div>
+</div><p id="registro-ayuda-vigencia" class="registro-ayuda">La duración se calculará desde el inicio de vigencia, que normalmente coincide con la firma. Si el documento establece otras fechas, selecciona una fecha personalizada.</p><div class="registro-opciones-vigencia"><label class="registro-check"><input type="checkbox" id="registro-indefinido" name="vigenciaIndefinida"> Vigencia indefinida</label><label class="registro-check" data-ocultar-beneficio><input type="checkbox" id="registro-pendiente" name="pendiente"> Pendiente de firma</label></div><div class="registro-estado-automatico">Estatus automático: <span id="registro-estado" class="estado sin-vigencia" role="status" aria-live="polite">Sin vigencia registrada</span></div></div></article>
+<div id="registro-datos-gubernamental" hidden><div class="registro-aviso"><i class="fa-solid fa-landmark"></i><div><strong>Información exclusiva de Convenios gubernamentales</strong><p>Utiliza datos de prueba mientras el portal no cuente con permisos de acceso.</p></div></div>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-building-columns"></i><h3>Datos de la institución</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-gub-tipo">Tipo de institución</label><select id="registro-gub-tipo" name="gub-tipo"><option value="">Seleccionar</option><option>Dependencia federal</option><option>Dependencia del Gobierno de la CDMX</option><option>Dependencia estatal</option><option>Municipio o alcaldía</option><option>Organismo público descentralizado</option><option>Organismo autónomo</option><option>Otra institución pública</option></select></div><div class="registro-campo"><label for="registro-gub-ambito">Giro / ámbito</label><input id="registro-gub-ambito" name="gub-ambito" type="text" ></div></div></div></article>
+<div class="registro-grid registro-grid-2"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-user"></i><h3>Responsable del área de beneficios a colaboradores</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-gub-responsable-nombre">Nombre</label><input id="registro-gub-responsable-nombre" name="gub-responsable-nombre" type="text" ></div><div class="registro-campo"><label for="registro-gub-responsable-puesto">Puesto</label><input id="registro-gub-responsable-puesto" name="gub-responsable-puesto" type="text" ></div><div class="registro-campo"><label for="registro-gub-responsable-correo">Correo</label><input id="registro-gub-responsable-correo" name="gub-responsable-correo" type="email" ></div><div class="registro-campo"><label for="registro-gub-responsable-telefono">Teléfono</label><input id="registro-gub-responsable-telefono" name="gub-responsable-telefono" type="tel" ></div></div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-user"></i><h3>Contacto de seguimiento</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-gub-seguimiento-nombre">Nombre</label><input id="registro-gub-seguimiento-nombre" name="gub-seguimiento-nombre" type="text" ></div><div class="registro-campo"><label for="registro-gub-seguimiento-puesto">Puesto</label><input id="registro-gub-seguimiento-puesto" name="gub-seguimiento-puesto" type="text" ></div><div class="registro-campo"><label for="registro-gub-seguimiento-correo">Correo</label><input id="registro-gub-seguimiento-correo" name="gub-seguimiento-correo" type="email" ></div><div class="registro-campo"><label for="registro-gub-seguimiento-telefono">Teléfono</label><input id="registro-gub-seguimiento-telefono" name="gub-seguimiento-telefono" type="tel" ></div></div></div></article>
+</div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-calendar-check"></i><h3>Actividades realizadas</h3></div><div class="registro-panel-contenido"><div class="gub-tabla-scroll"><table class="gub-tabla registro-gub-tabla"><thead><tr><th>Actividad</th><th>Fecha</th><th>Comentarios</th></tr></thead><tbody><tr><td><label><input type="checkbox" id="registro-gub-actividad-reunion" name="gub-actividad-reunion"> Reunión de vinculación</label></td><td><input type="date" id="registro-gub-actividad-reunion-fecha" name="gub-actividad-reunion-fecha" aria-label="Fecha: Reunión de vinculación"></td><td><input type="text" id="registro-gub-actividad-reunion-comentarios" name="gub-actividad-reunion-comentarios" aria-label="Comentarios: Reunión de vinculación" placeholder="Comentarios..."></td></tr><tr><td><label><input type="checkbox" id="registro-gub-actividad-platica" name="gub-actividad-platica"> Plática informativa</label></td><td><input type="date" id="registro-gub-actividad-platica-fecha" name="gub-actividad-platica-fecha" aria-label="Fecha: Plática informativa"></td><td><input type="text" id="registro-gub-actividad-platica-comentarios" name="gub-actividad-platica-comentarios" aria-label="Comentarios: Plática informativa" placeholder="Comentarios..."></td></tr><tr><td><label><input type="checkbox" id="registro-gub-actividad-visita" name="gub-actividad-visita"> Visita a la UMP</label></td><td><input type="date" id="registro-gub-actividad-visita-fecha" name="gub-actividad-visita-fecha" aria-label="Fecha: Visita a la UMP"></td><td><input type="text" id="registro-gub-actividad-visita-comentarios" name="gub-actividad-visita-comentarios" aria-label="Comentarios: Visita a la UMP" placeholder="Comentarios..."></td></tr><tr><td><label><input type="checkbox" id="registro-gub-actividad-otra" name="gub-actividad-otra"> Otra</label></td><td><input type="date" id="registro-gub-actividad-otra-fecha" name="gub-actividad-otra-fecha" aria-label="Fecha: Otra"></td><td><input type="text" id="registro-gub-actividad-otra-comentarios" name="gub-actividad-otra-comentarios" aria-label="Comentarios: Otra" placeholder="Comentarios..."></td></tr></tbody></table></div><div class="registro-campo"><label for="registro-gub-otra-nombre">Especificar otra actividad</label><input id="registro-gub-otra-nombre" name="gub-otra-nombre" type="text" ></div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-graduation-cap"></i><h3>Personas inscritas de esta institución</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-gub-licenciatura">Licenciatura</label><input id="registro-gub-licenciatura" name="gub-licenciatura" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-gub-maestria">Maestría</label><input id="registro-gub-maestria" name="gub-maestria" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-gub-especialidad">Especialidad</label><input id="registro-gub-especialidad" name="gub-especialidad" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-gub-doctorado">Doctorado</label><input id="registro-gub-doctorado" name="gub-doctorado" type="number" min="0" step="1"></div></div><p>Total de personas inscritas: <output id="registro-gub-total" aria-live="polite">—</output></p><small>Registra únicamente cantidades, sin datos personales de estudiantes.</small></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-handshake"></i><h3>Otros convenios con la UMP</h3></div><div class="registro-panel-contenido"><fieldset><legend>¿Tiene otros convenios?</legend><label><input type="radio" name="gub-otros" value="si"> Sí</label> <label><input type="radio" name="gub-otros" value="no"> No</label></fieldset><div id="registro-gub-otros-lista" hidden><label class="registro-check"><input type="checkbox" name="gub-adicionales" value="practicas-profesionales"> Prácticas profesionales</label><label class="registro-check"><input type="checkbox" name="gub-adicionales" value="bolsa-de-trabajo"> Bolsa de trabajo</label><label class="registro-check"><input type="checkbox" name="gub-adicionales" value="academico"> Colaboración académica</label><label class="registro-check"><input type="checkbox" name="gub-adicionales" value="servicio-social"> Servicio social</label><label class="registro-check"><input type="checkbox" name="gub-adicionales" value="intercambio"> Intercambio</label></div></div></article>
+</div>
+<div id="registro-datos-empresarial" hidden><div class="registro-aviso"><i class="fa-solid fa-building"></i><div><strong>Información exclusiva de Convenios empresariales</strong><p>Utiliza datos de prueba mientras el portal no cuente con permisos de acceso.</p></div></div>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-building"></i><h3>Datos de la empresa</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-emp-razon-social">Razón social</label><input id="registro-emp-razon-social" name="emp-razon-social" type="text"></div><div class="registro-campo"><label for="registro-emp-nombre-comercial">Nombre comercial</label><input id="registro-emp-nombre-comercial" name="emp-nombre-comercial" type="text"></div><div class="registro-campo"><label for="registro-emp-tipo">Tipo de empresa</label><select id="registro-emp-tipo" name="emp-tipo"><option value="">Seleccionar</option><option>Microempresa</option><option>Pequeña empresa</option><option>Mediana empresa</option><option>Gran empresa</option><option>Asociación empresarial</option><option>Otra</option></select></div><div class="registro-campo"><label for="registro-emp-ambito">Giro empresarial</label><input id="registro-emp-ambito" name="emp-ambito" type="text" ></div></div></div></article>
+<div class="registro-grid registro-grid-2"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-user"></i><h3>Responsable del área de beneficios a colaboradores</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-emp-responsable-nombre">Nombre</label><input id="registro-emp-responsable-nombre" name="emp-responsable-nombre" type="text" ></div><div class="registro-campo"><label for="registro-emp-responsable-puesto">Puesto</label><input id="registro-emp-responsable-puesto" name="emp-responsable-puesto" type="text" ></div><div class="registro-campo"><label for="registro-emp-responsable-correo">Correo</label><input id="registro-emp-responsable-correo" name="emp-responsable-correo" type="email" ></div><div class="registro-campo"><label for="registro-emp-responsable-telefono">Teléfono</label><input id="registro-emp-responsable-telefono" name="emp-responsable-telefono" type="tel" ></div></div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-user"></i><h3>Contacto de seguimiento</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-emp-seguimiento-nombre">Nombre</label><input id="registro-emp-seguimiento-nombre" name="emp-seguimiento-nombre" type="text" ></div><div class="registro-campo"><label for="registro-emp-seguimiento-puesto">Puesto</label><input id="registro-emp-seguimiento-puesto" name="emp-seguimiento-puesto" type="text" ></div><div class="registro-campo"><label for="registro-emp-seguimiento-correo">Correo</label><input id="registro-emp-seguimiento-correo" name="emp-seguimiento-correo" type="email" ></div><div class="registro-campo"><label for="registro-emp-seguimiento-telefono">Teléfono</label><input id="registro-emp-seguimiento-telefono" name="emp-seguimiento-telefono" type="tel" ></div></div></div></article>
+</div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-calendar-check"></i><h3>Actividades realizadas</h3></div><div class="registro-panel-contenido"><div class="emp-tabla-scroll"><table class="emp-tabla registro-emp-tabla"><thead><tr><th>Actividad</th><th>Fecha</th><th>Comentarios</th></tr></thead><tbody><tr><td><label><input type="checkbox" id="registro-emp-actividad-reunion" name="emp-actividad-reunion"> Reunión de vinculación</label></td><td><input type="date" id="registro-emp-actividad-reunion-fecha" name="emp-actividad-reunion-fecha" aria-label="Fecha: Reunión de vinculación"></td><td><input type="text" id="registro-emp-actividad-reunion-comentarios" name="emp-actividad-reunion-comentarios" aria-label="Comentarios: Reunión de vinculación" placeholder="Comentarios..."></td></tr><tr><td><label><input type="checkbox" id="registro-emp-actividad-platica" name="emp-actividad-platica"> Plática informativa</label></td><td><input type="date" id="registro-emp-actividad-platica-fecha" name="emp-actividad-platica-fecha" aria-label="Fecha: Plática informativa"></td><td><input type="text" id="registro-emp-actividad-platica-comentarios" name="emp-actividad-platica-comentarios" aria-label="Comentarios: Plática informativa" placeholder="Comentarios..."></td></tr><tr><td><label><input type="checkbox" id="registro-emp-actividad-visita" name="emp-actividad-visita"> Visita a la UMP</label></td><td><input type="date" id="registro-emp-actividad-visita-fecha" name="emp-actividad-visita-fecha" aria-label="Fecha: Visita a la UMP"></td><td><input type="text" id="registro-emp-actividad-visita-comentarios" name="emp-actividad-visita-comentarios" aria-label="Comentarios: Visita a la UMP" placeholder="Comentarios..."></td></tr><tr><td><label><input id="registro-emp-actividad-feria" name="emp-actividad-feria" type="checkbox"/> Feria de beneficios</label></td><td><input aria-label="Fecha: Feria de beneficios" id="registro-emp-actividad-feria-fecha" name="emp-actividad-feria-fecha" type="date"/></td><td><input aria-label="Comentarios: Feria de beneficios" id="registro-emp-actividad-feria-comentarios" name="emp-actividad-feria-comentarios" placeholder="Comentarios..." type="text"/></td></tr><tr><td><label><input type="checkbox" id="registro-emp-actividad-otra" name="emp-actividad-otra"> Otra</label></td><td><input type="date" id="registro-emp-actividad-otra-fecha" name="emp-actividad-otra-fecha" aria-label="Fecha: Otra"></td><td><input type="text" id="registro-emp-actividad-otra-comentarios" name="emp-actividad-otra-comentarios" aria-label="Comentarios: Otra" placeholder="Comentarios..."></td></tr></tbody></table></div><div class="registro-campo"><label for="registro-emp-otra-nombre">Especificar otra actividad</label><input id="registro-emp-otra-nombre" name="emp-otra-nombre" type="text" ></div></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-graduation-cap"></i><h3>Personas inscritas de esta empresa</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-emp-licenciatura">Licenciatura</label><input id="registro-emp-licenciatura" name="emp-licenciatura" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-emp-maestria">Maestría</label><input id="registro-emp-maestria" name="emp-maestria" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-emp-especialidad">Especialidad</label><input id="registro-emp-especialidad" name="emp-especialidad" type="number" min="0" step="1"></div><div class="registro-campo"><label for="registro-emp-doctorado">Doctorado</label><input id="registro-emp-doctorado" name="emp-doctorado" type="number" min="0" step="1"></div></div><p>Total de personas inscritas: <output id="registro-emp-total" aria-live="polite">—</output></p><small>Registra únicamente cantidades, sin datos personales de estudiantes.</small></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-handshake"></i><h3>Otros convenios con la UMP</h3></div><div class="registro-panel-contenido"><fieldset><legend>¿Tiene otros convenios?</legend><label><input type="radio" name="emp-otros" value="si"> Sí</label> <label><input type="radio" name="emp-otros" value="no"> No</label></fieldset><div id="registro-emp-otros-lista" hidden><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="practicas-profesionales"> Prácticas profesionales</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="bolsa-de-trabajo"> Bolsa de trabajo</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="academico"> Colaboración académica</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="servicio-social"> Servicio social</label><label class="registro-check"><input type="checkbox" name="emp-adicionales" value="intercambio"> Intercambio</label></div></div></article>
+</div>
+
 <div id="registro-datos-generales"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-address-card"></i><h3>Contacto institucional</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-contacto-nombre">Nombre</label><input id="registro-contacto-nombre" name="contactoNombre" type="text" ></div>
 <div class="registro-campo"><label for="registro-contacto-correo">Correo electrónico</label><input id="registro-contacto-correo" name="contactoCorreo" type="email" ></div>
 <div class="registro-campo"><label for="registro-contacto-telefono">Teléfono</label><input id="registro-contacto-telefono" name="contactoTelefono" type="tel" ></div>
-<div class="registro-campo"><label for="registro-contacto-cargo">Cargo</label><input id="registro-contacto-cargo" name="contactoCargo" type="text" ></div>
-<div class="registro-campo"><label for="registro-contacto-extension">Extensión</label><input id="registro-contacto-extension" name="contactoExtension" type="text" ></div>
+<div class="registro-campo" data-ocultar-beneficio><label for="registro-contacto-cargo">Cargo</label><input id="registro-contacto-cargo" name="contactoCargo" type="text" ></div>
+<div class="registro-campo" data-ocultar-beneficio><label for="registro-contacto-extension">Extensión</label><input id="registro-contacto-extension" name="contactoExtension" type="text" ></div>
 </div></div></article>
 <article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-handshake"></i><h3>Beneficios y condiciones</h3></div><div class="registro-panel-contenido"><div class="registro-campo"><label for="registro-beneficios">Beneficios otorgados (uno por línea)</label><textarea id="registro-beneficios" name="beneficios" rows="3"></textarea></div>
 <div class="registro-campo"><label for="registro-requisitos">Requisitos (uno por línea)</label><textarea id="registro-requisitos" name="requisitos" rows="3"></textarea></div>
-<div class="registro-campo"><label for="registro-renovacion">Condiciones de renovación</label><textarea id="registro-renovacion" name="renovacion" rows="3"></textarea></div>
-<div class="registro-campo"><label for="registro-beneficiarios">Población beneficiaria</label><textarea id="registro-beneficiarios" name="beneficiarios" rows="3"></textarea></div>
+<div class="registro-campo" data-ocultar-beneficio><label for="registro-renovacion">Condiciones de renovación</label><textarea id="registro-renovacion" name="renovacion" rows="3"></textarea></div>
+<div class="registro-campo" data-ocultar-beneficio><label for="registro-beneficiarios">Población beneficiaria</label><textarea id="registro-beneficiarios" name="beneficiarios" rows="3"></textarea></div>
 </div></article>
-</div><div id="registro-datos-prepa" hidden><div class="registro-grid registro-grid-2"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-user-tie"></i><h3>Director de la prepa</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-director-nombre">Nombre</label><input id="registro-director-nombre" name="directorNombre" type="text" ></div>
+<article id="registro-beneficio-extra" class="registro-panel" hidden><div class="registro-panel-titulo"><i class="fa-solid fa-gift"></i><h3>Información adicional del beneficio</h3></div><div class="registro-panel-contenido"><fieldset><legend>¿A quién va dirigido?</legend><label class="registro-check"><input type="checkbox" name="beneficio-publico" value="Estudiantes" disabled> Estudiantes</label><label class="registro-check"><input type="checkbox" name="beneficio-publico" value="Docentes" disabled> Docentes</label><label class="registro-check"><input type="checkbox" name="beneficio-publico" value="Administrativos" disabled> Administrativos</label><label class="registro-check"><input type="checkbox" name="beneficio-publico" value="Egresados" disabled> Egresados</label><label class="registro-check"><input type="checkbox" name="beneficio-publico" value="Familiares" disabled> Familiares</label></fieldset><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-beneficio-web">Página web (opcional)</label><input id="registro-beneficio-web" name="beneficioWeb" type="url" placeholder="https://" disabled></div><div class="registro-campo"><label for="registro-beneficio-sucursales">Ubicación o sucursales (opcional)</label><input id="registro-beneficio-sucursales" name="beneficioSucursales" type="text" placeholder="Todas las sucursales / En línea" disabled></div></div></div></article></div><div id="registro-datos-prepa" hidden><div class="registro-aviso"><i class="fa-solid fa-school"></i><div><strong>Información exclusiva de Prepas semillero</strong><p>Completa los datos de dirección, orientación, actividades, pláticas y alumnos inscritos. Los cambios se reflejarán en la ficha de consulta cuando se guarden.</p></div></div><div class="registro-grid registro-grid-2"><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-user-tie"></i><h3>Director de la prepa</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-director-nombre">Nombre</label><input id="registro-director-nombre" name="directorNombre" type="text" ></div>
 <div class="registro-campo"><label for="registro-director-correo">Correo electrónico</label><input id="registro-director-correo" name="directorCorreo" type="email" ></div>
 <div class="registro-campo"><label for="registro-director-telefono">Teléfono</label><input id="registro-director-telefono" name="directorTelefono" type="tel" ></div>
 </div></div></article>
@@ -3474,8 +3562,8 @@
 <article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-chalkboard"></i><h3>Pláticas realizadas</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-platica-nombre">Nombre de la plática</label><input id="registro-platica-nombre" name="platica-nombre" type="text" ></div>
 <div class="registro-campo"><label for="registro-platica-fecha">Fecha</label><input id="registro-platica-fecha" name="platica-fecha" type="date" ></div>
 </div><button type="button" id="registro-agregar-platica" class="btn btn-secundario">Agregar plática</button><ul id="registro-lista-platicas" class="registro-lista"><li>Sin pláticas registradas.</li></ul></div></article>
-<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-graduation-cap"></i><h3>Alumnos inscritos en UMP</h3></div><div class="registro-panel-contenido"><div class="registro-campo"><label for="registro-total-alumnos">Total de alumnos inscritos</label><input id="registro-total-alumnos" name="totalInscritos" type="number" min="0" step="1"></div>
-<small>No introduzcas datos personales de alumnos.</small></div></article>
+<article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-graduation-cap"></i><h3>Alumnos inscritos en UMP</h3></div><div class="registro-panel-contenido"><div class="registro-campo"><label for="registro-total-alumnos">Total de alumnos inscritos</label><input id="registro-total-alumnos" name="totalInscritos" type="number" min="0" step="1" placeholder="Sin dato registrado"></div>
+<small>Registra únicamente el total de alumnos inscritos. No introduzcas nombres, matrículas ni otros datos personales.</small></div></article>
 </div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-file-pdf"></i><h3>Documentación del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-archivos"><label class="registro-zona-archivo" for="registro-pdf"><i class="fa-solid fa-cloud-arrow-up"></i> Adjuntar convenio PDF<input type="file" id="registro-pdf" name="pdf" accept=".pdf,application/pdf"></label><div id="registro-pdf-info" class="registro-archivo-info" hidden><span id="registro-pdf-nombre"></span><button type="button" id="registro-quitar-pdf" class="btn-accion">Quitar PDF</button></div><label class="registro-zona-archivo" for="registro-logo">Logo institucional<input type="file" id="registro-logo" name="logo" accept="image/jpeg,image/png"></label><div id="registro-logo-preview" hidden><img id="registro-logo-imagen" alt="Vista previa del logo"><button type="button" id="registro-quitar-logo">Quitar logo</button></div></div></div></article>
 <article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-clipboard-list"></i><h3>Observaciones adicionales</h3></div><div class="registro-panel-contenido"><div class="registro-campo"><label for="registro-observaciones">Observaciones</label><textarea id="registro-observaciones" name="observaciones" rows="3"></textarea></div>
 </div></article>

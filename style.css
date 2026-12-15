@@ -4502,3 +4502,552 @@ button.prepa-opcion:focus-visible {
     #registro *, button.prepa-opcion { transition: none !important; }
     button.prepa-opcion:active { transform: none; }
 }
+
+/* =====================================================
+   REGISTRO Y SEGUIMIENTO DE PREPAS SEMILLERO
+===================================================== */
+#registro [hidden] { display: none !important; }
+#registro-gestion-prepas {
+    border-left: 4px solid var(--dorado);
+    background: var(--blanco);
+}
+#registro-gestion-prepas .registro-grid { align-items: end; }
+#registro-gestion-prepas .registro-acciones {
+    justify-content: flex-start;
+    border-top: 0;
+    padding: 0;
+    min-height: 43px;
+}
+#registro-gestion-prepas .registro-acciones .btn {
+    min-height: 43px;
+    white-space: normal;
+}
+#registro-modo-edicion {
+    padding: 12px 14px;
+    border-radius: 7px;
+    background: var(--azul-claro);
+    color: var(--azul-marino);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+#registro-modo-edicion:empty { display: none; }
+#registro-datos-prepa > .registro-grid { align-items: stretch; }
+#registro-datos-prepa > .registro-grid > .registro-panel .registro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+#registro-datos-prepa .registro-campo:last-child { margin-bottom: 0; }
+#registro-datos-prepa .registro-actividad > span {
+    flex: 1 1 180px;
+    color: var(--azul-marino);
+    font-weight: 500;
+}
+#registro-datos-prepa .registro-opciones label {
+    border-radius: 24px;
+    min-height: 36px;
+    min-width: 64px;
+    justify-content: center;
+}
+#registro-datos-prepa .registro-opciones label:focus-within {
+    outline: 2px solid var(--azul-medio);
+    outline-offset: 2px;
+}
+#registro-agregar-platica { margin-top: 12px; }
+#registro-lista-platicas li { line-height: 1.6; }
+#registro-lista-platicas button { margin-left: 8px; }
+#registro-total-alumnos { max-width: 240px; font-weight: 600; }
+#registro .btn:disabled { opacity: .55; cursor: not-allowed; }
+#registro button:focus-visible { outline: 2px solid var(--azul-medio); outline-offset: 3px; }
+@media (max-width: 700px) {
+    #registro-gestion-prepas .registro-acciones .btn { flex: 1 1 140px; }
+    #registro-datos-prepa .registro-actividad { align-items: flex-start; }
+    #registro-total-alumnos { max-width: none; }
+}
+
+
+/* =====================================================
+   CONTROL GENERAL DE VIGENCIA — TODAS LAS CATEGORÍAS
+===================================================== */
+#registro #registro-duracion {
+    font-weight: 600;
+    color: var(--azul-marino);
+}
+#registro #registro-dias-restantes {
+    display: flex;
+    align-items: center;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    background: var(--azul-claro);
+    color: var(--azul-marino);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+#registro #registro-ayuda-vigencia {
+    margin: 0 0 14px;
+    padding: 11px 14px;
+    border-left: 3px solid var(--dorado);
+    border-radius: 4px;
+    background: var(--dorado-claro);
+    color: var(--texto);
+    font-size: 13px;
+    line-height: 1.6;
+}
+#registro .registro-opciones-vigencia {
+    gap: 12px 24px;
+    padding: 4px 0 12px;
+}
+#registro .registro-opciones-vigencia input[type="checkbox"] {
+    accent-color: var(--azul-marino);
+}
+#registro .registro-estado-automatico {
+    padding: 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #f8fafd;
+    font-size: 14px;
+    font-weight: 600;
+    justify-content: space-between;
+}
+#registro #registro-estado {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+}
+#registro #registro-fecha-fin[readonly],
+#registro #registro-fecha-fin:disabled {
+    background: #e9eef5;
+    color: var(--texto-secundario);
+    cursor: default;
+}
+#registro #registro-fecha-fin[aria-invalid="true"],
+#registro #registro-fecha-inicio[aria-invalid="true"] {
+    border-color: var(--rojo);
+}
+@media (max-width: 700px) {
+    #registro .registro-opciones-vigencia {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    #registro .registro-estado-automatico {
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+}
+
+
+/* Logos institucionales en los listados de convenios */
+.institucion-listado {
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+.institucion-listado .logo-institucion-listado,
+.institucion-listado > .icono-institucion {
+    width: 100px;
+    height: 100px;
+    flex: 0 0 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+.institucion-listado .logo-institucion-listado {
+    background: #fff;
+    border-radius: 5px;
+    padding: 3px;
+    overflow: hidden;
+}
+.institucion-listado img.logo-institucion-listado,
+.institucion-listado .logo-institucion-listado img {
+    object-fit: contain;
+    object-position: center;
+}
+.institucion-listado .logo-institucion-listado img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.institucion-listado .logo-institucion-listado .icono-institucion {
+    font-size: 23px;
+    color: var(--azul-marino);
+}
+.institucion-identidad-listado {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+    .institucion-listado { gap: 9px; }
+    .institucion-listado .logo-institucion-listado,
+    .institucion-listado > .icono-institucion {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+}
+
+/* Centro de notificaciones de vigencia */
+.avisos-vigencia { position: relative; }
+.avisos-campana { position: relative; border: 1px solid #ffffff55; background: transparent; color: white; border-radius: 10px; width: 44px; height: 44px; cursor: pointer; font-size: 22px; }
+#avisos-contador { position: absolute; top: -7px; right: -7px; background: #d8b343; color: #071d43; border-radius: 20px; padding: 3px 6px; font-size: 11px; font-weight: 700; }
+.avisos-panel { position: absolute; right: 0; top: calc(100% + 12px); width: min(390px, 90vw); background: white; color: #26354a; border: 1px solid #dce2eb; border-radius: 12px; box-shadow: 0 12px 35px #071d4333; padding: 14px; z-index: 100; text-align: left; }
+.avisos-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.avisos-cabecera h2 { font-size: 17px; color: #0c2b60; margin: 0; }
+#avisos-cerrar { background: transparent; border: 0; font-size: 26px; cursor: pointer; color: #0c2b60; }
+.avisos-filtro,.avisos-pruebas { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 13px; }
+.avisos-filtro select { min-width: 0; flex: 1; padding: 7px; border: 1px solid #dce2eb; border-radius: 6px; }
+#avisos-resumen,.avisos-pie { font-size: 12px; color: #68758a; }
+.avisos-lista { max-height: min(360px, 45vh); overflow-y: auto; margin: 10px 0; }
+.avisos-item { display: block; width: 100%; text-align: left; background: #f5f7fb; color: #26354a; border: 0; border-left: 4px solid #d8b343; border-radius: 5px; padding: 10px; margin-bottom: 7px; cursor: pointer; overflow-wrap: anywhere; }
+.avisos-item strong,.avisos-item small,.avisos-item span { display: block; margin: 3px 0; }
+.avisos-item.vencido,.avisos-item.urgente { border-left-color: #b93636; }
+.avisos-item.vencido span,.avisos-item.urgente span { color: #b93636; }
+.avisos-item:hover { background: #eaf0f8; }
+.avisos-item:focus-visible,.avisos-campana:focus-visible { outline: 2px solid #d8b343; outline-offset: 2px; }
+@media(max-width:700px) { .avisos-panel { position: fixed; top: calc(var(--alto-header) + 8px); right: 10px; width: min(390px, calc(100vw - 20px)); } .avisos-campana { width: 36px; height: 36px; font-size: 18px; } }
+
+/* Corrección: permitir que el panel salga del encabezado. */
+.encabezado-institucional {
+    overflow: visible;
+    z-index: 1000;
+}
+.decoracion-encabezado {
+    overflow: hidden;
+    pointer-events: none;
+}
+.acciones-encabezado { z-index: 4; }
+.avisos-vigencia { position: relative; z-index: 1001; }
+.avisos-panel { z-index: 1002; box-sizing: border-box; }
+
+/* Ficha exclusiva de convenios gubernamentales */
+.seccion-detalle-gubernamental { color: var(--azul-marino); font-size: 14px; }
+.gub-encabezado { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.gub-identidad { display:flex; align-items:center; gap:16px; min-width:0; }
+.gub-identidad > i { font-size:48px; color:var(--azul-marino); }
+.gub-identidad > div { border-left:4px solid var(--dorado); padding-left:14px; }
+.gub-identidad h2 { font-family:'Roboto Condensed',sans-serif; font-size:clamp(23px,2.3vw,34px); line-height:1.12; margin:0 0 5px; color:var(--azul-oscuro); }
+.gub-identidad p { margin:0; color:var(--azul-marino); font-size:16px; }
+.gub-acciones { display:flex; flex-wrap:wrap; gap:8px; }
+.gub-resumen { display:grid; grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)); background:linear-gradient(110deg,#f4f8fc,#e7f0fa); border:1px solid #d5e3f0; border-radius:10px; padding:12px; gap:0; margin-bottom:14px; }
+.gub-resumen .gub-campo { display:flex; flex-direction:column; align-items:stretch; gap:5px; padding:0 14px; border-right:2px solid var(--dorado); }
+.gub-resumen .gub-campo:last-child { border-right:0; }
+.gub-resumen .gub-campo > span:first-child { font-weight:700; }
+.gub-resumen #gub-institucion { font-weight:700; }
+.gub-resumen #gub-estado { background:transparent; border:0; padding:0; display:flex; align-items:center; }
+.gub-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+.gub-grid-inferior { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+.gub-panel { min-width:0; border:1px solid #afc5dc; border-radius:11px; background:linear-gradient(180deg,#d5e7f8 0,#edf5fc 34px,#fff 75px); overflow:hidden; }
+.gub-panel-titulo { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; background:linear-gradient(100deg,#0c2b60,#064780); color:#fff; padding:8px 14px; margin:0; border-radius:0 8px 8px 0; font-family:'Roboto Condensed',sans-serif; font-size:18px; font-weight:700; line-height:1.2; }
+.gub-panel-titulo i { flex-shrink:0; font-size:21px; }
+.gub-panel-contenido { padding:12px 14px; min-width:0; }
+.gub-campo { display:grid; grid-template-columns:minmax(85px,30%) minmax(0,1fr); align-items:start; gap:8px; margin-bottom:5px; }
+.gub-campo:last-child { margin-bottom:0; }
+.gub-campo > span:first-child { font-weight:600; padding-top:5px; color:var(--azul-oscuro); }
+.gub-valor { display:block; min-width:0; min-height:29px; padding:5px 9px; background:#f5f7fa; border:1px solid #c3cfdd; border-radius:6px; line-height:1.35; overflow-wrap:anywhere; }
+.gub-panel:has(#gub-direccion) .gub-panel-contenido { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; }
+.gub-panel:has(#gub-direccion) .gub-campo { margin:0; grid-template-columns:minmax(42px,32%) minmax(0,1fr); }
+.gub-panel:has(#gub-direccion) .gub-campo:first-child { grid-column:1/-1; grid-template-columns:minmax(85px,15%) minmax(0,1fr); }
+.gub-tabla-scroll { overflow-x:auto; max-width:100%; }
+.gub-tabla { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; color:var(--azul-oscuro); }
+.gub-tabla th { background:var(--azul-marino); color:white; padding:8px; text-align:center; font-weight:600; }
+.gub-tabla th:first-child { border-radius:6px 0 0 0; }
+.gub-tabla th:last-child { border-radius:0 6px 0 0; }
+.gub-tabla td { border-bottom:1px solid #d2dce8; border-right:1px solid #d2dce8; padding:7px; vertical-align:middle; overflow-wrap:anywhere; }
+.gub-tabla td:first-child { border-left:1px solid #d2dce8; font-weight:600; }
+.gub-tabla td:nth-child(2) { white-space:nowrap; }
+.gub-tabla tbody tr:nth-child(even) { background:#f0f5fb; }
+.gub-tabla td > span:first-child { margin-right:5px; }
+.gub-tabla .fa-square-check,.gub-tabla .fa-check-square { color:#1765b0; }
+.gub-inscritos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:14px; align-items:stretch; }
+.gub-total { background:linear-gradient(140deg,#eef7ff,#cfe3f8); border-radius:10px; display:flex; flex-wrap:wrap; align-content:center; align-items:center; justify-content:center; gap:8px; padding:14px; text-align:center; }
+.gub-total i { font-size:34px; color:var(--azul-marino); }
+.gub-total strong { font-size:clamp(30px,3vw,48px); line-height:1; color:var(--azul-oscuro); }
+.gub-total span { flex-basis:100%; font-size:13px; }
+.gub-inscritos > div:last-child { border-left:2px solid var(--dorado); padding-left:12px; }
+.gub-inscritos .gub-campo { grid-template-columns:minmax(0,1fr) minmax(36px,25%); align-items:center; }
+.gub-inscritos .gub-valor { text-align:right; font-weight:700; }
+.gub-otros { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; border:1px solid #afc5dc; border-radius:10px; background:linear-gradient(110deg,#fff,#eaf3fc); margin-bottom:14px; }
+.gub-otros > i { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--azul-marino); color:white; font-size:22px; }
+.gub-otros > strong { font-family:'Roboto Condensed',sans-serif; font-size:19px; }
+#gub-otros-estado { padding:5px 12px; border-radius:20px; background:#faf0c8; font-weight:700; }
+#gub-otros-lista { display:flex; flex-wrap:wrap; gap:6px; min-width:0; overflow-wrap:anywhere; }
+#gub-otros-lista > span { padding:5px 8px; border:1px solid #b8cce0; border-radius:7px; background:#f5f8fc; }
+.gub-complementario .gub-panel-contenido { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.gub-complementario .gub-campo { grid-column:1/-1; }
+.gub-condicion h4 { margin:0 0 7px; color:var(--azul-marino); }
+.gub-condicion ul { margin:0; padding-left:20px; line-height:1.55; overflow-wrap:anywhere; }
+/* Campos exclusivos del formulario de registro gubernamental */
+#registro-datos-gubernamental .registro-panel-titulo h3 { line-height:1.25; }
+#registro-datos-gubernamental .registro-gub-tabla { min-width:580px; margin-bottom:14px; }
+.registro-gub-tabla input:not([type=checkbox]) { width:100%; min-width:0; padding:7px; border:1px solid #c3cfdd; border-radius:5px; font:inherit; background:#fff; color:var(--azul-marino); }
+#registro-datos-gubernamental input[type=checkbox],#registro-datos-gubernamental input[type=radio] { accent-color:var(--azul-marino); }
+#registro-datos-gubernamental fieldset { border:1px solid #c3cfdd; border-radius:8px; padding:10px 14px; margin-bottom:12px; }
+#registro-datos-gubernamental legend { font-weight:600; padding:0 5px; }
+#registro-datos-gubernamental fieldset label { margin-right:16px; }
+#registro-gub-otros-lista { display:flex; flex-wrap:wrap; gap:8px; }
+#registro-gub-total { display:inline-block; color:var(--azul-marino); font-size:24px; font-weight:700; padding:5px 12px; background:#e7f0fa; border-radius:8px; }
+@media(max-width:1150px) { .gub-grid-inferior { grid-template-columns:1fr; } .gub-resumen { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .gub-resumen .gub-campo:nth-child(2) { border-right:0; } .gub-panel:has(#gub-direccion) .gub-panel-contenido { grid-template-columns:1fr; } .gub-panel:has(#gub-direccion) .gub-campo { grid-template-columns:minmax(85px,30%) minmax(0,1fr); } }
+@media(max-width:850px) { .gub-grid,.gub-complementario .gub-panel-contenido { grid-template-columns:1fr; } .gub-encabezado { align-items:flex-start; } }
+@media(max-width:520px) { .gub-resumen { grid-template-columns:1fr; } .gub-resumen .gub-campo { border-right:0; padding:0; } .gub-identidad > i { font-size:32px; } .gub-panel-titulo { font-size:16px; } .gub-panel-contenido { padding:10px; } .gub-inscritos { grid-template-columns:1fr; } .gub-inscritos > div:last-child { border-left:0; padding-left:0; } .gub-tabla { min-width:460px; } }
+
+
+/* ==============================================
+   REPORTES | EXPORTACIÓN DE CONVENIOS A EXCEL
+============================================== */
+#exportacion-convenios {
+    margin: 0 0 24px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    min-width: 0;
+}
+.exportacion-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 24px;
+    background: linear-gradient(115deg, var(--azul-oscuro), var(--azul-medio));
+    color: var(--blanco);
+    border-bottom: 3px solid var(--dorado);
+}
+.exportacion-encabezado > i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 9px;
+    font-size: 25px;
+    color: var(--blanco);
+}
+.exportacion-encabezado h3 { color: inherit; font-size: 23px; font-family: "Roboto Condensed", sans-serif; line-height: 1.2; margin: 0 0 4px; }
+.exportacion-encabezado p { color: #e1e9f5; font-size: 13px; margin: 0; }
+.exportacion-aviso { display: flex; align-items: flex-start; gap: 9px; margin: 18px 24px 0; padding: 10px 13px; border: 1px solid #e5d4a0; border-radius: 7px; background: var(--dorado-claro); color: #66501a; font-size: 12px; }
+.exportacion-aviso i { margin-top: 3px; }
+.exportacion-form { padding: 20px 24px 24px; }
+.exportacion-filtros { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; }
+.exportacion-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.exportacion-campo label { color: var(--azul-marino); font-size: 13px; font-weight: 600; }
+.exportacion-campo select { width: 100%; min-width: 0; min-height: 42px; padding: 9px 12px; border: 1px solid #c5d0df; border-radius: 7px; background: #fff; color: var(--texto); font: inherit; }
+.exportacion-campo select:focus-visible, .exportacion-boton:focus-visible, .exportacion-check input:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+.exportacion-check { display: flex; align-items: center; gap: 9px; width: fit-content; max-width: 100%; margin: 18px 0 6px; font-size: 13px; cursor: pointer; }
+.exportacion-check input { width: 17px; height: 17px; flex-shrink: 0; accent-color: var(--azul-marino); }
+.exportacion-nota { margin: 0 0 18px; color: var(--texto-secundario); font-size: 12px; }
+.exportacion-opciones { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.exportacion-boton { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; min-height: 108px; padding: 15px; text-align: left; font: inherit; border: 1px solid #c7d5e5; border-radius: 9px; background: #f5f8fc; color: var(--azul-marino); cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s; }
+.exportacion-boton > i:first-child { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 8px; background: var(--azul-marino); color: #fff; font-size: 19px; }
+.exportacion-boton > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.exportacion-boton strong, .exportacion-boton small { display: block; }
+.exportacion-boton strong { font-size: 14px; line-height: 1.3; margin-bottom: 5px; }
+.exportacion-boton small { font-size: 11px; line-height: 1.45; color: var(--texto-secundario); }
+.exportacion-boton > i:last-child { flex-shrink: 0; font-size: 15px; }
+#exportar-completo { border-color: #c9ab54; background: #faf7ed; }
+#exportar-completo > i:first-child { background: var(--azul-medio); }
+.exportacion-boton:not(:disabled):hover { background: var(--azul-claro); border-color: var(--azul-medio); box-shadow: var(--sombra-hover); }
+.exportacion-boton:disabled { cursor: not-allowed; opacity: .65; box-shadow: none; }
+.exportacion-resultado { margin: 15px 0 0; padding: 10px 12px; border-left: 3px solid var(--dorado); background: #f3f6fb; color: var(--texto-secundario); font-size: 12px; overflow-wrap: anywhere; }
+.exportacion-resultado:empty { display: none; }
+@media (max-width: 1250px) { .exportacion-filtros { grid-template-columns: repeat(2,minmax(0,1fr)); } .exportacion-opciones { grid-template-columns: 1fr; } .exportacion-boton { min-height: 78px; } }
+@media (max-width: 600px) { .exportacion-filtros { grid-template-columns: 1fr; } .exportacion-encabezado { padding: 16px; gap: 10px; } .exportacion-encabezado h3 { font-size: 20px; } .exportacion-form { padding: 16px; } .exportacion-aviso { margin: 14px 16px 0; } }
+
+
+/* Ficha exclusiva de convenios empresariales */
+
+.seccion-detalle-empresarial { color: var(--azul-marino); font-size: 14px; }
+.emp-encabezado { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.emp-identidad { display:flex; align-items:center; gap:16px; min-width:0; }
+.emp-identidad > i { font-size:48px; color:var(--azul-marino); }
+.emp-identidad > div { border-left:4px solid var(--dorado); padding-left:14px; }
+.emp-identidad h2 { font-family:'Roboto Condensed',sans-serif; font-size:clamp(23px,2.3vw,34px); line-height:1.12; margin:0 0 5px; color:var(--azul-oscuro); }
+.emp-identidad p { margin:0; color:var(--azul-marino); font-size:16px; }
+.emp-acciones { display:flex; flex-wrap:wrap; gap:8px; }
+.emp-resumen { display:grid; grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)); background:linear-gradient(110deg,#f4f8fc,#e7f0fa); border:1px solid #d5e3f0; border-radius:10px; padding:12px; gap:0; margin-bottom:14px; }
+.emp-resumen .emp-campo { display:flex; flex-direction:column; align-items:stretch; gap:5px; padding:0 14px; border-right:2px solid var(--dorado); }
+.emp-resumen .emp-campo:last-child { border-right:0; }
+.emp-resumen .emp-campo > span:first-child { font-weight:700; }
+.emp-resumen #emp-institucion { font-weight:700; }
+.emp-resumen #emp-estado { background:transparent; border:0; padding:0; display:flex; align-items:center; }
+.emp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+.emp-grid-inferior { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+.emp-panel { min-width:0; border:1px solid #afc5dc; border-radius:11px; background:linear-gradient(180deg,#d5e7f8 0,#edf5fc 34px,#fff 75px); overflow:hidden; }
+.emp-panel-titulo { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; background:linear-gradient(100deg,#0c2b60,#064780); color:#fff; padding:8px 14px; margin:0; border-radius:0 8px 8px 0; font-family:'Roboto Condensed',sans-serif; font-size:18px; font-weight:700; line-height:1.2; }
+.emp-panel-titulo i { flex-shrink:0; font-size:21px; }
+.emp-panel-contenido { padding:12px 14px; min-width:0; }
+.emp-campo { display:grid; grid-template-columns:minmax(85px,30%) minmax(0,1fr); align-items:start; gap:8px; margin-bottom:5px; }
+.emp-campo:last-child { margin-bottom:0; }
+.emp-campo > span:first-child { font-weight:600; padding-top:5px; color:var(--azul-oscuro); }
+.emp-valor { display:block; min-width:0; min-height:29px; padding:5px 9px; background:#f5f7fa; border:1px solid #c3cfdd; border-radius:6px; line-height:1.35; overflow-wrap:anywhere; }
+.emp-panel:has(#emp-direccion) .emp-panel-contenido { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; }
+.emp-panel:has(#emp-direccion) .emp-campo { margin:0; grid-template-columns:minmax(42px,32%) minmax(0,1fr); }
+.emp-panel:has(#emp-direccion) .emp-campo:first-child { grid-column:1/-1; grid-template-columns:minmax(85px,15%) minmax(0,1fr); }
+.emp-tabla-scroll { overflow-x:auto; max-width:100%; }
+.emp-tabla { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; color:var(--azul-oscuro); }
+.emp-tabla th { background:var(--azul-marino); color:white; padding:8px; text-align:center; font-weight:600; }
+.emp-tabla th:first-child { border-radius:6px 0 0 0; }
+.emp-tabla th:last-child { border-radius:0 6px 0 0; }
+.emp-tabla td { border-bottom:1px solid #d2dce8; border-right:1px solid #d2dce8; padding:7px; vertical-align:middle; overflow-wrap:anywhere; }
+.emp-tabla td:first-child { border-left:1px solid #d2dce8; font-weight:600; }
+.emp-tabla td:nth-child(2) { white-space:nowrap; }
+.emp-tabla tbody tr:nth-child(even) { background:#f0f5fb; }
+.emp-tabla td > span:first-child { margin-right:5px; }
+.emp-tabla .fa-square-check,.emp-tabla .fa-check-square { color:#1765b0; }
+.emp-inscritos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:14px; align-items:stretch; }
+.emp-total { background:linear-gradient(140deg,#eef7ff,#cfe3f8); border-radius:10px; display:flex; flex-wrap:wrap; align-content:center; align-items:center; justify-content:center; gap:8px; padding:14px; text-align:center; }
+.emp-total i { font-size:34px; color:var(--azul-marino); }
+.emp-total strong { font-size:clamp(30px,3vw,48px); line-height:1; color:var(--azul-oscuro); }
+.emp-total span { flex-basis:100%; font-size:13px; }
+.emp-inscritos > div:last-child { border-left:2px solid var(--dorado); padding-left:12px; }
+.emp-inscritos .emp-campo { grid-template-columns:minmax(0,1fr) minmax(36px,25%); align-items:center; }
+.emp-inscritos .emp-valor { text-align:right; font-weight:700; }
+.emp-otros { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; border:1px solid #afc5dc; border-radius:10px; background:linear-gradient(110deg,#fff,#eaf3fc); margin-bottom:14px; }
+.emp-otros > i { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--azul-marino); color:white; font-size:22px; }
+.emp-otros > strong { font-family:'Roboto Condensed',sans-serif; font-size:19px; }
+#emp-otros-estado { padding:5px 12px; border-radius:20px; background:#faf0c8; font-weight:700; }
+#emp-otros-lista { display:flex; flex-wrap:wrap; gap:6px; min-width:0; overflow-wrap:anywhere; }
+#emp-otros-lista > span { padding:5px 8px; border:1px solid #b8cce0; border-radius:7px; background:#f5f8fc; }
+.emp-complementario .emp-panel-contenido { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.emp-complementario .emp-campo { grid-column:1/-1; }
+.emp-condicion h4 { margin:0 0 7px; color:var(--azul-marino); }
+.emp-condicion ul { margin:0; padding-left:20px; line-height:1.55; overflow-wrap:anywhere; }
+/* Campos exclusivos del formulario de registro empresarial */
+#registro-datos-empresarial .registro-panel-titulo h3 { line-height:1.25; }
+#registro-datos-empresarial .registro-emp-tabla { min-width:580px; margin-bottom:14px; }
+.registro-emp-tabla input:not([type=checkbox]) { width:100%; min-width:0; padding:7px; border:1px solid #c3cfdd; border-radius:5px; font:inherit; background:#fff; color:var(--azul-marino); }
+#registro-datos-empresarial input[type=checkbox],#registro-datos-empresarial input[type=radio] { accent-color:var(--azul-marino); }
+#registro-datos-empresarial fieldset { border:1px solid #c3cfdd; border-radius:8px; padding:10px 14px; margin-bottom:12px; }
+#registro-datos-empresarial legend { font-weight:600; padding:0 5px; }
+#registro-datos-empresarial fieldset label { margin-right:16px; }
+#registro-emp-otros-lista { display:flex; flex-wrap:wrap; gap:8px; }
+#registro-emp-total { display:inline-block; color:var(--azul-marino); font-size:24px; font-weight:700; padding:5px 12px; background:#e7f0fa; border-radius:8px; }
+@media(max-width:1150px) { .emp-grid-inferior { grid-template-columns:1fr; } .emp-resumen { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .emp-resumen .emp-campo:nth-child(2) { border-right:0; } .emp-panel:has(#emp-direccion) .emp-panel-contenido { grid-template-columns:1fr; } .emp-panel:has(#emp-direccion) .emp-campo { grid-template-columns:minmax(85px,30%) minmax(0,1fr); } }
+@media(max-width:850px) { .emp-grid,.emp-complementario .emp-panel-contenido { grid-template-columns:1fr; } .emp-encabezado { align-items:flex-start; } }
+@media(max-width:520px) { .emp-resumen { grid-template-columns:1fr; } .emp-resumen .emp-campo { border-right:0; padding:0; } .emp-identidad > i { font-size:32px; } .emp-panel-titulo { font-size:16px; } .emp-panel-contenido { padding:10px; } .emp-inscritos { grid-template-columns:1fr; } .emp-inscritos > div:last-child { border-left:0; padding-left:0; } .emp-tabla { min-width:460px; } }
+
+
+/* BENEFICIOS A LA COMUNIDAD UMP — portada y listado */
+#beneficios-tipos {
+    background: #fff;
+    border-radius: 12px;
+    padding: clamp(18px, 3vw, 42px);
+    min-height: 65vh;
+}
+#beneficios-tipos .beneficios-portada { margin: 24px auto 44px; }
+#beneficios-tipos .beneficios-identidad {
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(12px, 2vw, 25px); color: var(--azul-marino);
+}
+#beneficios-tipos .beneficios-identidad > i { font-size: clamp(48px, 7vw, 96px); flex-shrink: 0; }
+#beneficios-tipos .beneficios-separador { width: 5px; height: 86px; border-radius: 5px; background: var(--dorado); flex-shrink: 0; }
+#beneficios-tipos .beneficios-identidad h2 { font-family: 'Roboto Condensed', sans-serif; font-size: clamp(24px, 3vw, 46px); line-height: 1.12; margin: 0 0 9px; }
+#beneficios-tipos .beneficios-identidad p { font-size: clamp(13px, 1.3vw, 19px); margin: 0; }
+#beneficios-tipos .beneficios-acciones { display: flex; justify-content: center; margin-top: 32px; }
+#beneficios-nuevo { background: linear-gradient(145deg,#12467e,#082b60); color: #fff; border: 1px solid #17447e; border-radius: 9px; padding: 15px 28px; font-size: 20px; font-weight: 700; }
+#beneficios-nuevo i { margin-right: 8px; }
+#beneficios-nuevo:disabled { opacity: .65; cursor: not-allowed; }
+#beneficios-tipos .beneficios-categorias-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; margin: 0 0 32px; }
+#beneficios-tipos .beneficio-categoria-card {
+    position: relative; isolation: isolate; overflow: hidden; min-width: 0;
+    min-height: 220px; padding: 24px 8px 48px; gap: 20px;
+    background: linear-gradient(160deg,#fff,#f4f9fd); border: 1px solid #87a6c9;
+    border-radius: 19px; color: var(--azul-marino); box-shadow: 0 3px 9px #0c2b6010;
+    cursor: pointer;
+}
+#beneficios-tipos .beneficio-categoria-card > i { font-size: clamp(38px,5vw,72px); }
+#beneficios-tipos .beneficio-categoria-card h3 { font-family: 'Roboto Condensed',sans-serif; font-size: clamp(15px,1.55vw,24px); line-height: 1.2; margin: 0; text-align: center; overflow-wrap: anywhere; }
+#beneficios-tipos .beneficio-onda { position: absolute; bottom: 0; left: 0; width: 100%; height: 36px; color: #cce6f8; pointer-events: none; z-index: -1; }
+#beneficios-tipos .beneficio-categoria-card:hover { border-color: var(--dorado); background: #fdfbf4; }
+#beneficios-tipos button:focus-visible, #beneficios-listado button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+#beneficios-listado .beneficios-filtros { display: grid; grid-template-columns: auto minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: center; padding: 18px; background: #fff; border: 1px solid var(--borde); border-radius: 10px; margin: 20px 0; }
+#beneficios-listado .beneficios-filtros label { font-weight: 600; color: var(--azul-marino); }
+#beneficios-listado .beneficios-filtros input, #beneficios-listado .beneficios-filtros select { width: 100%; min-width: 0; padding: 11px; border: 1px solid var(--borde); border-radius: 6px; background: #fff; color: var(--texto); font: inherit; }
+#beneficios-contador { margin: 12px 0; color: var(--texto-secundario); }
+#beneficios-listado .tabla-responsive { overflow-x: auto; background: #fff; border-radius: 10px; border: 1px solid var(--borde); }
+#beneficios-listado .tabla-convenios { min-width: 650px; }
+#beneficios-sin-resultados { padding: 25px; text-align: center; color: var(--texto-secundario); }
+@media (max-width: 1150px) {
+    #beneficios-tipos .beneficios-categorias-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    #beneficios-tipos .beneficio-categoria-card { min-height: 185px; }
+}
+@media (max-width: 700px) {
+    #beneficios-tipos .beneficios-categorias-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #beneficios-tipos .beneficios-identidad { gap: 10px; }
+    #beneficios-tipos .beneficios-separador { height: 70px; }
+    #beneficios-tipos .beneficios-portada { margin: 10px auto 28px; }
+    #beneficios-listado .beneficios-filtros { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 380px) {
+    #beneficios-tipos .beneficios-categorias-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+
+/* BENEFICIOS — listado por categoría */
+#beneficios-listado { background:#fff; border-radius:12px; padding:clamp(12px,2vw,28px); min-height:65vh; }
+#beneficios-listado .beneficios-portada { margin:8px 0 24px; }
+#beneficios-listado .beneficios-identidad { display:flex; align-items:center; justify-content:center; gap:20px; color:var(--azul-marino); }
+#beneficios-listado .beneficios-identidad > i { font-size:clamp(40px,6vw,82px); flex-shrink:0; }
+#beneficios-listado .beneficios-separador { width:5px; height:78px; background:var(--dorado); border-radius:5px; flex-shrink:0; }
+#beneficios-listado .beneficios-identidad h2 { font-family:'Roboto Condensed',sans-serif; font-size:clamp(23px,3vw,42px); line-height:1.12; margin:0 0 6px; }
+#beneficios-listado .beneficios-identidad p { margin:0; font-size:clamp(12px,1.25vw,18px); }
+#beneficios-listado .beneficios-pestanas { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:0 0 22px; }
+#beneficios-listado [data-beneficio="entretenimiento"], #beneficios-listado [data-tipo="entretenimiento"] { --beneficio-claro:#e3defb; --beneficio-fuerte:#30258c; }
+#beneficios-listado [data-beneficio="salud-belleza"], #beneficios-listado [data-tipo="salud-belleza"] { --beneficio-claro:#cceafa; --beneficio-fuerte:#17658b; }
+#beneficios-listado [data-beneficio="comida"], #beneficios-listado [data-tipo="comida"] { --beneficio-claro:#fff0b5; --beneficio-fuerte:#8a6300; }
+#beneficios-listado [data-beneficio="viajes-turismo"], #beneficios-listado [data-tipo="viajes-turismo"] { --beneficio-claro:#cff4df; --beneficio-fuerte:#21704b; }
+#beneficios-listado [data-beneficio="otros"], #beneficios-listado [data-tipo="otros"] { --beneficio-claro:#fbd9dc; --beneficio-fuerte:#a33c59; }
+#beneficios-listado .beneficio-pestana { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:104px; min-width:0; padding:12px 6px; border:0; border-radius:18px; background:var(--beneficio-claro,#eaf0f8); color:#082b60; font:700 clamp(14px,1.5vw,23px)/1.15 'Roboto Condensed',sans-serif; cursor:pointer; text-align:center; }
+#beneficios-listado .beneficio-pestana i { font-size:clamp(26px,3vw,43px); }
+#beneficios-listado .beneficio-pestana:hover { filter:brightness(.96); }
+#beneficios-listado .beneficio-pestana:is(.activo,.activa,[aria-pressed="true"]) { background:var(--beneficio-fuerte,#30258c); color:white; }
+#beneficios-listado .beneficio-pestana:is(.activo,.activa,[aria-pressed="true"])::after { content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:12px solid transparent; border-top-color:var(--beneficio-fuerte,#30258c); }
+#beneficios-listado .beneficios-listado-herramientas { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:8px 0; }
+#beneficios-listado .beneficios-listado-herramientas h3 { color:var(--azul-marino); margin:0; font-size:18px; }
+#beneficios-listado .beneficios-filtros { flex:1 1 420px; padding:8px; margin:0; border:0; gap:8px; }
+#beneficios-listado .beneficios-tabla-contenedor { border:1px solid #9ab4d2; border-radius:15px; overflow-x:auto; }
+#beneficios-listado .tabla-beneficios-detalle { width:100%; min-width:850px; table-layout:fixed; border-collapse:collapse; font-family:'Roboto Condensed',sans-serif; font-size:16px; }
+#beneficios-listado .tabla-beneficios-detalle th { background:#082b60; color:#fff; text-align:center; padding:12px 8px; font-size:17px; white-space:normal; }
+#beneficios-listado .tabla-beneficios-detalle th small { display:block; font-size:13px; font-weight:400; }
+#beneficios-listado .tabla-beneficios-detalle th:nth-child(1) { width:23%; }
+#beneficios-listado .tabla-beneficios-detalle th:nth-child(2) { width:17%; }
+#beneficios-listado .tabla-beneficios-detalle th:nth-child(3) { width:19%; }
+#beneficios-listado .tabla-beneficios-detalle th:nth-child(4) { width:14%; }
+#beneficios-listado .tabla-beneficios-detalle th:nth-child(5) { width:27%; }
+#beneficios-listado .tabla-beneficios-detalle td { padding:8px; vertical-align:middle; border-bottom:1px solid #dce5ef; color:#082b60; white-space:normal; overflow-wrap:anywhere; background:#fff; }
+#beneficios-listado .tabla-beneficios-detalle tr:last-child td { border-bottom:0; }
+#beneficios-listado .institucion-listado { gap:8px; }
+#beneficios-listado .institucion-listado .logo-institucion-listado, #beneficios-listado .institucion-listado > .icono-institucion { width:100px; height:100px; flex:0 0 100px; object-fit:contain; }
+#beneficios-listado .beneficio-etiqueta, #beneficios-listado .beneficio-categoria { display:inline-flex; align-items:center; gap:7px; padding:8px 10px; border-radius:20px; background:var(--beneficio-claro,#e3defb); color:#082b60; font-weight:700; }
+#beneficios-listado .beneficio-vigencia { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+#beneficios-listado .beneficio-informacion, #beneficios-listado .beneficio-info { background:#eaf2fb; border-radius:13px; padding:9px 12px; display:grid; gap:5px; font-size:14px; }
+#beneficios-listado .beneficio-informacion i, #beneficios-listado .beneficio-info i { margin-right:6px; color:#17447e; }
+#beneficios-listado .beneficio-informacion a, #beneficios-listado .beneficio-info a { color:inherit; overflow-wrap:anywhere; }
+@media(max-width:850px) { #beneficios-listado .beneficios-pestanas { grid-template-columns:repeat(3,minmax(0,1fr)); } #beneficios-listado .beneficios-identidad { gap:10px; } }
+@media(max-width:520px) { #beneficios-listado .beneficios-pestanas { grid-template-columns:repeat(2,minmax(0,1fr)); } #beneficios-listado .beneficios-filtros { grid-template-columns:1fr; } #beneficios-listado .beneficio-pestana { min-height:85px; } }
+
+
+/* Registro simplificado de beneficios UMP */
+#registro-beneficio-aviso { background:#eaf2fb; border:1px solid #c3d5eb; border-left:4px solid #d8b343; border-radius:10px; color:#0c2b60; padding:14px 16px; margin:12px 0; }
+#registro-beneficio-aviso > i { color:#17447e; font-size:25px; }
+#registro-beneficio-aviso p { margin:4px 0 0; line-height:1.5; }
+#registro-tipo-beneficio-contenedor select { width:100%; }
+#registro-beneficio-extra { margin-top:16px; }
+#registro-beneficio-extra fieldset { min-width:0; display:flex; flex-wrap:wrap; gap:10px; padding:14px; margin:0 0 18px; border:1px solid #dce2eb; border-radius:9px; background:#f5f8fc; }
+#registro-beneficio-extra legend { color:#0c2b60; font-weight:700; padding:0 8px; }
+#registro-beneficio-extra .registro-check { display:inline-flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid #dce2eb; border-radius:7px; background:#fff; color:#26354a; cursor:pointer; }
+#registro-beneficio-extra .registro-check:has(input:checked) { border-color:#17447e; background:#eaf0f8; }
+#registro-beneficio-extra input[type="checkbox"] { width:17px; height:17px; margin:0; accent-color:#0c2b60; flex:none; }
+#registro-beneficio-extra .registro-campo { min-width:0; }
+#registro-beneficio-extra .registro-campo input { width:100%; box-sizing:border-box; }
+#registro-beneficio-extra input:focus-visible, #registro-tipo-beneficio:focus-visible { outline:2px solid #17447e; outline-offset:2px; }
+#form-registro-convenio:has(#registro-beneficio-aviso:not([hidden])) .registro-grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#form-registro-convenio:has(#registro-beneficio-aviso:not([hidden])) .registro-panel { margin-bottom:14px; }
+#form-registro-convenio:has(#registro-beneficio-aviso:not([hidden])) #registro-beneficios, #form-registro-convenio:has(#registro-beneficio-aviso:not([hidden])) #registro-requisitos { min-height:84px; resize:vertical; }
+@media(max-width:650px) {
+ #form-registro-convenio:has(#registro-beneficio-aviso:not([hidden])) .registro-grid-3, #registro-beneficio-extra .registro-grid-2 { grid-template-columns:minmax(0,1fr); }
+ #registro-beneficio-extra fieldset { gap:8px; padding:10px; }
+ #registro-beneficio-extra .registro-check { flex:1 1 130px; }
+}
