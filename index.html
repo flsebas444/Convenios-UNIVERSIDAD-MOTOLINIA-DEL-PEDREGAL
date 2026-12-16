@@ -40,6 +40,9 @@
         dialog:not([open]) {
             display: none !important;
         }
+        #registro:not(:has(#registro-categoria option:checked[value="prepas-semillero"])) #registro-gestion-prepas {
+            display: none !important;
+        }
     </style>
 
     <!-- JAVASCRIPT -->
@@ -4300,14 +4303,9 @@
         <section id="registro" class="seccion seccion-registro" hidden>
 <div class="registro-encabezado"><div class="registro-identidad"><div class="registro-icono-principal"><i class="fa-solid fa-file-circle-plus"></i></div><span class="registro-linea-dorada"></span><div><h2>Registro de convenios</h2><p>Alta de instituciones y seguimiento de convenios</p></div></div><button type="button" class="btn btn-secundario" data-ir="dashboard">Regresar</button></div>
 <div class="registro-aviso"><i class="fa-solid fa-circle-info"></i><div><strong>Modo demostración</strong><p>Utiliza únicamente información ficticia. El guardado y la carga de archivos requieren la actualización del JavaScript.</p></div></div>
-<article id="registro-gestion-prepas" class="registro-panel" hidden>
-<div class="registro-panel-titulo"><i class="fa-solid fa-school"></i><h3>Seguimiento de Prepas semillero</h3></div>
-<div class="registro-panel-contenido"><div class="registro-grid registro-grid-2">
-<div class="registro-campo"><label for="registro-prepa-existente">Preparatoria registrada</label><select id="registro-prepa-existente" disabled><option value="">Seleccionar preparatoria</option></select></div>
-<div class="registro-campo"><label>Acciones</label><div class="registro-acciones"><button type="button" id="registro-editar-prepa" class="btn btn-secundario" disabled>Editar preparatoria</button><button type="button" id="registro-nueva-prepa" class="btn btn-secundario" disabled>Nueva preparatoria</button></div></div></div>
-<p id="registro-modo-edicion" role="status">La edición estará disponible al actualizar el JavaScript.</p></div></article>
+
 <form id="form-registro-convenio" onsubmit="return false;">
-<article class="registro-panel" id="registro-vinculacion-institucion" hidden>
+<article class="registro-panel" id="registro-vinculacion-institucion">
   <div class="registro-panel-titulo"><i class="fa-solid fa-landmark" aria-hidden="true"></i><h3>Institución asociada</h3></div>
   <div class="registro-panel-contenido">
     <fieldset class="institucion-modo"><legend>Selecciona cómo registrar el convenio</legend>
@@ -4352,6 +4350,12 @@
 <option value="estado-de-mexico">Estado de México</option>
 <option value="otros">Otros estados</option>
 </select></div></div></div></article>
+<article id="registro-gestion-prepas" class="registro-panel" hidden>
+<div class="registro-panel-titulo"><i class="fa-solid fa-school"></i><h3>Seguimiento de Prepas semillero</h3></div>
+<div class="registro-panel-contenido"><div class="registro-grid registro-grid-2">
+<div class="registro-campo"><label for="registro-prepa-existente">Preparatoria registrada</label><select id="registro-prepa-existente" disabled><option value="">Seleccionar preparatoria</option></select></div>
+<div class="registro-campo"><label>Acciones</label><div class="registro-acciones"><button type="button" id="registro-editar-prepa" class="btn btn-secundario" disabled>Editar preparatoria</button><button type="button" id="registro-nueva-prepa" class="btn btn-secundario" disabled>Nueva preparatoria</button></div></div></div>
+<p id="registro-modo-edicion" role="status">La edición estará disponible al actualizar el JavaScript.</p></div></article>
 <div id="registro-ubicacion-adicional" hidden><div class="registro-campo"><label for="registro-municipio">Municipio, estado o país</label><input id="registro-municipio" name="municipio" type="text" ></div>
 </div><div id="registro-beneficio-aviso" class="registro-aviso" hidden><i class="fa-solid fa-gift"></i><div><strong>Registro simplificado de beneficios</strong><p>Captura el establecimiento, descuento, vigencia y contacto. La ubicación y el PDF son opcionales.</p></div></div><div class="registro-ruta"><i class="fa-solid fa-folder-open"></i><strong id="registro-ruta-destino">Convenios / Seleccionar categoría / Seleccionar ubicación</strong></div><article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-building"></i><h3>Datos de la institución</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-3"><div class="registro-campo"><label for="registro-nombre">Nombre de la institución *</label><input id="registro-nombre" name="institucion" type="text" required></div>
 <div class="registro-campo" data-ocultar-beneficio><label for="registro-siglas">Siglas</label><input id="registro-siglas" name="siglas" type="text" ></div>

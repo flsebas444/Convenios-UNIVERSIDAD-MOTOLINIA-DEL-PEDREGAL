@@ -824,6 +824,12 @@ function configurarNavegacion() {
    CAMBIAR DE SECCIÓN
 ===================================================== */
 
+// El seguimiento de preparatorias solo pertenece a su categoría.
+function sincronizarSeguimientoPrepas() {
+    const panel = elemento("registro-gestion-prepas");
+    if (panel) panel.hidden = valor("registro-categoria") !== "prepas-semillero";
+}
+
 function cambiarSeccion(id) {
 
     const equivalencias = {
@@ -865,6 +871,7 @@ function cambiarSeccion(id) {
     destino.classList.add("activo");
 
     seccionActual = id;
+    if (id === "registro") sincronizarSeguimientoPrepas();
 
 
     const seccionesConvenios = [
@@ -927,8 +934,25 @@ function cambiarSeccion(id) {
     if (id === "detalle-institucion") pintarInstitucion();
     if (id === "beneficios-listado") mostrarListadoBeneficios();
 
-    if (id === "convenios") {
+    if (id === "ubicacion") {
+        const prepas = categoriaSeleccionada === "prepas-semillero";
+        const titulo = $("#ubicacion .encabezado-ubicacion h2");
+        const descripcion = $("#ubicacion .encabezado-ubicacion p");
+        if (titulo) titulo.textContent = prepas ? "Prepas semillero" : "Seleccionar ubicación";
+        if (descripcion) descripcion.textContent = prepas ? "Selecciona una alcaldía para consultar sus preparatorias." : "Consulta los convenios por alcaldía o entidad federativa.";
+        $$("#ubicacion .alcaldia-accion").forEach(accion => {
+            accion.innerHTML = (prepas ? "Consultar preparatorias" : "Consultar convenios") + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+        });
+        escribir("nombre-categoria-seleccionada", nombreCategoria(categoriaSeleccionada));
+    }
 
+    if (id === "convenios") {
+        const regresar = $("#convenios .listado-encabezado [data-ir]") || $("#convenios [data-ir='dashboard'], #convenios [data-ir='ubicacion']");
+        if (regresar) {
+            const prepas = categoriaSeleccionada === "prepas-semillero";
+            regresar.dataset.ir = prepas ? "ubicacion" : "dashboard";
+            regresar.innerHTML = '<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> ' + (prepas ? "Regresar a alcaldías" : "Regresar a categorías");
+        }
         mostrarConveniosUbicacion();
 
     }
@@ -1091,7 +1115,8 @@ function seleccionarCategoria(categoria) {
 
     mostrar("categoria-seleccionada", true);
 
-    cambiarSeccion(categoriaSeleccionada === "beneficios" ? "beneficios-tipos" : "convenios");
+    cambiarSeccion(categoriaSeleccionada === "prepas-semillero" ? "ubicacion" :
+        categoriaSeleccionada === "beneficios" ? "beneficios-tipos" : "convenios");
 
 }
 
@@ -5543,7 +5568,7 @@ abrirDetallePrepa = function(convenio) {
     }
     function actualizar(evento) {
         const prepa = v('categoria') === 'prepas-semillero';
-        campo('gestion-prepas').hidden = !prepa;
+        sincronizarSeguimientoPrepas();
         for (const [id, visible] of [['datos-prepa',prepa],['datos-generales',!prepa],['ubicacion-adicional',['otros','estado-de-mexico'].includes(v('alcaldia'))]]) {
             campo(id).hidden = !visible;
             campo(id).querySelectorAll('input,select,textarea,button').forEach(el => el.disabled = !visible);
@@ -5637,6 +5662,9 @@ abrirDetallePrepa = function(convenio) {
     }
     document.addEventListener('DOMContentLoaded', async () => {
         const form=elemento('form-registro-convenio'); if(!form) return;
+        sincronizarSeguimientoPrepas();
+        campo('categoria').addEventListener('change', sincronizarSeguimientoPrepas);
+        form.addEventListener('reset', () => setTimeout(sincronizarSeguimientoPrepas, 0));
         mostrar('registro-vinculacion-institucion',true);
         actualizarSelectorInstituciones(); actualizarModoInstitucion();
         form.querySelectorAll('[name="modoInstitucion"]').forEach(r=>r.addEventListener('change',()=>{actualizarSelectorInstituciones();actualizarModoInstitucion(true);}));
