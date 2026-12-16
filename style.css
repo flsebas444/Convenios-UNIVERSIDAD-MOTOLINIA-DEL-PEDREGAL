@@ -5263,3 +5263,130 @@ button.prepa-opcion:focus-visible {
 .seccion-inicio button:focus-visible,.ump-bot button:focus-visible,.ump-bot input:focus-visible,#ubicaciones-resultados button:focus-visible { outline:3px solid #d8b343; outline-offset:3px; }
 @media(max-width:700px){.inicio-banner{min-height:260px;padding:25px 20px}.inicio-banner-texto{max-width:100%}.inicio-banner-decoracion i{opacity:.12}.inicio-accesos{grid-template-columns:1fr;gap:12px}.inicio-ayuda{padding:20px;gap:15px;align-items:flex-start}.inicio-ayuda-icono{flex-basis:54px;height:54px;font-size:25px}.ump-bot{right:16px;bottom:16px}#ump-bot-toggle{width:54px;height:54px}.inicio-lema{margin-bottom:65px}}
 @media(prefers-reduced-motion:reduce){.inicio-banner-decoracion i{animation:none}.inicio-acceso,.inicio-acceso-flecha,#ump-bot-toggle{transition:none}.inicio-acceso:hover,#ump-bot-toggle:hover{transform:none}}
+
+/* ==============================================
+   ALCALDÍAS: TARJETAS HORIZONTALES
+============================================== */
+.alcaldias-horizontal .ubicaciones-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+.alcaldias-horizontal .alcaldia-card {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 116px;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.alcaldias-horizontal .alcaldia-logo {
+    flex: 0 0 30%;
+    width: 30%;
+    height: auto;
+    min-height: 116px;
+    padding: 12px;
+    border-radius: 0;
+    border-right: 3px solid var(--dorado);
+    background: #fff;
+    overflow: hidden;
+    color: var(--azul-marino);
+}
+.alcaldias-horizontal .alcaldia-logo img {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    height: 92px;
+    object-fit: contain;
+    transition: transform .3s ease;
+}
+.alcaldias-horizontal .alcaldia-logo i { font-size: 36px; }
+.alcaldias-horizontal .alcaldia-card .ubicacion-texto {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 16px 24px;
+    background: var(--azul-marino);
+    color: #fff;
+    transition: background .22s ease;
+}
+.alcaldias-horizontal .alcaldia-card .ubicacion-texto::before {
+    content: "CIUDAD DE MÉXICO";
+    color: #c5d4ea;
+    font-size: 10px;
+    letter-spacing: 1.1px;
+    font-weight: 600;
+}
+.alcaldias-horizontal .alcaldia-card h3 {
+    font-family: "Roboto Condensed", sans-serif;
+    font-size: clamp(19px, 2.2vw, 27px);
+    line-height: 1.15;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+.alcaldias-horizontal .alcaldia-card .ubicacion-linea { display: none; }
+.alcaldias-horizontal .alcaldia-accion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #f0d477;
+    font-size: 13px;
+    font-weight: 500;
+}
+.alcaldias-horizontal .alcaldia-accion i {
+    font-size: 19px;
+    transition: transform .22s ease;
+}
+.alcaldias-horizontal .alcaldia-card:hover,
+.alcaldias-horizontal .alcaldia-card:focus-visible {
+    border-color: var(--dorado);
+    box-shadow: 0 7px 22px rgba(12,43,96,.16);
+    transform: translateY(-3px);
+}
+.alcaldias-horizontal .alcaldia-card:hover .ubicacion-texto,
+.alcaldias-horizontal .alcaldia-card:focus-visible .ubicacion-texto,
+.alcaldias-horizontal .alcaldia-card.activo .ubicacion-texto,
+.alcaldias-horizontal .alcaldia-card.seleccionado .ubicacion-texto {
+    background: var(--azul-medio);
+}
+.alcaldias-horizontal .alcaldia-card:hover img { transform: scale(1.06); }
+.alcaldias-horizontal .alcaldia-card:hover .alcaldia-accion i { transform: translateX(4px); }
+.alcaldias-horizontal .ubicaciones-adicionales { grid-template-columns: minmax(0, 1fr); }
+.alcaldias-horizontal .ubicacion-card:not(.alcaldia-card) { min-height: 70px; }
+.alcaldias-horizontal .ubicacion-card:not(.alcaldia-card)::after {
+    content: "\2192";
+    margin-left: auto;
+    color: var(--dorado-oscuro);
+    font-size: 22px;
+}
+.alcaldias-horizontal.activo .alcaldia-card { animation: alcaldia-entrada .32s ease; }
+@keyframes alcaldia-entrada {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+    .alcaldias-horizontal .alcaldia-card { min-height: 104px; }
+    .alcaldias-horizontal .alcaldia-logo { flex-basis: 32%; width: 32%; min-height: 104px; padding: 8px; }
+    .alcaldias-horizontal .alcaldia-logo img { height: 80px; }
+    .alcaldias-horizontal .alcaldia-card .ubicacion-texto { padding: 12px; gap: 5px; }
+    .alcaldias-horizontal .alcaldia-card h3 { font-size: 19px; }
+    .alcaldias-horizontal .alcaldia-accion { font-size: 11px; }
+    .alcaldias-horizontal .alcaldia-card .ubicacion-texto::before { font-size: 9px; letter-spacing: .5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .alcaldias-horizontal.activo .alcaldia-card { animation: none; }
+    .alcaldias-horizontal .alcaldia-card,
+    .alcaldias-horizontal .alcaldia-card img,
+    .alcaldias-horizontal .alcaldia-accion i { transition: none; }
+    .alcaldias-horizontal .alcaldia-card:hover,
+    .alcaldias-horizontal .alcaldia-card:hover img,
+    .alcaldias-horizontal .alcaldia-card:hover .alcaldia-accion i { transform: none; }
+}
