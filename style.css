@@ -5390,3 +5390,123 @@ button.prepa-opcion:focus-visible {
     .alcaldias-horizontal .alcaldia-card:hover img,
     .alcaldias-horizontal .alcaldia-card:hover .alcaldia-accion i { transform: none; }
 }
+
+
+/* =====================================================
+   LISTADO DIRECTO POR CATEGORÍA
+===================================================== */
+#convenios .listado-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+#convenios .listado-filtros .campo-busqueda {
+    flex: 1 1 280px;
+    width: auto;
+    max-width: 480px;
+    min-width: 0;
+}
+#convenios .filtro-ubicacion-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1 1 240px;
+    max-width: 340px;
+    min-width: 0;
+}
+#convenios .filtro-ubicacion-categoria label {
+    color: var(--azul-marino);
+    font-size: 14px;
+    font-weight: 600;
+}
+#filtro-ubicacion-categoria {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--azul-marino);
+    font: inherit;
+    cursor: pointer;
+}
+#filtro-ubicacion-categoria:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 2px;
+}
+#convenios .tabla-responsive { overflow-x: auto; }
+#convenios .tabla-ubicacion { min-width: 980px; }
+#convenios .col-institucion { width: 29%; }
+#convenios .col-ubicacion { width: 17%; }
+#convenios .col-firma { width: 15%; }
+#convenios .col-vencimiento { width: 17%; }
+#convenios .col-estatus { width: 14%; }
+#convenios .col-acciones { width: 8%; }
+#convenios .tabla-ubicacion td:nth-child(2) {
+    overflow-wrap: anywhere;
+    color: var(--azul-marino);
+}
+@media (max-width: 640px) {
+    #convenios .listado-filtros { flex-direction: column; align-items: stretch; }
+    #convenios .listado-filtros .campo-busqueda,
+    #convenios .filtro-ubicacion-categoria { flex: 0 0 auto; width: 100%; max-width: none; }
+}
+
+/* ==============================================
+   INSTITUCIONES Y CONVENIOS ASOCIADOS
+============================================== */
+#registro-vinculacion-institucion .institucion-modo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    border: 0;
+    min-width: 0;
+    margin-bottom: 16px;
+}
+.institucion-modo legend {
+    color: var(--azul-marino);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.institucion-modo label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: white;
+    color: var(--azul-marino);
+    cursor: pointer;
+}
+.institucion-modo label:has(input:checked) {
+    background: var(--dorado-claro);
+    border-color: var(--dorado-oscuro);
+}
+.institucion-modo input { accent-color: var(--azul-marino); flex-shrink: 0; }
+.institucion-resumen:not(:empty) {
+    padding: 15px;
+    margin-top: 8px;
+    background: var(--azul-claro);
+    border-left: 4px solid var(--dorado);
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+.institucion-ayuda { margin-top: 12px; color: var(--texto-secundario); font-size: 12px; }
+#detalle-institucion .panel { margin-bottom: 20px; min-width: 0; }
+#detalle-institucion .panel-header { flex-wrap: wrap; gap: 12px; }
+#institucion-detalle-nombre { overflow-wrap: anywhere; }
+#institucion-detalle-datos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; overflow-wrap: anywhere; }
+#institucion-detalle-datos img { width: 110px; height: 110px; object-fit: contain; background: white; border-radius: 8px; }
+#institucion-detalle-total { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; padding: 3px 9px; margin-left: 8px; background: var(--azul-claro); color: var(--azul-marino); border-radius: 20px; font-size: 12px; }
+#institucion-detalle-convenios { overflow-x: auto; }
+#institucion-detalle-convenios .tabla-convenios { min-width: 650px; }
+#institucion-detalle-vacio { padding: 22px; text-align: center; color: var(--texto-secundario); }
+#detalle-institucion .institucion-convenio-card { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px; margin-bottom: 12px; background: white; border: 1px solid var(--borde); border-left: 4px solid var(--dorado); border-radius: 8px; }
+#detalle-institucion .institucion-convenio-card h3 { color: var(--azul-marino); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+    #registro-vinculacion-institucion .institucion-modo { grid-template-columns: 1fr; }
+    #detalle-institucion .listado-encabezado { flex-direction: column; align-items: flex-start; }
+    #detalle-institucion .panel-header .btn { width: 100%; white-space: normal; }
+}

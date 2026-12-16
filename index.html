@@ -33,7 +33,7 @@
 
     <!-- ESTILOS -->
 
-    <link rel="stylesheet" href="style.css?v=20261216-alcaldias">
+    <link rel="stylesheet" href="style.css?v=20261216-instituciones">
 
     <style>
         [hidden],
@@ -1213,11 +1213,11 @@
 
                     <button
                         class="btn btn-secundario"
-                        data-ir="ubicacion">
+                        data-ir="dashboard">
 
-                        <i class="fa-solid fa-location-dot"></i>
+                        <i class="fa-solid fa-arrow-left"></i>
 
-                        Cambiar ubicación
+                        Regresar a categorías
 
                     </button>
 
@@ -1232,7 +1232,7 @@
                         <div>
 
                             <span id="etiqueta-ubicacion">
-                                Ubicación seleccionada
+                                Ubicación
                             </span>
 
                             <strong id="ubicacion-actual"></strong>
@@ -1276,6 +1276,31 @@
 
                     </div>
 
+                    <div class="campo-filtro filtro-ubicacion-categoria">
+                        <label for="filtro-ubicacion-categoria">Filtrar por ubicación</label>
+                        <select id="filtro-ubicacion-categoria">
+                            <option value="todos">Todas las ubicaciones</option>
+                            <option value="alvaro-obregon">Álvaro Obregón</option>
+                            <option value="azcapotzalco">Azcapotzalco</option>
+                            <option value="benito-juarez">Benito Juárez</option>
+                            <option value="coyoacan">Coyoacán</option>
+                            <option value="cuajimalpa">Cuajimalpa</option>
+                            <option value="cuauhtemoc">Cuauhtémoc</option>
+                            <option value="gustavo-a-madero">Gustavo A. Madero</option>
+                            <option value="iztacalco">Iztacalco</option>
+                            <option value="iztapalapa">Iztapalapa</option>
+                            <option value="magdalena-contreras">Magdalena Contreras</option>
+                            <option value="miguel-hidalgo">Miguel Hidalgo</option>
+                            <option value="milpa-alta">Milpa Alta</option>
+                            <option value="tlahuac">Tláhuac</option>
+                            <option value="tlalpan">Tlalpan</option>
+                            <option value="venustiano-carranza">Venustiano Carranza</option>
+                            <option value="xochimilco">Xochimilco</option>
+                            <option value="estado-de-mexico">Estado de México</option>
+                            <option value="otros">Otras ubicaciones</option>
+                        </select>
+                    </div>
+
                 </div>
 
                 <div
@@ -1307,6 +1332,7 @@
                             <colgroup>
 
                                 <col class="col-institucion">
+                                <col class="col-ubicacion">
                                 <col class="col-firma">
                                 <col class="col-vencimiento">
                                 <col class="col-estatus">
@@ -1322,6 +1348,7 @@
                                         Nombre de la institución
                                     </th>
 
+                                    <th>Ubicación</th>
                                     <th>Firma del convenio</th>
 
                                     <th>Fecha de vencimiento</th>
@@ -1340,7 +1367,7 @@
 
                                 <tr>
 
-                                    <td colspan="5" class="cargando">
+                                    <td colspan="6" class="cargando">
                                         Cargando convenios...
                                     </td>
 
@@ -1362,14 +1389,14 @@
                         <h3>No hay convenios registrados</h3>
 
                         <p>
-                            Selecciona otra ubicación o categoría.
+                            Prueba con otro filtro o categoría.
                         </p>
 
                         <button
                             class="btn btn-secundario"
-                            data-ir="ubicacion">
+                            data-ir="dashboard">
 
-                            Cambiar ubicación
+                            Regresar a categorías
 
                         </button>
 
@@ -3042,6 +3069,8 @@
                     </span>
 
                     <div class="selector-vista">
+                        <button type="button" class="btn-vista" id="btn-vista-instituciones" aria-label="Agrupar por institución" aria-pressed="false" hidden><i class="fa-solid fa-layer-group" aria-hidden="true"></i></button>
+
 
                         <button
                             class="btn-vista"
@@ -3065,6 +3094,11 @@
 
                     </div>
 
+                </div>
+
+                <div id="consulta-instituciones-agrupadas" class="consulta-instituciones-agrupadas" hidden>
+                    <div id="consulta-instituciones-lista" aria-live="polite"></div>
+                    <p id="consulta-instituciones-vacio" hidden>No se encontraron instituciones con estos filtros.</p>
                 </div>
 
                 <div id="vista-tarjetas" hidden>
@@ -3484,6 +3518,15 @@
 
             </section>
 
+
+            <section class="seccion seccion-institucion-detalle" id="detalle-institucion" hidden>
+                <div class="listado-encabezado">
+                    <div class="listado-identidad"><div class="listado-icono"><i class="fa-solid fa-landmark" aria-hidden="true"></i></div><span class="listado-linea-dorada"></span><div><h2 id="institucion-detalle-nombre">Detalle de institución</h2><p id="institucion-detalle-subtitulo"></p></div></div>
+                    <button type="button" class="btn btn-secundario" id="institucion-detalle-regresar"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Regresar</button>
+                </div>
+                <article class="panel institucion-detalle-resumen"><div id="institucion-detalle-datos"></div></article>
+                <article class="panel"><div class="panel-header"><h3>Convenios asociados <span id="institucion-detalle-total" aria-live="polite">0</span></h3><button type="button" class="btn btn-primario" id="institucion-agregar-convenio" disabled><i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar convenio</button></div><div id="institucion-detalle-convenios"></div><p id="institucion-detalle-vacio" hidden>No hay convenios asociados.</p></article>
+            </section>
 
             <!-- ==================================
                  DOCUMENTOS
@@ -4339,6 +4382,23 @@
 <div class="registro-campo"><label>Acciones</label><div class="registro-acciones"><button type="button" id="registro-editar-prepa" class="btn btn-secundario" disabled>Editar preparatoria</button><button type="button" id="registro-nueva-prepa" class="btn btn-secundario" disabled>Nueva preparatoria</button></div></div></div>
 <p id="registro-modo-edicion" role="status">La edición estará disponible al actualizar el JavaScript.</p></div></article>
 <form id="form-registro-convenio" onsubmit="return false;">
+<article class="registro-panel" id="registro-vinculacion-institucion" hidden>
+  <div class="registro-panel-titulo"><i class="fa-solid fa-landmark" aria-hidden="true"></i><h3>Institución asociada</h3></div>
+  <div class="registro-panel-contenido">
+    <fieldset class="institucion-modo"><legend>Selecciona cómo registrar el convenio</legend>
+      <label><input type="radio" name="modoInstitucion" value="nueva" checked> Registrar nueva institución</label>
+      <label><input type="radio" name="modoInstitucion" value="existente"> Seleccionar institución existente</label>
+    </fieldset>
+    <div id="registro-institucion-selector" class="registro-campo" hidden>
+      <label for="registro-institucion-existente">Institución registrada</label>
+      <select id="registro-institucion-existente" disabled><option value="">Seleccionar institución</option></select>
+      <div id="registro-institucion-resumen" class="institucion-resumen" aria-live="polite"></div>
+    </div>
+    <input type="hidden" id="registro-institucion-id" name="institucionId" value="">
+    <p class="institucion-ayuda">Cada convenio conserva su categoría, documento, vigencia y formulario específico.</p>
+  </div>
+</article>
+
 <article class="registro-panel"><div class="registro-panel-titulo"><i class="fa-solid fa-folder-tree"></i><h3>Clasificación del convenio</h3></div><div class="registro-panel-contenido"><div class="registro-grid registro-grid-2"><div class="registro-campo"><label for="registro-categoria">Categoría del convenio *</label><select id="registro-categoria" name="categoria" required><option value="">Seleccionar</option><option value="prepas-semillero">Prepas semillero</option>
 <option value="gubernamentales">Gubernamentales</option>
 <option value="empresariales">Empresariales</option>
@@ -5135,7 +5195,7 @@
             <td class="prepa-alumno-programa"></td>
 
             <td class="prepa-alumno-periodo"></td>
- 
+
         </tr>
 
     </template>

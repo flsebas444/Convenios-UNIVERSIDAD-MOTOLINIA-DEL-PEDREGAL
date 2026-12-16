@@ -729,7 +729,7 @@ function configurarNavegacion() {
 
         if (boton.dataset.programa) {
 
-            cambiarSeccion("ubicacion");
+            seleccionarUbicacion("todos");
 
             return;
 
@@ -800,7 +800,7 @@ function configurarNavegacion() {
 
     escuchar("continuar-programa", "click", () => {
 
-        cambiarSeccion("ubicacion");
+        seleccionarUbicacion("todos");
 
     });
 
@@ -889,7 +889,7 @@ function cambiarSeccion(id) {
 
         const nombre = boton.dataset.seccion;
 
-        const activo = nombre === id || (id === "ubicaciones-resultados" && nombre === "ubicaciones-general") ||
+        const activo = nombre === id || (nombre === "catalogos" && id === "detalle-institucion") || (id === "ubicaciones-resultados" && nombre === "ubicaciones-general") ||
 
             (
                 seccionesConvenios.includes(id) &&
@@ -924,6 +924,7 @@ function cambiarSeccion(id) {
 
     actualizarRuta();
     if (id === "ubicaciones-resultados") pintarUbicacionGeneral();
+    if (id === "detalle-institucion") pintarInstitucion();
     if (id === "beneficios-listado") mostrarListadoBeneficios();
 
     if (id === "convenios") {
@@ -1000,6 +1001,7 @@ function actualizarRuta() {
         reportes: "Reportes",
 
         catalogos: "Instituciones",
+        "detalle-institucion": "Instituciones / " + (representanteInstitucion(gruposInstituciones().get(institucionActual)||[])?.institucion || "Detalle"),
 
         documentos: "Documentos",
 
@@ -1072,7 +1074,9 @@ function seleccionarCategoria(categoria) {
 
     categoriaSeleccionada = categoriaClave(categoria);
 
-    ubicacionSeleccionada = "";
+    ubicacionSeleccionada = "todos";
+    asignarValor("filtro-ubicacion-categoria", "todos");
+    asignarValor("buscar-institucion-ubicacion", "");
 
     paginaUbicacion = 1;
 
@@ -1086,7 +1090,7 @@ function seleccionarCategoria(categoria) {
 
     mostrar("categoria-seleccionada", true);
 
-    cambiarSeccion(categoriaSeleccionada === "beneficios" ? "beneficios-tipos" : "ubicacion");
+    cambiarSeccion(categoriaSeleccionada === "beneficios" ? "beneficios-tipos" : "convenios");
 
 }
 
@@ -1103,6 +1107,7 @@ function seleccionarUbicacion(ubicacion) {
     }
 
     ubicacionSeleccionada = ubicacionClave(ubicacion);
+    asignarValor("filtro-ubicacion-categoria", ubicacionSeleccionada);
 
     paginaUbicacion = 1;
 
@@ -1954,7 +1959,7 @@ function mostrarConveniosUbicacion() {
 function generarLogoListado(convenio) {
     const icono = CATEGORIAS[convenio.categoria]?.icono || "fa-building";
     const alternativo = `<i class="fa-solid ${icono} icono-institucion" aria-hidden="true"></i>`;
-    const logo = rutaSegura(convenio.logo);
+    const logo = rutaSegura(convenio.logo || representanteInstitucion(gruposInstituciones().get(identidadInstitucion(convenio)) || [])?.logo);
     if (!logo) return alternativo;
     return `<span class="logo-institucion-listado"><img src="${escapar(logo)}" alt="" loading="lazy" data-logo-listado><span hidden>${alternativo}</span></span>`;
 }
@@ -2007,6 +2012,8 @@ function generarFilaUbicacion(convenio) {
                 </div>
 
             </td>
+
+            <td>${escapar(nombreUbicacion(convenio.ubicacion))}</td>
 
             <td>
 
@@ -2227,6 +2234,12 @@ function actualizarPaginacionUbicacion(totalPaginas) {
 ===================================================== */
 
 function configurarFiltros() {
+    escuchar("filtro-ubicacion-categoria", "change", () => {
+        ubicacionSeleccionada = ubicacionClave(valor("filtro-ubicacion-categoria", "todos"));
+        paginaUbicacion = 1;
+        actualizarRuta();
+        mostrarConveniosUbicacion();
+    });
 
     escuchar(
 
@@ -2507,7 +2520,7 @@ function generarFilaGeneral(convenio) {
                 <div class="institucion-listado">
                     ${generarLogoListado(convenio)}
                     <div class="institucion-identidad-listado">
-                <strong>${escapar(convenio.institucion)}</strong>
+                <strong>${escapar(convenio.institucion)}</strong>${incluirEnReportes(convenio)?`<button type="button" class="btn btn-secundario" data-institucion="${escapar(identidadInstitucion(convenio))}">Ver institución</button>`:""}
 
                 ${convenio.demostracion
 
@@ -2593,7 +2606,7 @@ function aplicarVista(vista) {
 
 function generarTarjeta(convenio) {
 
-    const logo = rutaSegura(convenio.logo);
+    const logo = rutaSegura(convenio.logo || representanteInstitucion(gruposInstituciones().get(identidadInstitucion(convenio)) || [])?.logo);
 
     return `
 
@@ -4327,89 +4340,50 @@ function actualizarIndicadores() {
    DIRECTORIO DE INSTITUCIONES
 ===================================================== */
 
-function mostrarInstituciones() {
-
-    const instituciones = new Map();
-
-    convenios
-
-        .filter(incluirEnReportes)
-
-        .forEach(item => {
-
-            const nombre = normalizar(item.institucion);
-
-            if (!instituciones.has(nombre)) {
-
-                instituciones.set(nombre, item);
-
-            }
-
-        });
-
-    contenidoHTML(
-
-        "instituciones-grid",
-
-        Array.from(instituciones.values())
-
-            .map(item => {
-
-                const logo = rutaSegura(item.logo);
-
-                return `
-
-                    <article class="institucion-card">
-
-                        <div class="institucion-logo">
-
-                            ${logo
-
-                                ? `<img class="imagen-institucion"
-
-                                    src="${escapar(logo)}"
-
-                                    alt="Logo institucional">`
-
-                                : `<span class="logo-alternativo">
-
-                                    <i class="fa-solid fa-building"></i>
-
-                                   </span>`}
-
-                        </div>
-
-                        <h3 class="nombre-institucion">
-
-                            ${escapar(item.institucion)}
-
-                        </h3>
-
-                        <p>${escapar(item.siglas)}</p>
-                        ${item.demostracion ? '<small class="etiqueta-demostracion">Registro de prueba</small>' : ''}
-
-                        <button
-
-                            type="button"
-
-                            class="btn btn-secundario"
-
-                            data-consultar="${escapar(item.id)}">
-
-                            Consultar institución
-
-                        </button>
-
-                    </article>
-
-                `;
-
-            }).join("")
-
-    );
-
+// Identidad compartida; compatibilidad con registros anteriores sin identificador.
+function identidadInstitucion(c) {
+    return c.institucionId || 'INST-' + clave(c.institucion);
 }
-
+let institucionActual = '';
+function gruposInstituciones() {
+    const grupos = new Map();
+    for (const c of convenios.filter(incluirEnReportes)) {
+        const id = identidadInstitucion(c);
+        if (!grupos.has(id)) grupos.set(id, []);
+        grupos.get(id).push(c);
+    }
+    return grupos;
+}
+function representanteInstitucion(items) {
+    return items.find(c => !c.demostracion && c.logo) || items.find(c => c.logo) || items[0];
+}
+function mostrarInstituciones() {
+    contenidoHTML('instituciones-grid', [...gruposInstituciones()].map(([id, items]) => {
+        const c = representanteInstitucion(items), logo = rutaSegura(c.logo);
+        return `<article class="institucion-card"><div class="institucion-logo">${logo ? `<img class="imagen-institucion" src="${escapar(logo)}" alt="Logo institucional">` : '<i class="fa-solid fa-building"></i>'}</div><h3 class="nombre-institucion">${escapar(c.institucion)}</h3><p>${escapar(c.siglas)}</p><p>${items.length} convenio(s) asociado(s)</p>${items.every(x=>x.demostracion)?'<small class="etiqueta-demostracion">Registro de prueba</small>':''}<button type="button" class="btn btn-secundario" data-institucion="${escapar(id)}">Consultar institución</button></article>`;
+    }).join(''));
+    actualizarSelectorInstituciones();
+    if(seccionActual==='detalle-institucion') pintarInstitucion();
+}
+function actualizarSelectorInstituciones() {
+    const select=elemento('registro-institucion-existente'); if(!select)return;
+    const previo=select.value;
+    select.replaceChildren(new Option('Seleccionar institución',''));
+    for(const [id,items] of gruposInstituciones()) select.add(new Option(representanteInstitucion(items).institucion,id));
+    select.value=previo;
+}
+function pintarInstitucion() {
+    const items=gruposInstituciones().get(institucionActual)||[];
+    const c=representanteInstitucion(items);
+    escribir('institucion-detalle-nombre',c?.institucion||'Institución');
+    escribir('institucion-detalle-subtitulo',c?.siglas||'');
+    escribir('institucion-detalle-total',items.length);
+    contenidoHTML('institucion-detalle-datos',c?`${generarLogoListado(c)}<div><strong>${escapar(c.institucion)}</strong><p>${escapar(nombreUbicacion(c.ubicacion))}</p></div>`:'');
+    contenidoHTML('institucion-detalle-convenios',items.map(x=>`<article class="institucion-convenio-card"><div style="flex:1"><h3>${escapar(nombreCategoria(x.categoria))}</h3><p>${escapar(x.titulo)}</p><small>${escapar(formatearFecha(x.fechaInicio))} — ${escapar(fechaVencimiento(x))}</small>${x.demostracion?'<p class="etiqueta-demostracion">Registro de prueba</p>':''}</div>${generarEstado(x)}<button type="button" class="btn btn-secundario" data-consultar="${escapar(x.id)}"><i class="fa-regular fa-eye"></i> Consultar</button></article>`).join(''));
+    mostrar('institucion-detalle-vacio',!items.length);
+    deshabilitar('institucion-agregar-convenio',!items.length);
+}
+function abrirInstitucion(id) { institucionActual=id; cambiarSeccion('detalle-institucion'); }
 
 /* =====================================================
    DOCUMENTOS INSTITUCIONALES
@@ -5592,7 +5566,10 @@ abrirDetallePrepa = function(convenio) {
         campo('editar-prepa').disabled=!select.value; campo('nueva-prepa').disabled=false;
     }
     function cargarEdicion(r) {
-        editando=r; pdfAnterior=r.pdfBlob||null; logoAnterior=r.logoBlob||null;
+        editando=r;
+        campo('institucion-id').value=identidadInstitucion(r);
+        formModo('existente'); actualizarSelectorInstituciones(); campo('institucion-existente').value=identidadInstitucion(r); actualizarModoInstitucion(false);
+        pdfAnterior=r.pdfBlob||null; logoAnterior=r.logoBlob||null;
         const d=r.domicilio||{}, p=r.prepa||{};
         const valores={categoria:r.categoria,alcaldia:r.alcaldia,nombre:r.institucion,siglas:r.siglas,tipo:r.titulo,folio:r.id,descripcion:r.descripcion,'fecha-documento':r.fechaDocumento,'fecha-firma':r.fechaFirma,'fecha-inicio':r.fechaInicio,'fecha-fin':r.fechaFin,calle:d.calle,numero:d.numero,colonia:d.colonia,cp:d.codigoPostal,ciudad:d.ciudad,municipio:['otros','estado-de-mexico'].includes(r.alcaldia)?d.alcaldia:'',observaciones:r.observaciones,'total-alumnos':r.totalInscritos};
         for(const tipo of ['director','orientador']) for(const k of ['nombre','correo','telefono']) valores[tipo+'-'+k]=p[tipo]?.[k];
@@ -5632,6 +5609,23 @@ abrirDetallePrepa = function(convenio) {
         pintarPlaticas(); archivos(); actualizar(); mensaje('');
         campo('guardar').textContent='Guardar cambios'; campo('modo-edicion').textContent='Editando: '+r.institucion;
     }
+    function formModo(modo) { const radio=document.querySelector(`[name="modoInstitucion"][value="${modo}"]`); if(radio) radio.checked=true; }
+    function actualizarModoInstitucion(copiar=false) {
+        const select=campo('institucion-existente'); if(!select)return;
+        const existente=document.querySelector('[name="modoInstitucion"]:checked')?.value==='existente';
+        mostrar('registro-institucion-selector',existente); select.disabled=!existente; select.required=existente;
+        const items=existente?gruposInstituciones().get(select.value):null;
+        const c=items?representanteInstitucion(items):null;
+        campo('institucion-id').value=c?identidadInstitucion(c):'';
+        escribir('registro-institucion-resumen',c?`${c.institucion} · ${items.length} convenio(s) asociado(s)`: '');
+        campo('nombre').readOnly=!!c;
+        if(c && copiar) {
+            campo('nombre').value=c.institucion; campo('siglas').value=c.siglas||'';
+            campo('alcaldia').value=c.ubicacion; const d=c.domicilio||{};
+            for(const [k,v] of Object.entries({calle:d.calle,numero:d.numero,colonia:d.colonia,cp:d.codigoPostal,ciudad:d.ciudad,municipio:['otros','estado-de-mexico'].includes(c.ubicacion)?d.alcaldia:''})) campo(k).value=v||'';
+            actualizar();
+        }
+    }
     function archivos() {
         const pdf=campo('pdf').files[0] || pdfAnterior, logo=campo('logo').files[0] || logoAnterior;
         campo('pdf-info').hidden=!pdf; campo('pdf-nombre').textContent=pdf?.name || '';
@@ -5642,6 +5636,14 @@ abrirDetallePrepa = function(convenio) {
     }
     document.addEventListener('DOMContentLoaded', async () => {
         const form=elemento('form-registro-convenio'); if(!form) return;
+        mostrar('registro-vinculacion-institucion',true);
+        actualizarSelectorInstituciones(); actualizarModoInstitucion();
+        form.querySelectorAll('[name="modoInstitucion"]').forEach(r=>r.addEventListener('change',()=>{actualizarSelectorInstituciones();actualizarModoInstitucion(true);}));
+        campo('institucion-existente').addEventListener('change',()=>actualizarModoInstitucion(true));
+        document.addEventListener('click',e=>{const b=e.target.closest('[data-institucion]');if(b)abrirInstitucion(b.dataset.institucion);});
+        escuchar('institucion-detalle-regresar','click',()=>cambiarSeccion('catalogos'));
+        escuchar('institucion-agregar-convenio','click',()=>{const id=institucionActual;form.reset();cambiarSeccion('registro');setTimeout(()=>{formModo('existente');actualizarSelectorInstituciones();campo('institucion-existente').value=id;actualizarModoInstitucion(true);},0);});
+
         const aviso=document.querySelector('#registro .registro-aviso p');
         if(aviso) aviso.textContent='Usa únicamente datos ficticios. Los registros y archivos se guardan en este navegador; no se publican en GitHub ni se comparten con otros usuarios.';
         form.addEventListener('change',actualizar);
@@ -5661,7 +5663,7 @@ abrirDetallePrepa = function(convenio) {
         for(const tipo of ['pdf','logo']) campo('quitar-'+tipo).onclick=()=>{campo(tipo).value=''; if(tipo==='pdf') pdfAnterior=null; else logoAnterior=null; archivos();};
         campo('agregar-platica').onclick=()=>{if(!v('platica-nombre') || !v('platica-fecha')) {mensaje('Escribe el nombre y fecha de la plática.','error');return;} platicas.push({nombre:v('platica-nombre'),fecha:v('platica-fecha')}); campo('platica-nombre').value='';campo('platica-fecha').value='';pintarPlaticas();mensaje('');};
         const nuevoFolio=()=> 'LOCAL-'+(crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''));
-        form.addEventListener('reset',()=>setTimeout(()=>{editando=null; inicioAutomatico=''; pdfAnterior=null; logoAnterior=null; campo('categoria').disabled=false; campo('guardar').textContent='Registrar convenio'; campo('modo-edicion').textContent='Nuevo registro local'; platicas=[];cargarIntRegistro({});pintarPlaticas();archivos();actualizar();campo('folio').value=nuevoFolio();mensaje('');},0));
+        form.addEventListener('reset',()=>setTimeout(()=>{editando=null; actualizarModoInstitucion(); inicioAutomatico=''; pdfAnterior=null; logoAnterior=null; campo('categoria').disabled=false; campo('guardar').textContent='Registrar convenio'; campo('modo-edicion').textContent='Nuevo registro local'; platicas=[];cargarIntRegistro({});pintarPlaticas();archivos();actualizar();campo('folio').value=nuevoFolio();mensaje('');},0));
         try { await asegurarDB(); await actualizarSelector(); } catch(e) { console.error(e); mensaje('No se pudo habilitar el almacenamiento local.','error');return; }
         try { actualizar(); campo('folio').value=nuevoFolio(); campo('modo-edicion').textContent='Nuevo registro local'; campo('guardar').disabled=false; }
         catch(e) { console.error('Error al preparar el formulario:',e); mensaje('No se pudo preparar el formulario. Revisa la consola.','error'); campo('guardar').disabled=true; }
@@ -5710,6 +5712,10 @@ abrirDetallePrepa = function(convenio) {
                 registro.intercambio={tipo:v('int-tipo'),ambito:v('int-ambito'),pais:v('int-pais'),responsable:contactoInt('responsable'),seguimiento:contactoInt('seguimiento'),areas:[...form.querySelectorAll('[name="int-area"]:checked')].map(el=>el.value),actividades:actividadesInt.map(a=>({...a}))};
                 registro.domicilio.pais=registro.intercambio.pais;
             }
+            const asociado=gruposInstituciones().get(v('institucion-id'));
+            if(document.querySelector('[name="modoInstitucion"]:checked')?.value==='existente' && !asociado){mensaje('Selecciona una institución existente.','error');return;}
+            registro.institucionId=asociado?v('institucion-id'):(editando?.institucionId||'INST-'+clave(registro.institucion));
+            if(asociado){const c=representanteInstitucion(asociado);registro.institucion=c.institucion;registro.siglas=c.siglas||'';if(!logo){const origen=asociado.find(x=>x.logo);if(origen?.registroLocal){const original=(await leer()).find(x=>x.id===origen.id);registro.logoBlob=original?.logoBlob||null;registro.logo=original?.logo||'';}else registro.logo=origen?.logo||'';}}
             guardando=true; campo('guardar').disabled=true; campo('editar-prepa').disabled=true; campo('nueva-prepa').disabled=true;
             try {await guardar(registro); incorporar(registro); refrescar(); await actualizarSelector(); form.reset(); setTimeout(()=>{mensaje('Convenio guardado localmente: '+registro.institucion,'exito'); const b=document.createElement('button'); b.type='button'; b.className='btn btn-secundario'; b.textContent='Ver convenio'; b.onclick=()=>abrirDetalle(registro.id); campo('mensaje').append(document.createTextNode(' '),b);},0);}
             catch(err){mensaje('No se pudo completar el registro. Revisa el almacenamiento del navegador.','error');console.error(err);}
@@ -6012,3 +6018,50 @@ document.addEventListener('DOMContentLoaded',()=>{
  elemento('ump-bot-form').addEventListener('submit',e=>{e.preventDefault();responder(input.value);});
  panel.addEventListener('keydown',e=>{if(e.key==='Escape')abrirBot(false);});
 });
+/* HISTORIAL DE NAVEGACIÓN DEL PORTAL — History API */
+(() => {
+    const original = cambiarSeccion;
+    let actual = null, restaurando = false;
+    const campos = ['buscar-convenio','filtro-categoria','filtro-estado','filtro-ubicacion','buscar-institucion-ubicacion','filtro-ubicacion-categoria','ubicaciones-resultados-buscar','beneficios-buscar','beneficios-ubicacion','buscar-documento'];
+    const capturar = () => ({umpHistorial:1, seccion:seccionActual,
+        categoria:categoriaSeleccionada, ubicacion:ubicacionSeleccionada,
+        general:ubicacionGeneral, beneficio:tipoBeneficioActual,
+        institucion:institucionActual, convenio:convenioSeleccionado?.id || '',
+        anterior:seccionAnterior, pagina:paginaActual, paginaUbicacion,
+        vista:vistaActual, filtros:Object.fromEntries(campos.filter(id=>elemento(id)).map(id=>[id,valor(id)]))});
+    const ruta = s => JSON.stringify([s.seccion,s.seccion==='convenios'?s.categoria:'',s.seccion==='convenios'?s.ubicacion:'',s.seccion==='ubicaciones-resultados'?s.general:'',s.seccion==='beneficios-listado'?s.beneficio:'',s.seccion==='detalle-institucion'?s.institucion:'',s.seccion.startsWith('detalle-')&&s.seccion!=='detalle-institucion'?s.convenio:'']);
+    function guardar(nuevo, agregar) {
+        try { history[agregar?'pushState':'replaceState'](nuevo,''); actual=nuevo; }
+        catch(e){ console.warn('Historial UMP:',e); }
+    }
+    cambiarSeccion = function(id) {
+        original(id);
+        if(restaurando)return;
+        const nuevo=capturar();
+        guardar(nuevo,!!actual && ruta(actual)!==ruta(nuevo));
+    };
+    function actualizar(){if(!restaurando&&actual&&actual.seccion===seccionActual)guardar(capturar(),false);}
+    document.addEventListener('input',e=>{if(campos.includes(e.target.id))queueMicrotask(actualizar);});
+    document.addEventListener('change',e=>{if(campos.includes(e.target.id))queueMicrotask(actualizar);});
+    document.addEventListener('click',()=>queueMicrotask(actualizar));
+    window.addEventListener('popstate',e=>{
+        const s=e.state;
+        if(!s||s.umpHistorial!==1||!elemento(s.seccion))return;
+        restaurando=true;
+        try {
+            categoriaSeleccionada=s.categoria; ubicacionSeleccionada=s.ubicacion;
+            ubicacionGeneral=s.general; tipoBeneficioActual=s.beneficio;
+            institucionActual=s.institucion; paginaActual=s.pagina; paginaUbicacion=s.paginaUbicacion;
+            for(const [id,v] of Object.entries(s.filtros||{}))asignarValor(id,v);
+            vistaActual=s.vista==='tarjetas'?'tarjetas':'tabla';
+            mostrar('vista-tarjetas',vistaActual==='tarjetas'); mostrar('vista-tabla',vistaActual==='tabla');
+            $$('.btn-vista').forEach(b=>b.classList.toggle('activo',b.dataset.vista===vistaActual));
+            if(s.seccion.startsWith('detalle-')&&s.seccion!=='detalle-institucion'){
+                const c=convenios.find(x=>String(x.id)===String(s.convenio));
+                if(c){abrirDetalle(c.id);seccionAnterior=s.anterior;}
+                else {convenioSeleccionado=null;original('consulta');}
+            }else{convenioSeleccionado=null;seccionAnterior=s.anterior;original(s.seccion);}
+            actualizarRuta();
+        } finally {restaurando=false;actual=capturar();}
+    });
+})();
