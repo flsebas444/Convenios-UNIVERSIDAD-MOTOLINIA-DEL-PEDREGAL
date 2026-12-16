@@ -4304,6 +4304,11 @@
 <div class="registro-encabezado"><div class="registro-identidad"><div class="registro-icono-principal"><i class="fa-solid fa-file-circle-plus"></i></div><span class="registro-linea-dorada"></span><div><h2>Registro de convenios</h2><p>Alta de instituciones y seguimiento de convenios</p></div></div><button type="button" class="btn btn-secundario" data-ir="dashboard">Regresar</button></div>
 <div class="registro-aviso"><i class="fa-solid fa-circle-info"></i><div><strong>Modo demostración</strong><p>Utiliza únicamente información ficticia. El guardado y la carga de archivos requieren la actualización del JavaScript.</p></div></div>
 
+<aside class="motolinia-registro-invitacion" aria-labelledby="motolinia-registro-titulo">
+    <i class="fa-solid fa-robot" aria-hidden="true"></i>
+    <div><h3 id="motolinia-registro-titulo">¿Necesitas ayuda con tu registro?</h3><p>MOTOLINÍA AI te acompaña durante la captura. Revisa los datos antes de guardar.</p></div>
+    <button type="button" id="registro-iniciar-asistente" class="btn btn-secundario" disabled><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Iniciar registro asistido</button>
+</aside>
 <form id="form-registro-convenio" onsubmit="return false;">
 <article class="registro-panel" id="registro-vinculacion-institucion">
   <div class="registro-panel-titulo"><i class="fa-solid fa-landmark" aria-hidden="true"></i><h3>Institución asociada</h3></div>
@@ -5135,9 +5140,48 @@
             <svg class="motolinia-robot" viewBox="0 0 120 120" aria-hidden="true" width="48" height="48"><circle class="motolinia-orbita" cx="60" cy="60" r="55" fill="none" stroke="#d8b343" stroke-dasharray="3 7"/><g class="motolinia-robot-cuerpo"><path d="M60 32V18" stroke="#e9ca70" stroke-width="4"/><circle cx="60" cy="17" r="5" fill="#e9ca70"/><rect x="25" y="32" width="70" height="57" rx="17" fill="#e6c467"/><rect x="33" y="40" width="54" height="41" rx="11" fill="#0c2b60"/><g class="motolinia-ojos" fill="#ffe49a"><circle cx="47" cy="54" r="5"/><circle cx="73" cy="54" r="5"/></g><path class="motolinia-boca" d="M49 67Q60 77 71 67" fill="none" stroke="#e6c467" stroke-width="3" stroke-linecap="round"/><rect x="17" y="49" width="6" height="23" rx="3" fill="#e6c467"/><rect x="97" y="49" width="6" height="23" rx="3" fill="#e6c467"/></g></svg>
             <div class="motolinia-identidad"><h2 id="ump-bot-titulo">MOTOLINÍA AI</h2><small><span class="motolinia-estado-luz" aria-hidden="true"></span> Asistente de vinculación</small></div>
             <button type="button" id="ump-bot-voz" aria-label="Activar respuestas por voz" aria-pressed="false" title="Activar voz" disabled><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
+            <button type="button" id="ump-bot-expandir" aria-label="Expandir asistente" aria-pressed="false" title="Expandir" disabled><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
             <button type="button" id="ump-bot-reiniciar" aria-label="Reiniciar conversación" title="Reiniciar conversación" disabled><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
             <button type="button" id="ump-bot-cerrar" aria-label="Minimizar asistente"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
         </header>
+        <nav class="motolinia-modos" aria-label="Modos del asistente">
+            <button type="button" id="ump-bot-modo-consulta" aria-pressed="true" disabled><i class="fa-solid fa-comments" aria-hidden="true"></i> Consulta</button>
+            <button type="button" id="ump-bot-modo-gestion" aria-pressed="false" disabled><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Gestión</button>
+        </nav>
+        <p id="ump-bot-contexto" class="motolinia-contexto" hidden></p>
+        <section id="ump-bot-gestion" class="motolinia-gestion" aria-label="Registro asistido" hidden>
+            <h3>Registro asistido</h3>
+            <small>Modo de demostración. Utiliza únicamente datos ficticios.</small>
+            <div id="ump-bot-gestion-opciones">
+                <button type="button" id="ump-bot-registro-conversacion" disabled>Registro por conversación</button>
+                <button type="button" id="ump-bot-registro-documento" disabled>Registro desde PDF</button>
+                <button type="button" id="ump-bot-registro-manual" disabled>Guía de registro manual</button>
+                <button type="button" id="ump-bot-borrador" disabled>Continuar borrador</button>
+            </div>
+            <div id="ump-bot-progreso-panel" hidden>
+                <label for="ump-bot-progreso">Avance de captura <span id="ump-bot-progreso-texto">0%</span></label>
+                <progress id="ump-bot-progreso" value="0" max="100"></progress>
+                <p id="ump-bot-paso" role="status"></p>
+                <div id="ump-bot-controles-paso"></div>
+                <button type="button" id="ump-bot-paso-anterior" disabled>Anterior</button>
+                <button type="button" id="ump-bot-omitir" disabled>Omitir campo opcional</button>
+                <button type="button" id="ump-bot-guardar-borrador" disabled>Guardar borrador</button>
+                <button type="button" id="ump-bot-cancelar-registro" disabled>Cancelar asistencia</button>
+            </div>
+            <div id="ump-bot-pdf-panel" hidden>
+                <label for="ump-bot-pdf">Documento PDF digital</label>
+                <input type="file" id="ump-bot-pdf" accept="application/pdf,.pdf" disabled>
+                <button type="button" id="ump-bot-extraer-pdf" disabled>Extraer información</button>
+                <p id="ump-bot-pdf-estado" role="status"></p>
+                <div id="ump-bot-pdf-resultados"></div>
+            </div>
+            <div id="ump-bot-revision" hidden>
+                <h4>Revisa los datos antes de guardar</h4>
+                <div id="ump-bot-resumen-registro"></div>
+                <div id="ump-bot-validacion" role="status"></div>
+                <button type="button" id="ump-bot-revisar-formulario" disabled>Revisar formulario</button>
+            </div>
+        </section>
         <div class="ump-bot-mensajes" id="ump-bot-mensajes" role="log" aria-live="polite" aria-relevant="additions text">
             <p class="ump-bot-respuesta">¡Hola! Soy tu asistente de vinculación. Puedo ayudarte a encontrar convenios, instituciones y beneficios. ¿Qué deseas consultar?</p>
         </div>
@@ -5150,53 +5194,12 @@
             <button type="button" data-bot-pregunta="Consultar beneficios"><i class="fa-solid fa-gift" aria-hidden="true"></i> Beneficios</button>
             <button type="button" data-bot-pregunta="Contacto institucional"><i class="fa-solid fa-headset" aria-hidden="true"></i> Contacto institucional</button>
         </div>
-        <!-- Indicador de voz: niveles reales controlados por JavaScript -->
-        <section id="ump-bot-audio" class="motolinia-audio" aria-label="Dictado por voz" hidden>
-            <p id="ump-bot-audio-estado" class="motolinia-audio-estado" role="status">Preparando micrófono…</p>
-            <div class="motolinia-audio-onda" id="ump-bot-audio-onda" aria-hidden="true">
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-                <span class="motolinia-audio-barra"></span>
-            </div>
-            <p id="ump-bot-audio-transcripcion" class="motolinia-audio-transcripcion"></p>
-            <small>Tu pregunta se enviará automáticamente al terminar de hablar.</small>
-            <button type="button" id="ump-bot-audio-finalizar" class="motolinia-audio-finalizar" aria-label="Finalizar dictado y enviar pregunta"><i class="fa-solid fa-stop" aria-hidden="true"></i> Finalizar</button>
-        </section>
-        <form id="ump-bot-form">
-            <button type="button" id="ump-bot-microfono" aria-label="Dictar pregunta" aria-pressed="false" title="Dictar pregunta" disabled><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
+<form id="ump-bot-form">
             <input id="ump-bot-pregunta" type="text" maxlength="300" aria-label="Pregunta al asistente" placeholder="Escribe tu pregunta..." autocomplete="off" required>
             <button type="submit" aria-label="Enviar pregunta"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
         </form>
         <p id="ump-bot-estado" class="motolinia-estado" role="status" hidden></p>
-        <small class="ump-bot-pie">Asistente automatizado · No compartas datos personales.<br><em>Ardens et Lucens</em></small>
+        <small class="ump-bot-pie">Asistente automatizado · Gestión en modo de demostración. No compartas datos personales.<br><em>Ardens et Lucens</em></small>
     </section>
     <button type="button" id="ump-bot-toggle" aria-label="Abrir asistente virtual" aria-expanded="false" aria-controls="ump-bot-panel"><svg class="motolinia-robot" viewBox="0 0 120 120" aria-hidden="true" width="48" height="48"><circle class="motolinia-orbita" cx="60" cy="60" r="55" fill="none" stroke="#d8b343" stroke-dasharray="3 7"/><g class="motolinia-robot-cuerpo"><path d="M60 32V18" stroke="#e9ca70" stroke-width="4"/><circle cx="60" cy="17" r="5" fill="#e9ca70"/><rect x="25" y="32" width="70" height="57" rx="17" fill="#e6c467"/><rect x="33" y="40" width="54" height="41" rx="11" fill="#0c2b60"/><g class="motolinia-ojos" fill="#ffe49a"><circle cx="47" cy="54" r="5"/><circle cx="73" cy="54" r="5"/></g><path class="motolinia-boca" d="M49 67Q60 77 71 67" fill="none" stroke="#e6c467" stroke-width="3" stroke-linecap="round"/><rect x="17" y="49" width="6" height="23" rx="3" fill="#e6c467"/><rect x="97" y="49" width="6" height="23" rx="3" fill="#e6c467"/></g></svg></button>
 </div>
