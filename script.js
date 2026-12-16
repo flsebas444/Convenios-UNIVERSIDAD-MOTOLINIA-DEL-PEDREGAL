@@ -969,6 +969,7 @@ function cambiarSeccion(id) {
     }
 
 
+    historialDespuesDeNavegar();
     window.scrollTo({
 
         top: 0,
@@ -5855,12 +5856,16 @@ const ACAD_ACT=["clase-espejo","sinodales","congreso","otra"];
  const acad=[['Tipo de institución',c=>c.academico?.tipo],['Ámbito académico',c=>c.academico?.ambito],...ACAD_ACT.flatMap(k=>[['Actividad '+k,c=>c.academico?.actividades?.[k]?.realizada],['Fecha '+k,c=>fecha(c.academico?.actividades?.[k]?.fecha)],['Comentarios '+k,c=>c.academico?.actividades?.[k]?.comentarios]]),['Otra actividad',c=>c.academico?.otraNombre]];
  const emp=[['Razón social',c=>c.empresarial?.razonSocial],['Nombre comercial',c=>c.empresarial?.nombreComercial],['Tipo de empresa',c=>c.empresarial?.tipo],['Giro empresarial',c=>c.empresarial?.ambito],...EMP_ACT.flatMap(k=>[['Actividad '+k,c=>c.empresarial?.actividades?.[k]?.realizada],['Fecha '+k,c=>fecha(c.empresarial?.actividades?.[k]?.fecha)],['Comentarios '+k,c=>c.empresarial?.actividades?.[k]?.comentarios]]),['Otra actividad',c=>c.empresarial?.otraNombre],...GUB_NIV.map(k=>['Inscritos '+k,c=>c.empresarial?.inscritos?.[k]]),['Total inscritos',c=>{const a=GUB_NIV.map(k=>c.empresarial?.inscritos?.[k]);return a.every(x=>x==null)?null:a.reduce((s,x)=>s+(Number(x)||0),0);}],['Otros convenios',c=>({si:'Sí',no:'No'}[c.empresarial?.otros]||'')],['Convenios adicionales',c=>c.empresarial?.adicionales?.map(nombreCategoria)]];
  function seleccion(){const cat=el('categoria').value,ubi=el('alcaldia').value,est=el('estado').value,orden=el('orden').value;return convenios.filter(c=>(incluirEnReportes(c)||el('demo').checked)&&(cat==='todos'||c.categoria===cat)&&(ubi==='todos'||c.ubicacion===ubi)&&(est==='todos'||obtenerEstado(c)===est)).sort((a,b)=>{const n=a.institucion.localeCompare(b.institucion,'es');if(orden==='nombre')return n;if(orden==='categoria')return nombreCategoria(a.categoria).localeCompare(nombreCategoria(b.categoria),'es')||n;const x=dias(a),y=dias(b);return x==null?(y==null?n:1):y==null?-1:(orden==='vencimiento-desc'?y-x:x-y)||n;});}
- let ocupado=false;
- function actualizar(){if(!el('resultado'))return;const n=seleccion().length;for(const t of tipos)elemento('exportar-'+t).disabled=ocupado||!datosCargados||!n||!window.ExcelJS; if(!ocupado)el('resultado').textContent=!window.ExcelJS?'No se cargó ExcelJS. Revisa tu conexión y recarga la página.':!datosCargados?'Esperando la carga de convenios…':`${n} convenios disponibles para exportar.`;}
+ let ocupado=false, tipoSeleccionado='general';
+ const nombres={general:'Reporte general',completo:'Base de datos completa',vencimientos:'Reporte de vencimientos'};
+ function seleccionarTipo(tipo){if(!tipos.includes(tipo)||ocupado)return;tipoSeleccionado=tipo;document.querySelectorAll('#reportes [data-reporte-tipo]').forEach(b=>{const activo=b.dataset.reporteTipo===tipo;b.classList.toggle('seleccionado',activo);b.setAttribute('aria-pressed',String(activo));});escribir('reportes-tipo-seleccionado',nombres[tipo]);}
+ function controles(){const desactivado=ocupado||!datosCargados||!seleccion().length||!window.ExcelJS;for(const t of tipos)deshabilitar('exportar-'+t,desactivado);deshabilitar('reportes-generar',desactivado);mostrar('reportes-progreso',ocupado);document.querySelectorAll('#reportes [data-reporte-tipo], #form-exportacion select, #form-exportacion input').forEach(b=>b.disabled=ocupado);}
+
+ function actualizar(){if(!el('resultado'))return;const n=seleccion().length;controles(); if(!ocupado)el('resultado').textContent=!window.ExcelJS?'No se cargó ExcelJS. Revisa tu conexión y recarga la página.':!datosCargados?'Esperando la carga de convenios…':`${n} convenios disponibles para exportar.`;}
  function hoja(lib,nombre,cols,items){const h=lib.addWorksheet(nombre,{views:[{state:'frozen',ySplit:1}]});h.columns=cols.map(([header])=>({header,width:Math.min(44,Math.max(18,header.length+3))}));const head=h.getRow(1);head.height=30;head.eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0C2B60'}};c.font={bold:true,color:{argb:'FFFFFFFF'}};c.alignment={vertical:'middle',wrapText:true};});for(const item of items){const r=h.addRow(cols.map(([,fn])=>{const v=fn(item);return v instanceof Date||typeof v==='number'?v:texto(v).slice(0,32767);}));r.eachCell((c,i)=>{c.alignment={vertical:'top',wrapText:true};if(c.value instanceof Date)c.numFmt='dd/mm/yyyy';if(cols[i-1][0]==='Estatus'){const color={vigente:'FFE2F3E7','por-vencer':'FFFFE9AE',vencido:'FFFADADA',pendiente:'FFE5EAF5',indefinido:'FFE7E7E7'}[obtenerEstado(item)]||'FFF2F2F2';c.fill={type:'pattern',pattern:'solid',fgColor:{argb:color}};c.font={bold:true};}});}h.autoFilter={from:{row:1,column:1},to:{row:Math.max(1,h.rowCount),column:cols.length}};return h;}
- async function descargar(tipo){if(ocupado)return;const items=seleccion();if(!items.length||!window.ExcelJS)return;ocupado=true;actualizar();el('resultado').textContent='Generando archivo Excel…';try{const lib=new window.ExcelJS.Workbook();lib.creator='Universidad Motolinía del Pedregal';const general=[...base,...contactos,['Observaciones',c=>c.observaciones]];if(tipo==='vencimientos'){hoja(lib,'Vencimientos',[...base,...contactos,['Renovación',c=>c.renovacion],['Observaciones',c=>c.observaciones]],items);}else{hoja(lib,'General',general,items);if(tipo==='completo'){for(const k of Object.keys(CATEGORIAS)){const subset=items.filter(c=>c.categoria===k);if(!subset.length)continue;hoja(lib,nombreCategoria(k).slice(0,31),[...base,...contactos,...extra,...(k==='prepas-semillero'?prepa:k==='gubernamentales'?gub:k==='empresariales'?emp:k==='academico'?acad:k==='intercambio'?intercambio:[])],subset);}}}const buffer=await lib.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download=`UMP-convenios-${tipo}-${sumarDias(fechaHoy(),0)}.xlsx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('resultado').textContent=`Archivo generado: ${items.length} convenios.`;}catch(e){console.error(e);el('resultado').textContent='No se pudo generar el Excel. Revisa la consola del navegador.';}finally{ocupado=false;for(const t of tipos)elemento('exportar-'+t).disabled=!seleccion().length||!window.ExcelJS;}}
+ async function descargar(tipo){if(ocupado||!datosCargados||!tipos.includes(tipo))return;const items=seleccion();if(!items.length||!window.ExcelJS)return;seleccionarTipo(tipo);ocupado=true;actualizar();el('resultado').textContent='Generando archivo Excel…';try{await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const lib=new window.ExcelJS.Workbook();lib.creator='Universidad Motolinía del Pedregal';const general=[...base,...contactos,['Observaciones',c=>c.observaciones]];if(tipo==='vencimientos'){hoja(lib,'Vencimientos',[...base,...contactos,['Renovación',c=>c.renovacion],['Observaciones',c=>c.observaciones]],items);}else{hoja(lib,'General',general,items);if(tipo==='completo'){for(const k of Object.keys(CATEGORIAS)){const subset=items.filter(c=>c.categoria===k);if(!subset.length)continue;hoja(lib,nombreCategoria(k).slice(0,31),[...base,...contactos,...extra,...(k==='prepas-semillero'?prepa:k==='gubernamentales'?gub:k==='empresariales'?emp:k==='academico'?acad:k==='intercambio'?intercambio:[])],subset);}}}const buffer=await lib.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download=`UMP-convenios-${tipo}-${sumarDias(fechaHoy(),0)}.xlsx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('resultado').textContent=`Archivo generado: ${items.length} convenios.`;}catch(e){console.error(e);el('resultado').textContent='No se pudo generar el Excel. Revisa la consola del navegador.';}finally{ocupado=false;controles();}}
  const anterior=actualizarIndicadores;actualizarIndicadores=function(){anterior();actualizar();};
- document.addEventListener('DOMContentLoaded',()=>{const form=elemento('form-exportacion');if(!form)return;form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('change',actualizar);for(const t of tipos)elemento('exportar-'+t).addEventListener('click',()=>descargar(t));actualizar();});
+ document.addEventListener('DOMContentLoaded',()=>{const form=elemento('form-exportacion');if(!form)return;form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('change',actualizar);for(const t of tipos)elemento('exportar-'+t).addEventListener('click',()=>descargar(t));document.querySelectorAll('#reportes [data-reporte-tipo]').forEach(b=>b.addEventListener('click',()=>seleccionarTipo(b.dataset.reporteTipo)));escuchar('reportes-generar','click',()=>descargar(tipoSeleccionado));seleccionarTipo('general');actualizar();});
 })();
 
 /* Beneficios a la comunidad UMP */
@@ -6018,9 +6023,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  elemento('ump-bot-form').addEventListener('submit',e=>{e.preventDefault();responder(input.value);});
  panel.addEventListener('keydown',e=>{if(e.key==='Escape')abrirBot(false);});
 });
-/* HISTORIAL DE NAVEGACIÓN DEL PORTAL — History API */
+/* HISTORIAL GLOBAL DE NAVEGACIÓN DEL PORTAL — History API */
+let historialDespuesDeNavegar = () => {};
 (() => {
-    const original = cambiarSeccion;
     let actual = null, restaurando = false;
     const campos = ['buscar-convenio','filtro-categoria','filtro-estado','filtro-ubicacion','buscar-institucion-ubicacion','filtro-ubicacion-categoria','ubicaciones-resultados-buscar','beneficios-buscar','beneficios-ubicacion','buscar-documento'];
     const capturar = () => ({umpHistorial:1, seccion:seccionActual,
@@ -6031,14 +6036,15 @@ document.addEventListener('DOMContentLoaded',()=>{
         vista:vistaActual, filtros:Object.fromEntries(campos.filter(id=>elemento(id)).map(id=>[id,valor(id)]))});
     const ruta = s => JSON.stringify([s.seccion,s.seccion==='convenios'?s.categoria:'',s.seccion==='convenios'?s.ubicacion:'',s.seccion==='ubicaciones-resultados'?s.general:'',s.seccion==='beneficios-listado'?s.beneficio:'',s.seccion==='detalle-institucion'?s.institucion:'',s.seccion.startsWith('detalle-')&&s.seccion!=='detalle-institucion'?s.convenio:'']);
     function guardar(nuevo, agregar) {
-        try { history[agregar?'pushState':'replaceState'](nuevo,''); actual=nuevo; }
+        try { const url = new URL(location.href);
+            url.hash = nuevo.seccion === 'inicio' ? '' : nuevo.seccion + (nuevo.seccion === 'convenios' ? '/' + encodeURIComponent(nuevo.categoria) : nuevo.seccion === 'ubicaciones-resultados' ? '/' + encodeURIComponent(nuevo.general) : nuevo.seccion === 'beneficios-listado' ? '/' + encodeURIComponent(nuevo.beneficio) : '');
+            history[agregar?'pushState':'replaceState'](nuevo,'',url); actual=nuevo; }
         catch(e){ console.warn('Historial UMP:',e); }
     }
-    cambiarSeccion = function(id) {
-        original(id);
-        if(restaurando)return;
-        const nuevo=capturar();
-        guardar(nuevo,!!actual && ruta(actual)!==ruta(nuevo));
+    historialDespuesDeNavegar = function() {
+        if (restaurando) return;
+        const nuevo = capturar();
+        guardar(nuevo, !!actual && ruta(actual) !== ruta(nuevo));
     };
     function actualizar(){if(!restaurando&&actual&&actual.seccion===seccionActual)guardar(capturar(),false);}
     document.addEventListener('input',e=>{if(campos.includes(e.target.id))queueMicrotask(actualizar);});
@@ -6059,9 +6065,24 @@ document.addEventListener('DOMContentLoaded',()=>{
             if(s.seccion.startsWith('detalle-')&&s.seccion!=='detalle-institucion'){
                 const c=convenios.find(x=>String(x.id)===String(s.convenio));
                 if(c){abrirDetalle(c.id);seccionAnterior=s.anterior;}
-                else {convenioSeleccionado=null;original('consulta');}
-            }else{convenioSeleccionado=null;seccionAnterior=s.anterior;original(s.seccion);}
+                else {convenioSeleccionado=null;cambiarSeccion('consulta');}
+            }else{convenioSeleccionado=null;seccionAnterior=s.anterior;cambiarSeccion(s.seccion);}
             actualizarRuta();
         } finally {restaurando=false;actual=capturar();}
     });
+})();
+/* Animación de indicadores del Centro de Reportes: cifras reales, sin datos simulados. */
+(() => {
+ const ids=['total-convenios','total-vigentes','total-por-vencer','total-vencidos','total-pendientes','total-sin-vigencia'];
+ let frame=0;
+ const original=cambiarSeccion;
+ cambiarSeccion=function(id){
+   original(id);
+   cancelAnimationFrame(frame);
+   if(seccionActual!=='reportes'||!datosCargados||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const cifras=ids.map(id=>({el:elemento(id),n:Number(elemento(id)?.textContent)||0})).filter(x=>x.el);
+   const inicio=performance.now();
+   function animar(ahora){if(seccionActual!=='reportes')return;const p=Math.min(1,(ahora-inicio)/650);for(const {el,n} of cifras)el.textContent=String(Math.round(n*(1-Math.pow(1-p,3))));if(p<1)frame=requestAnimationFrame(animar);}
+   frame=requestAnimationFrame(animar);
+ };
 })();
