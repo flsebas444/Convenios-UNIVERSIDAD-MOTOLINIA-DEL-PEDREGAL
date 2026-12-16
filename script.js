@@ -6074,8 +6074,50 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(reset){reset.disabled=false;reset.onclick=()=>{++tarea;ocupado=false;detenerVoz();if(escuchando)reconocimiento?.abort();contexto=[];filtro={};modo='';log.replaceChildren();input.value='';aviso('');estado('disponible');mensaje(saludo);};}
  if(voz&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){voz.disabled=false;voz.onclick=()=>{hablar=!hablar;voz.setAttribute('aria-pressed',String(hablar));voz.setAttribute('aria-label',hablar?'Desactivar voz':'Activar voz');voz.querySelector('i').className='fa-solid '+(hablar?'fa-volume-high':'fa-volume-xmark');if(!hablar){detenerVoz();if(!ocupado&&!escuchando)estado('disponible');}aviso(hablar?'Respuestas por voz activadas.':'Respuestas por voz desactivadas.');};}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(mic&&SR){mic.disabled=false;mic.onclick=()=>{if(ocupado)return;if(escuchando){reconocimiento.stop();return;}detenerVoz();reconocimiento=new SR();reconocimiento.lang='es-MX';reconocimiento.interimResults=false;reconocimiento.onstart=()=>{escuchando=true;mic.setAttribute('aria-pressed','true');estado('escuchando');aviso('Escuchando…');};reconocimiento.onresult=e=>{input.value=e.results[0][0].transcript;aviso('Revisa tu pregunta y pulsa Enviar.');};reconocimiento.onerror=()=>aviso('No se pudo usar el micrófono. Revisa los permisos o escribe tu pregunta.');reconocimiento.onend=()=>{escuchando=false;mic.setAttribute('aria-pressed','false');if(!ocupado)estado('disponible');};try{reconocimiento.start();}catch(e){aviso('No se pudo iniciar el micrófono.');}};}
- else if(mic)mic.title='Dictado no compatible con este navegador';
+ if(mic&&SR){
+   mic.disabled=false;
+   mic.onclick=()=>{
+     if(ocupado)return;
+     if(escuchando){try{reconocimiento.stop();}catch(e){reconocimiento.abort();}return;}
+     detenerVoz();
+     const r=new SR(); reconocimiento=r;
+     r.lang='es-MX'; r.continuous=false; r.interimResults=true; r.maxAlternatives=1;
+     let final='', parcial='', fallo=false, cancelado=false, timer;
+     const vigente=()=>reconocimiento===r;
+     const limpiar=()=>{clearTimeout(timer);escuchando=false;mic.setAttribute('aria-pressed','false');if(!ocupado)estado('disponible');};
+     escuchando=true; mic.setAttribute('aria-pressed','true'); estado('escuchando'); aviso('Conectando con el reconocimiento de voz…');
+     r.onstart=()=>{if(vigente())aviso('Escuchando… Habla ahora.');};
+     r.onaudiostart=()=>{if(vigente())aviso('Micrófono conectado. Habla ahora.');};
+     r.onspeechstart=()=>{if(vigente())aviso('Voz detectada. Transcribiendo…');};
+     r.onresult=e=>{
+       if(!vigente()||fallo)return;
+       final='';parcial='';
+       for(let i=0;i<e.results.length;i++){
+         const t=e.results[i][0].transcript;
+         if(e.results[i].isFinal)final+=t+' ';else parcial+=t+' ';
+       }
+       input.value=(final+parcial).trim(); aviso('Transcribiendo: '+input.value);
+     };
+     r.onerror=e=>{
+       if(!vigente())return;
+       fallo=true;cancelado=e.error==='aborted';
+       const errores={'not-allowed':'Permiso de micrófono denegado para esta página.','service-not-allowed':'El navegador bloqueó el servicio de reconocimiento.','audio-capture':'No se pudo acceder al micrófono.','no-speech':'No se detectó voz. Acerca el micrófono e intenta otra vez.','network':'Error de conexión con el servicio de voz. Revisa Internet.','language-not-supported':'El servicio no admite español de México.','aborted':'Dictado cancelado.'};
+       limpiar();aviso(errores[e.error]||'Error de reconocimiento: '+e.error);console.warn('MOTOLINÍA AI voz:',e.error);
+     };
+     r.onend=()=>{
+       if(!vigente())return;
+       limpiar();reconocimiento=null;
+       if(fallo||cancelado||panel.hidden)return;
+       if(final.trim()){aviso('Pregunta reconocida.');responder(final.trim());}
+       else if(parcial.trim()){aviso('Revisa la transcripción y pulsa Enviar.');}
+       else aviso('No se recibió una transcripción. Intenta nuevamente o escribe tu pregunta.');
+     };
+     timer=setTimeout(()=>{if(!vigente()||!escuchando)return;fallo=true;limpiar();reconocimiento=null;try{r.abort();}catch(e){}aviso('El servicio de voz no respondió a tiempo. Intenta nuevamente.');},20000);
+     try{r.start();}catch(e){fallo=true;limpiar();reconocimiento=null;aviso('No se pudo iniciar el reconocimiento: '+e.name);}
+   };
+ }
+ else if(mic){mic.disabled=false;mic.onclick=()=>aviso('Este navegador no admite reconocimiento de voz. Puedes escribir tu pregunta.');}
+
  estado('disponible');
 });
 /* HISTORIAL GLOBAL DE NAVEGACIÓN DEL PORTAL — History API */
