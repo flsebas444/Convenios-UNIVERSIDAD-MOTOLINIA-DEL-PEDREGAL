@@ -5972,10 +5972,10 @@ const registrosConsultaInicio = () => convenios.filter(c => !c.demostracion || c
 function pintarUbicacionGeneral(){
  const tabla=elemento('ubicaciones-resultados-tabla'); if(!tabla)return;
  const q=normalizar(valor('ubicaciones-resultados-buscar'));
- const items=registrosConsultaInicio().filter(c=>(ubicacionGeneral==='todos'||c.ubicacion===ubicacionGeneral)&&normalizar(c.institucion+' '+c.siglas).includes(q)).sort((a,b)=>a.institucion.localeCompare(b.institucion,'es'));
+ const items=convenios.filter(c=>(CONFIG.mostrarDemostraciones || !c.demostracion || c.registroLocal === true)).filter(c=>(ubicacionGeneral==='todos'||c.ubicacion===ubicacionGeneral)&&normalizar(c.institucion+' '+c.siglas).includes(q)).sort((a,b)=>a.institucion.localeCompare(b.institucion,'es'));
  escribir('ubicaciones-resultados-titulo',nombreUbicacion(ubicacionGeneral));
  escribir('ubicaciones-resultados-total',items.length+' convenios encontrados');
- tabla.innerHTML=items.map(c=>`<tr><td><div class="institucion-listado">${generarLogoListado(c)}<div><strong>${escapar(c.institucion)}</strong>${c.demostracion?'<small>Registro de prueba</small>':''}</div></div></td><td>${escapar(nombreCategoria(c.categoria))}</td><td>${escapar(fechaVencimiento(c))}</td><td>${generarEstado(c)}</td><td><button type="button" class="btn-accion" data-consultar="${escapar(c.id)}" aria-label="Consultar convenio"><i class="fa-regular fa-eye"></i></button></td></tr>`).join('')||'<tr><td colspan="5">No hay convenios registrados para esta búsqueda.</td></tr>';
+ tabla.innerHTML=items.map(c=>`<tr><td><div class="institucion-listado">${generarLogoListado(c)}<div><strong>${escapar(c.institucion)}</strong>${c.demostracion?(c.registroLocal?'<small>Registro de prueba</small>':'<small>Ejemplo demostrativo</small>'):''}</div></div></td><td>${escapar(nombreCategoria(c.categoria))}</td><td>${escapar(fechaVencimiento(c))}</td><td>${generarEstado(c)}</td><td><button type="button" class="btn-accion" data-consultar="${escapar(c.id)}" aria-label="Consultar convenio"><i class="fa-regular fa-eye"></i></button></td></tr>`).join('')||'<tr><td colspan="5">No hay convenios registrados para esta búsqueda.</td></tr>';
 }
 document.addEventListener('DOMContentLoaded',()=>{
  const mensajes=['¡Bienvenido!','Conectamos instituciones','Creamos oportunidades'];
