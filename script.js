@@ -6036,12 +6036,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  const estado=s=>{root.dataset.estado=s;mostrar('ump-bot-escribiendo',s==='procesando');};
  const aviso=t=>{escribir('ump-bot-estado',t);mostrar('ump-bot-estado',!!t);};
  function detenerVoz(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
- function abrirBot(abierto){panel.hidden=!abierto;toggle.setAttribute('aria-expanded',String(abierto));toggle.setAttribute('aria-label',abierto?'Minimizar asistente':'Abrir asistente virtual');if(abierto)input.focus();else{detenerVoz();if(escuchando)reconocimiento?.abort();toggle.focus();}}
+ function abrirBot(abierto){panel.hidden=!abierto;toggle.setAttribute('aria-expanded',String(abierto));toggle.setAttribute('aria-label',abierto?'Minimizar asistente':'Abrir asistente virtual');if(abierto)input.focus();else{detenerVoz();if(escuchando)cancelarDictado();toggle.focus();}}
  function bajar(){log.scrollTop=log.scrollHeight;}
  function mensaje(t,u=false){const p=document.createElement('p');p.className=u?'ump-bot-usuario':'ump-bot-respuesta';p.textContent=t;log.append(p);bajar();}
  function boton(t,accion,padre=log){const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',accion);padre.append(b);return b;}
  function acceso(t,accion,padre=log){boton(t,()=>{accion();abrirBot(false);},padre);}
- function decir(t){mensaje(t);if(!hablar||panel.hidden||!('speechSynthesis' in window))return;detenerVoz();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.95;u.onstart=()=>estado('hablando');u.onend=u.onerror=()=>{if(!ocupado&&!escuchando)estado('disponible');};window.speechSynthesis.speak(u);}
+ function decir(t){mensaje(t);if(!hablar||panel.hidden||!('speechSynthesis' in window))return;detenerVoz();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.95;u.onstart=()=>{if(!escuchando&&!ocupado&&!panel.hidden)estado('hablando');};u.onend=u.onerror=()=>{if(!ocupado&&!escuchando)estado('disponible');};window.speechSynthesis.speak(u);}
  const palabras=t=>normalizar(t).replace(/[^a-z0-9]+/g,' ').trim();
  const contiene=(t,x)=>!!x&&(' '+t+' ').includes(' '+palabras(x)+' ');
  const registros=()=>registrosConsultaInicio().filter(c=>c.publicado!==false&&c.activo!==false&&normalizar(c.visibilidad||'publico')==='publico');
@@ -6067,56 +6067,56 @@ document.addEventListener('DOMContentLoaded',()=>{
  else {contexto=[];filtro={};decir(modo==='institucion'?'No encontré esa institución. Prueba con sus siglas o nombre completo.':'No pude identificar tu consulta. Escribe una institución, alcaldía, categoría o estado de vigencia.');return;}
  const encontrados=items.filter(c=>(!filtro.ids||filtro.ids.includes(String(c.id)))&&(!filtro.ubi||c.ubicacion===filtro.ubi)&&(!filtro.cat||c.categoria===filtro.cat)&&(!filtro.est||obtenerEstado(c)===filtro.est));resultados(encontrados,t);
  }
- function responder(texto){texto=String(texto||'').trim().slice(0,300);if(!texto||ocupado)return;detenerVoz();if(escuchando)reconocimiento?.abort();mensaje(texto,true);input.value='';ocupado=true;estado('procesando');const token=++tarea;setTimeout(()=>{if(token!==tarea)return;ocupado=false;estado('disponible');try{resolver(texto);}catch(e){console.error('MOTOLINÍA AI:',e);decir('No fue posible completar la consulta. Intenta nuevamente.');}},350);}
+ function responder(texto){texto=String(texto||'').trim().slice(0,300);if(!texto||ocupado)return;detenerVoz();if(escuchando)cancelarDictado();mensaje(texto,true);input.value='';ocupado=true;estado('procesando');const token=++tarea;setTimeout(()=>{if(token!==tarea)return;ocupado=false;estado('disponible');try{resolver(texto);}catch(e){console.error('MOTOLINÍA AI:',e);decir('No fue posible completar la consulta. Intenta nuevamente.');}},350);}
  toggle.onclick=()=>abrirBot(panel.hidden);escuchar('ump-bot-cerrar','click',()=>abrirBot(false));escuchar('inicio-abrir-bot','click',()=>abrirBot(true));
  $$('[data-bot-pregunta]').forEach(b=>b.addEventListener('click',()=>responder(b.dataset.botPregunta)));
  form?.addEventListener('submit',e=>{e.preventDefault();responder(input.value);});panel.addEventListener('keydown',e=>{if(e.key==='Escape')abrirBot(false);});
- if(reset){reset.disabled=false;reset.onclick=()=>{++tarea;ocupado=false;detenerVoz();if(escuchando)reconocimiento?.abort();contexto=[];filtro={};modo='';log.replaceChildren();input.value='';aviso('');estado('disponible');mensaje(saludo);};}
- if(voz&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){voz.disabled=false;voz.onclick=()=>{hablar=!hablar;voz.setAttribute('aria-pressed',String(hablar));voz.setAttribute('aria-label',hablar?'Desactivar voz':'Activar voz');voz.querySelector('i').className='fa-solid '+(hablar?'fa-volume-high':'fa-volume-xmark');if(!hablar){detenerVoz();if(!ocupado&&!escuchando)estado('disponible');}aviso(hablar?'Respuestas por voz activadas.':'Respuestas por voz desactivadas.');};}
+ if(reset){reset.disabled=false;reset.onclick=()=>{++tarea;ocupado=false;detenerVoz();if(escuchando)cancelarDictado();contexto=[];filtro={};modo='';log.replaceChildren();input.value='';aviso('');estado('disponible');mensaje(saludo);};}
+ if(voz&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){voz.disabled=false;voz.onclick=()=>{voz.dataset.elegido='true';hablar=!hablar;voz.setAttribute('aria-pressed',String(hablar));voz.setAttribute('aria-label',hablar?'Desactivar voz':'Activar voz');voz.querySelector('i').className='fa-solid '+(hablar?'fa-volume-high':'fa-volume-xmark');if(!hablar){detenerVoz();if(!ocupado&&!escuchando)estado('disponible');}aviso(hablar?'Respuestas por voz activadas.':'Respuestas por voz desactivadas.');};}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const barras=$$('#ump-bot-audio-onda .motolinia-audio-barra');
+ const audioEstado=t=>escribir('ump-bot-audio-estado',t);
+ let cancelarDictado=()=>{};
  if(mic&&SR){
    mic.disabled=false;
    mic.onclick=()=>{
      if(ocupado)return;
-     if(escuchando){try{reconocimiento.stop();}catch(e){reconocimiento.abort();}return;}
+     if(escuchando){elemento('ump-bot-audio-finalizar')?.click();return;}
      detenerVoz();
      const r=new SR(); reconocimiento=r;
      r.lang='es-MX'; r.continuous=false; r.interimResults=true; r.maxAlternatives=1;
-     let final='', parcial='', fallo=false, cancelado=false, timer;
-     const vigente=()=>reconocimiento===r;
-     const limpiar=()=>{clearTimeout(timer);escuchando=false;mic.setAttribute('aria-pressed','false');if(!ocupado)estado('disponible');};
-     escuchando=true; mic.setAttribute('aria-pressed','true'); estado('escuchando'); aviso('Conectando con el reconocimiento de voz…');
-     r.onstart=()=>{if(vigente())aviso('Escuchando… Habla ahora.');};
-     r.onaudiostart=()=>{if(vigente())aviso('Micrófono conectado. Habla ahora.');};
-     r.onspeechstart=()=>{if(vigente())aviso('Voz detectada. Transcribiendo…');};
-     r.onresult=e=>{
-       if(!vigente()||fallo)return;
-       final='';parcial='';
-       for(let i=0;i<e.results.length;i++){
-         const t=e.results[i][0].transcript;
-         if(e.results[i].isFinal)final+=t+' ';else parcial+=t+' ';
-       }
-       input.value=(final+parcial).trim(); aviso('Transcribiendo: '+input.value);
-     };
-     r.onerror=e=>{
-       if(!vigente())return;
-       fallo=true;cancelado=e.error==='aborted';
-       const errores={'not-allowed':'Permiso de micrófono denegado para esta página.','service-not-allowed':'El navegador bloqueó el servicio de reconocimiento.','audio-capture':'No se pudo acceder al micrófono.','no-speech':'No se detectó voz. Acerca el micrófono e intenta otra vez.','network':'Error de conexión con el servicio de voz. Revisa Internet.','language-not-supported':'El servicio no admite español de México.','aborted':'Dictado cancelado.'};
-       limpiar();aviso(errores[e.error]||'Error de reconocimiento: '+e.error);console.warn('MOTOLINÍA AI voz:',e.error);
-     };
-     r.onend=()=>{
-       if(!vigente())return;
-       limpiar();reconocimiento=null;
-       if(fallo||cancelado||panel.hidden)return;
-       if(final.trim()){aviso('Pregunta reconocida.');responder(final.trim());}
-       else if(parcial.trim()){aviso('Revisa la transcripción y pulsa Enviar.');}
-       else aviso('No se recibió una transcripción. Intenta nuevamente o escribe tu pregunta.');
-     };
-     timer=setTimeout(()=>{if(!vigente()||!escuchando)return;fallo=true;limpiar();reconocimiento=null;try{r.abort();}catch(e){}aviso('El servicio de voz no respondió a tiempo. Intenta nuevamente.');},20000);
-     try{r.start();}catch(e){fallo=true;limpiar();reconocimiento=null;aviso('No se pudo iniciar el reconocimiento: '+e.name);}
+     let final='', parcial='', timer, frame=0, stream=null, ctx=null, analizador=null, cerrado=false;
+     const vigente=()=>reconocimiento===r&&!cerrado;
+     function liberarAudio(){cancelAnimationFrame(frame);stream?.getTracks().forEach(t=>t.stop());if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});barras.forEach(b=>b.style.setProperty('--nivel','.08'));}
+     function limpiar(){if(cerrado)return;cerrado=true;clearTimeout(timer);liberarAudio();reconocimiento=null;escuchando=false;mic.setAttribute('aria-pressed','false');mostrar('ump-bot-audio',false);if(!ocupado)estado('disponible');}
+     cancelarDictado=()=>{if(!vigente())return;limpiar();try{r.abort();}catch(e){}};
+     function terminar(){if(!vigente())return;audioEstado('Finalizando…');try{r.stop();}catch(e){cancelarDictado();aviso('No se pudo finalizar el dictado.');}}
+     const botonFinal=elemento('ump-bot-audio-finalizar');if(botonFinal)botonFinal.onclick=terminar;
+     escuchando=true;mic.setAttribute('aria-pressed','true');estado('escuchando');mostrar('ump-bot-audio',true);escribir('ump-bot-audio-transcripcion','');aviso('');audioEstado('Preparando micrófono…');
+     async function iniciarMedidor(){
+       try{
+         if(!navigator.mediaDevices?.getUserMedia)throw Error('Micrófono no disponible');
+         const medio=await navigator.mediaDevices.getUserMedia({audio:true});
+         if(!vigente()){medio.getTracks().forEach(t=>t.stop());return;}
+         stream=medio;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('AudioContext no disponible');
+         ctx=new AC();await ctx.resume();if(!vigente())return;
+         analizador=ctx.createAnalyser();analizador.fftSize=256;analizador.smoothingTimeConstant=.65;ctx.createMediaStreamSource(stream).connect(analizador);
+         const datos=new Uint8Array(analizador.frequencyBinCount);
+         function dibujar(){if(!vigente())return;analizador.getByteFrequencyData(datos);barras.forEach((bar,i)=>{const k=Math.floor(i*datos.length/barras.length);const nivel=Math.max(.08,Math.min(1,datos[k]/180));bar.style.setProperty('--nivel',String(nivel));});frame=requestAnimationFrame(dibujar);}
+         dibujar();
+       }catch(e){liberarAudio();if(vigente())aviso('Medidor de audio no disponible; el dictado puede continuar.');}
+     }
+     r.onstart=()=>{if(vigente())audioEstado('Escuchando… Habla ahora.');};
+     r.onspeechstart=()=>{if(vigente())audioEstado('Voz detectada');};
+     r.onspeechend=()=>{if(vigente())terminar();};
+     r.onresult=e=>{if(!vigente())return;final='';parcial='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)final+=t+' ';else parcial+=t+' ';}input.value=(final+parcial).trim().slice(0,300);escribir('ump-bot-audio-transcripcion',input.value);};
+     r.onerror=e=>{if(!vigente())return;limpiar();const errores={'not-allowed':'Permiso de micrófono denegado.','service-not-allowed':'Servicio de voz bloqueado.','audio-capture':'No se pudo acceder al micrófono.','no-speech':'No se detectó voz.','network':'Error de conexión con el servicio de voz.','aborted':'Dictado cancelado.'};aviso(errores[e.error]||'Error de reconocimiento: '+e.error);};
+     r.onend=()=>{if(!vigente())return;limpiar();if(panel.hidden)return;if(final.trim()){aviso('');if(voz&&!voz.disabled&&!hablar&&!voz.dataset.elegido){voz.click();}responder(final.trim());}else if(parcial.trim())aviso('Revisa la transcripción y pulsa Enviar.');else aviso('No se recibió una transcripción. Intenta nuevamente.');};
+     timer=setTimeout(()=>{if(vigente()){cancelarDictado();aviso('Tiempo de dictado agotado. Puedes enviar el texto reconocido manualmente.');}},30000);
+     try{r.start();iniciarMedidor();}catch(e){cancelarDictado();aviso('No se pudo iniciar el reconocimiento: '+e.name);}
    };
- }
- else if(mic){mic.disabled=false;mic.onclick=()=>aviso('Este navegador no admite reconocimiento de voz. Puedes escribir tu pregunta.');}
+ }else if(mic){mic.disabled=false;mic.onclick=()=>aviso('Este navegador no admite reconocimiento de voz. Puedes escribir tu pregunta.');}
+ window.addEventListener('pagehide',()=>{cancelarDictado();detenerVoz();});
 
  estado('disponible');
 });

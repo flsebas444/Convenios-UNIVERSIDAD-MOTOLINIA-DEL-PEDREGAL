@@ -5150,6 +5150,46 @@
             <button type="button" data-bot-pregunta="Consultar beneficios"><i class="fa-solid fa-gift" aria-hidden="true"></i> Beneficios</button>
             <button type="button" data-bot-pregunta="Contacto institucional"><i class="fa-solid fa-headset" aria-hidden="true"></i> Contacto institucional</button>
         </div>
+        <!-- Indicador de voz: niveles reales controlados por JavaScript -->
+        <section id="ump-bot-audio" class="motolinia-audio" aria-label="Dictado por voz" hidden>
+            <p id="ump-bot-audio-estado" class="motolinia-audio-estado" role="status">Preparando micrófono…</p>
+            <div class="motolinia-audio-onda" id="ump-bot-audio-onda" aria-hidden="true">
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+                <span class="motolinia-audio-barra"></span>
+            </div>
+            <p id="ump-bot-audio-transcripcion" class="motolinia-audio-transcripcion"></p>
+            <small>Tu pregunta se enviará automáticamente al terminar de hablar.</small>
+            <button type="button" id="ump-bot-audio-finalizar" class="motolinia-audio-finalizar" aria-label="Finalizar dictado y enviar pregunta"><i class="fa-solid fa-stop" aria-hidden="true"></i> Finalizar</button>
+        </section>
         <form id="ump-bot-form">
             <button type="button" id="ump-bot-microfono" aria-label="Dictar pregunta" aria-pressed="false" title="Dictar pregunta" disabled><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
             <input id="ump-bot-pregunta" type="text" maxlength="300" aria-label="Pregunta al asistente" placeholder="Escribe tu pregunta..." autocomplete="off" required>

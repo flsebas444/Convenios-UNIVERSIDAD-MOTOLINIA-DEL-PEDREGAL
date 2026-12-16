@@ -5754,3 +5754,100 @@ button.prepa-opcion:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .motolinia-ai *, .motolinia-ai *::before, .motolinia-ai *::after { animation: none !important; transition: none !important; }
 }
+
+/* ==================================================
+   MOTOLINÍA AI — ONDAS DE VOZ
+================================================== */
+.motolinia-ai .motolinia-audio {
+    display: grid;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0 12px 8px;
+    padding: 12px;
+    border: 1px solid #d8b34380;
+    border-radius: 14px;
+    background: radial-gradient(ellipse at 50% 0%, #244b78, #071d43 80%);
+    color: #fff;
+    text-align: center;
+}
+.motolinia-ai .motolinia-audio-estado {
+    color: #ffe49a;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.motolinia-ai[data-estado="escuchando"] .motolinia-audio-estado::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #ff7777;
+    animation: motolinia-pulso 1.3s infinite;
+}
+.motolinia-ai .motolinia-audio-onda {
+    display: grid;
+    grid-template-columns: repeat(31, minmax(0, 1fr));
+    align-items: center;
+    gap: 3px;
+    height: 56px;
+    padding: 4px 0;
+    overflow: hidden;
+}
+/* JS actualiza --nivel (0 a 1) en cada barra según el audio real. */
+.motolinia-ai .motolinia-audio-barra {
+    display: block;
+    width: 100%;
+    max-width: 5px;
+    height: 48px;
+    justify-self: center;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #fff0b3, #d8b343, #b38d29);
+    box-shadow: 0 0 6px #d8b34355;
+    transform: scaleY(clamp(.08, var(--nivel, .08), 1));
+    transform-origin: center;
+    transition: transform 80ms linear;
+}
+.motolinia-ai .motolinia-audio-transcripcion {
+    min-height: 24px;
+    max-height: 72px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #fff;
+}
+.motolinia-ai .motolinia-audio-transcripcion:empty::before {
+    content: "Tu voz aparecerá aquí…";
+    color: #b9c9df;
+}
+.motolinia-ai .motolinia-audio > small { color: #d5dfef; font-size: 10px; }
+.motolinia-ai .motolinia-audio-finalizar {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 7px 20px;
+    border: 1px solid #ffe49a;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #ffe49a, #d8b343);
+    color: #071d43;
+    font-weight: 700;
+    font-size: 12px;
+}
+.motolinia-ai .motolinia-audio-finalizar:hover:not(:disabled) { background: #fff0b3; }
+.motolinia-ai[data-estado="escuchando"] .ump-bot-opciones { display: none; }
+@media (max-width: 480px) {
+    .motolinia-ai .motolinia-audio { margin: 0 8px 6px; padding: 10px; }
+    .motolinia-ai .motolinia-audio-onda { gap: 2px; }
+}
+@media (max-height: 520px) {
+    .motolinia-ai .motolinia-audio-onda { height: 36px; }
+    .motolinia-ai .motolinia-audio-barra { height: 30px; }
+}
