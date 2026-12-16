@@ -6085,34 +6085,35 @@ document.addEventListener('DOMContentLoaded',()=>{
      detenerVoz();
      const r=new SR(); reconocimiento=r;
      r.lang='es-MX'; r.continuous=false; r.interimResults=true; r.maxAlternatives=1;
-     let final='', parcial='', timer, frame=0, stream=null, ctx=null, analizador=null, cerrado=false;
+     let final='', parcial='', timer, frame=0, stream=null, ctx=null, analizador=null, cerrado=false, terminando=false, esperaFin, ultimaVoz=0, huboVoz=false, ultimoTexto="";
      const vigente=()=>reconocimiento===r&&!cerrado;
      function liberarAudio(){cancelAnimationFrame(frame);stream?.getTracks().forEach(t=>t.stop());if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});barras.forEach(b=>b.style.setProperty('--nivel','.08'));}
-     function limpiar(){if(cerrado)return;cerrado=true;clearTimeout(timer);liberarAudio();reconocimiento=null;escuchando=false;mic.setAttribute('aria-pressed','false');mostrar('ump-bot-audio',false);if(!ocupado)estado('disponible');}
+     function limpiar(){if(cerrado)return;cerrado=true;clearTimeout(timer);clearTimeout(esperaFin);liberarAudio();reconocimiento=null;escuchando=false;mic.setAttribute('aria-pressed','false');mostrar('ump-bot-audio',false);if(!ocupado)estado('disponible');}
      cancelarDictado=()=>{if(!vigente())return;limpiar();try{r.abort();}catch(e){}};
-     function terminar(){if(!vigente())return;audioEstado('Finalizando…');try{r.stop();}catch(e){cancelarDictado();aviso('No se pudo finalizar el dictado.');}}
+     function completar(){if(!vigente())return;const texto=(final+parcial).trim()||ultimoTexto;limpiar();try{r.abort();}catch(e){}if(panel.hidden)return;if(texto){aviso('');if(voz&&!voz.disabled&&!hablar&&!voz.dataset.elegido)voz.click();responder(texto);}else aviso('Se captó sonido, pero no se recibió texto. Intenta nuevamente o escribe tu pregunta.');}
+     function terminar(){if(!vigente()||terminando)return;terminando=true;audioEstado('Finalizando…');liberarAudio();esperaFin=setTimeout(completar,2500);try{r.stop();}catch(e){completar();}}
      const botonFinal=elemento('ump-bot-audio-finalizar');if(botonFinal)botonFinal.onclick=terminar;
      escuchando=true;mic.setAttribute('aria-pressed','true');estado('escuchando');mostrar('ump-bot-audio',true);escribir('ump-bot-audio-transcripcion','');aviso('');audioEstado('Preparando micrófono…');
      async function iniciarMedidor(){
        try{
          if(!navigator.mediaDevices?.getUserMedia)throw Error('Micrófono no disponible');
          const medio=await navigator.mediaDevices.getUserMedia({audio:true});
-         if(!vigente()){medio.getTracks().forEach(t=>t.stop());return;}
+         if(!vigente()||terminando){medio.getTracks().forEach(t=>t.stop());return;}
          stream=medio;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('AudioContext no disponible');
-         ctx=new AC();await ctx.resume();if(!vigente())return;
+         ctx=new AC();await ctx.resume();if(!vigente()||terminando)return;
          analizador=ctx.createAnalyser();analizador.fftSize=256;analizador.smoothingTimeConstant=.65;ctx.createMediaStreamSource(stream).connect(analizador);
-         const datos=new Uint8Array(analizador.frequencyBinCount);
-         function dibujar(){if(!vigente())return;analizador.getByteFrequencyData(datos);barras.forEach((bar,i)=>{const k=Math.floor(i*datos.length/barras.length);const nivel=Math.max(.08,Math.min(1,datos[k]/180));bar.style.setProperty('--nivel',String(nivel));});frame=requestAnimationFrame(dibujar);}
+         const datos=new Uint8Array(analizador.frequencyBinCount), muestras=new Float32Array(analizador.fftSize);
+         function dibujar(){if(!vigente()||terminando)return;analizador.getFloatTimeDomainData(muestras);const rms=Math.sqrt(muestras.reduce((s,x)=>s+x*x,0)/muestras.length);const ahora=performance.now();if(rms>.018){huboVoz=true;ultimaVoz=ahora;}else if(huboVoz&&ahora-ultimaVoz>=2000){terminar();return;}analizador.getByteFrequencyData(datos);barras.forEach((bar,i)=>{const k=Math.floor(i*datos.length/barras.length);const nivel=Math.max(.08,Math.min(1,datos[k]/180));bar.style.setProperty('--nivel',String(nivel));});frame=requestAnimationFrame(dibujar);}
          dibujar();
        }catch(e){liberarAudio();if(vigente())aviso('Medidor de audio no disponible; el dictado puede continuar.');}
      }
      r.onstart=()=>{if(vigente())audioEstado('Escuchando… Habla ahora.');};
-     r.onspeechstart=()=>{if(vigente())audioEstado('Voz detectada');};
+     r.onspeechstart=()=>{if(vigente()){huboVoz=true;ultimaVoz=performance.now();audioEstado('Voz detectada');}};
      r.onspeechend=()=>{if(vigente())terminar();};
-     r.onresult=e=>{if(!vigente())return;final='';parcial='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)final+=t+' ';else parcial+=t+' ';}input.value=(final+parcial).trim().slice(0,300);escribir('ump-bot-audio-transcripcion',input.value);};
-     r.onerror=e=>{if(!vigente())return;limpiar();const errores={'not-allowed':'Permiso de micrófono denegado.','service-not-allowed':'Servicio de voz bloqueado.','audio-capture':'No se pudo acceder al micrófono.','no-speech':'No se detectó voz.','network':'Error de conexión con el servicio de voz.','aborted':'Dictado cancelado.'};aviso(errores[e.error]||'Error de reconocimiento: '+e.error);};
-     r.onend=()=>{if(!vigente())return;limpiar();if(panel.hidden)return;if(final.trim()){aviso('');if(voz&&!voz.disabled&&!hablar&&!voz.dataset.elegido){voz.click();}responder(final.trim());}else if(parcial.trim())aviso('Revisa la transcripción y pulsa Enviar.');else aviso('No se recibió una transcripción. Intenta nuevamente.');};
-     timer=setTimeout(()=>{if(vigente()){cancelarDictado();aviso('Tiempo de dictado agotado. Puedes enviar el texto reconocido manualmente.');}},30000);
+     r.onresult=e=>{if(!vigente())return;final='';parcial='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)final+=t+' ';else parcial+=t+' ';}input.value=(final+parcial).trim().slice(0,300);if(input.value){ultimoTexto=input.value;huboVoz=true;ultimaVoz=performance.now();}escribir('ump-bot-audio-transcripcion',input.value);};
+     r.onerror=e=>{if(!vigente())return;if(terminando&&(final.trim()||parcial.trim()||ultimoTexto)){completar();return;}limpiar();const errores={'not-allowed':'Permiso de micrófono denegado.','service-not-allowed':'Servicio de voz bloqueado.','audio-capture':'No se pudo acceder al micrófono.','no-speech':'No se detectó voz.','network':'Error de conexión con el servicio de voz.','aborted':'Dictado cancelado.'};aviso(errores[e.error]||'Error de reconocimiento: '+e.error);};
+     r.onend=completar;
+     timer=setTimeout(()=>{if(vigente())terminar();},30000);
      try{r.start();iniciarMedidor();}catch(e){cancelarDictado();aviso('No se pudo iniciar el reconocimiento: '+e.name);}
    };
  }else if(mic){mic.disabled=false;mic.onclick=()=>aviso('Este navegador no admite reconocimiento de voz. Puedes escribir tu pregunta.');}
