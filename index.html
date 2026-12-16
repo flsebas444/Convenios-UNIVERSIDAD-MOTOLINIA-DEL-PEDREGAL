@@ -3348,8 +3348,8 @@
                             <button type="button" id="reportes-generar" class="reportes-generar" disabled><i class="fa-solid fa-download" aria-hidden="true"></i> Generar archivo Excel</button>
                             <div class="reportes-progreso" id="reportes-progreso" role="progressbar" aria-label="Preparación del archivo" hidden><span></span></div>
                         </div>
-                        <!-- Acciones originales: se conservarán como respaldo hasta conectar el nuevo selector. -->
-                        <div class="exportacion-opciones">
+                        <!-- Acciones originales ocultas para conservar compatibilidad con script.js. -->
+                        <div class="exportacion-opciones" hidden aria-hidden="true">
                             <button type="button" class="exportacion-boton" id="exportar-general" disabled><i class="fa-solid fa-file-excel" aria-hidden="true"></i><span><strong>Reporte general</strong><small>Instituciones, responsables, contactos y vigencias.</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></button>
                             <button type="button" class="exportacion-boton" id="exportar-completo" disabled><i class="fa-solid fa-database" aria-hidden="true"></i><span><strong>Base de datos completa</strong><small>Hojas por categoría, directores, orientadores, contactos, actividades, inscritos, beneficios y observaciones.</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></button>
                             <button type="button" class="exportacion-boton" id="exportar-vencimientos" disabled><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span><strong>Reporte de vencimientos</strong><small>Fechas, días restantes y seguimiento de renovaciones.</small></span><i class="fa-solid fa-download" aria-hidden="true"></i></button>
@@ -3358,84 +3358,21 @@
                     </form>
                 </article>
                 <div class="reportes-desglose">
-                <article class="panel">
-
-                    <div class="panel-header">
-
-                        <h3>Convenios por categoría</h3>
-
-                    </div>
-
-                    <div class="tabla-responsive">
-
-                        <table class="tabla-convenios">
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Categoría</th>
-
-                                    <th>Total de convenios</th>
-
-                                </tr>
-
-                            </thead>
-
-                            <tbody>
-
-                                <tr>
-                                    <td>Prepas semillero</td>
-                                    <td id="cantidad-prepas">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Gubernamentales</td>
-                                    <td id="cantidad-gubernamentales">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Empresariales</td>
-                                    <td id="cantidad-empresarial">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Beneficios</td>
-                                    <td id="cantidad-beneficios">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Académico</td>
-                                    <td id="cantidad-academicos">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Intercambio</td>
-                                    <td id="cantidad-intercambio">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Servicio Social</td>
-                                    <td id="cantidad-servicio">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Prácticas Profesionales</td>
-                                    <td id="cantidad-practicas">0</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Bolsa de Trabajo</td>
-                                    <td id="cantidad-bolsa">0</td>
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </article>
+                <article class="alianzas-directorio">
+<header class="alianzas-cabecera"><div><small>03 / INTELIGENCIA INSTITUCIONAL</small><h3>El alcance de nuestras alianzas<span>.</span></h3><p>Cada convenio, una oportunidad de crecimiento.</p></div><div class="alianzas-esfera" aria-hidden="true"><i></i><i></i><i></i></div></header>
+<div class="alianzas-resumen"><div><small>COBERTURA INSTITUCIONAL</small><strong id="alianzas-total">0</strong><span>Convenios registrados</span></div><div><strong>09</strong><span>Categorías</span></div></div>
+<div class="alianzas-etiquetas"><span>DIRECTORIO DE CATEGORÍAS</span><span>REGISTROS</span></div>
+<div class="alianzas-filas">
+<details class="alianzas-fila"><summary><span class="alianzas-numero">01</span><i class="fa-solid fa-school" aria-hidden="true"></i><span class="alianzas-nombre">Prepas semillero</span><strong class="alianzas-contador" id="cantidad-prepas">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">02</span><i class="fa-solid fa-landmark" aria-hidden="true"></i><span class="alianzas-nombre">Gubernamentales</span><strong class="alianzas-contador" id="cantidad-gubernamentales">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">03</span><i class="fa-solid fa-building" aria-hidden="true"></i><span class="alianzas-nombre">Empresariales</span><strong class="alianzas-contador" id="cantidad-empresarial">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">04</span><i class="fa-solid fa-gift" aria-hidden="true"></i><span class="alianzas-nombre">Beneficios a la comunidad UMP</span><strong class="alianzas-contador" id="cantidad-beneficios">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">05</span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span class="alianzas-nombre">Académico</span><strong class="alianzas-contador" id="cantidad-academicos">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">06</span><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="alianzas-nombre">Intercambio</span><strong class="alianzas-contador" id="cantidad-intercambio">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">07</span><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><span class="alianzas-nombre">Servicio Social</span><strong class="alianzas-contador" id="cantidad-servicio">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">08</span><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span class="alianzas-nombre">Prácticas Profesionales</span><strong class="alianzas-contador" id="cantidad-practicas">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+<details class="alianzas-fila"><summary><span class="alianzas-numero">09</span><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span class="alianzas-nombre">Bolsa de Trabajo</span><strong class="alianzas-contador" id="cantidad-bolsa">0</strong><i class="fa-solid fa-chevron-down alianzas-flecha" aria-hidden="true"></i></summary><p class="alianzas-detalle">Convenios registrados en esta categoría.</p></details>
+</div></article>
 
                 <div class="actualizacion-informacion">
 

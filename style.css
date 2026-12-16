@@ -5624,3 +5624,54 @@ button.prepa-opcion:focus-visible {
 @media(max-width:1000px) {#reportes .reportes-hero {padding:30px 25px 60px;} #reportes .estadisticas-grid {grid-template-columns:repeat(2,minmax(0,1fr));} #reportes .reportes-selector {grid-template-columns:1fr;} #reportes .reportes-tipo {min-height:145px;}}
 @media(max-width:600px) {#reportes .reportes-hero {grid-template-columns:1fr;padding:26px 20px 45px;} #reportes .reportes-arte {height:220px;max-width:330px;width:100%;margin:auto;} #reportes .reportes-indicadores {margin:-20px 8px 24px;} #reportes .estadisticas-grid,#reportes .exportacion-filtros {grid-template-columns:1fr;} #reportes .exportacion-form {padding:16px;} #reportes .exportacion-aviso {margin:16px 16px 0;}}
 @media(prefers-reduced-motion:reduce) {#reportes *,#reportes *::before,#reportes *::after {animation:none!important;transition:none!important;} #reportes .reportes-progreso span {width:100%;}}
+
+
+/* CENTRO DE REPORTES — DIRECTORIO DE ALIANZAS */
+#reportes .alianzas-directorio {position:relative; isolation:isolate; overflow:hidden; margin:28px 0; padding:clamp(18px,3vw,36px); border:1px solid #344761; border-radius:18px; color:#f1f4fa; background:radial-gradient(ellipse at 95% 0%,#4b412c 0%,transparent 35%),linear-gradient(145deg,#07182f,#102744); box-shadow:0 15px 35px #07182f26;}
+#reportes .alianzas-cabecera {display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px;}
+#reportes .alianzas-cabecera small,#reportes .alianzas-resumen small {color:#d8b343;letter-spacing:2px;font-size:11px;font-weight:700;}
+#reportes .alianzas-cabecera h3 {color:#fff;font-size:clamp(24px,3vw,38px);line-height:1.15;margin:12px 0;}
+#reportes .alianzas-cabecera h3 span {color:#d8b343;}
+#reportes .alianzas-cabecera p {color:#aabbd2;margin:0;}
+#reportes .alianzas-esfera {position:relative;flex:0 0 108px;height:108px;border:1px solid #d8b34366;border-radius:50%;perspective:260px;background:radial-gradient(circle,#d8b34355,transparent 65%);}
+#reportes .alianzas-esfera::before {content:'';position:absolute;inset:43%;border-radius:50%;background:#e9c86e;box-shadow:0 0 22px #d8b343;}
+#reportes .alianzas-esfera i {position:absolute;inset:6px;border:1px solid #d8b343a0;border-radius:50%;animation:umpAlianzasOrbita 7s linear infinite;}
+#reportes .alianzas-esfera i:nth-child(2) {animation-delay:-2.3s;}
+#reportes .alianzas-esfera i:nth-child(3) {animation-delay:-4.6s;}
+#reportes .alianzas-esfera i::after {content:'';position:absolute;top:8px;left:14px;width:7px;height:7px;background:#f7d98a;border-radius:50%;box-shadow:0 0 10px #d8b343;}
+#reportes .alianzas-resumen {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff09;margin-bottom:25px;}
+#reportes .alianzas-resumen div {display:flex;flex-direction:column;gap:5px;}
+#reportes .alianzas-resumen div:last-child {text-align:right;}
+#reportes .alianzas-resumen strong {font-size:38px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;}
+#reportes .alianzas-resumen div:last-child strong {color:#d8b343;}
+#reportes .alianzas-resumen span {color:#aabbd2;font-size:13px;}
+#reportes .alianzas-etiquetas {display:flex;justify-content:space-between;gap:10px;color:#aabbd2;font-size:10px;letter-spacing:1.5px;padding:0 15px 12px;}
+#reportes .alianzas-filas {display:grid;gap:8px;}
+#reportes .alianzas-fila {position:relative;overflow:hidden;border:1px solid #ffffff14;border-radius:9px;background:#ffffff06;transition:background .25s,border-color .25s,transform .25s;animation:umpAlianzasEntrada .55s both;animation-delay:calc(var(--alianza-orden,0)*65ms);}
+#reportes .alianzas-fila:hover,#reportes .alianzas-fila[open] {background:#ffffff12;border-color:#d8b34388;}
+#reportes .alianzas-fila:hover {transform:translateY(-2px);}
+#reportes .alianzas-fila summary {display:grid;grid-template-columns:24px 28px minmax(0,1fr) auto 16px;align-items:center;gap:15px;min-height:64px;padding:12px 18px;cursor:pointer;list-style:none;}
+#reportes .alianzas-fila summary::-webkit-details-marker {display:none;}
+#reportes .alianzas-fila summary:focus-visible {outline:2px solid #e4c66a;outline-offset:-3px;border-radius:9px;}
+#reportes .alianzas-numero {color:#91a5c0;font-size:12px;font-variant-numeric:tabular-nums;}
+#reportes .alianzas-fila summary>i {color:#d8b343;font-size:19px;text-align:center;}
+#reportes .alianzas-nombre {color:#f1f4fa;font-size:15px;font-weight:600;overflow-wrap:anywhere;}
+#reportes .alianzas-contador {font-size:27px;color:#91a5c0;font-variant-numeric:tabular-nums;}
+#reportes .alianzas-fila.con-registros,#reportes .alianzas-fila.alianza-activa {border-color:#d8b34377;background:linear-gradient(110deg,#d8b34312,#ffffff09);}
+#reportes .alianzas-fila.con-registros .alianzas-contador,#reportes .alianzas-fila.alianza-activa .alianzas-contador {color:#e7c66e;}
+#reportes .alianzas-fila summary .alianzas-flecha {font-size:12px;transition:transform .25s;}
+#reportes .alianzas-fila[open] .alianzas-flecha {transform:rotate(180deg);}
+#reportes .alianzas-detalle {color:#d8c48d;font-size:13px;padding:12px 18px 16px 100px;margin:0;border-top:1px solid #ffffff12;}
+@keyframes umpAlianzasOrbita {from {transform:rotateZ(0deg) rotateY(55deg);}to {transform:rotateZ(360deg) rotateY(55deg);}}
+@keyframes umpAlianzasEntrada {from {opacity:0;transform:translateY(10px);}to {opacity:1;transform:translateY(0);}}
+@media(max-width:600px) {#reportes .alianzas-cabecera {gap:12px;}#reportes .alianzas-esfera {flex-basis:65px;height:65px;}#reportes .alianzas-fila summary {grid-template-columns:18px 20px minmax(0,1fr) auto 12px;gap:8px;padding:12px 9px;}#reportes .alianzas-nombre {font-size:13px;}#reportes .alianzas-contador {font-size:22px;}#reportes .alianzas-detalle {padding-left:55px;}#reportes .alianzas-resumen {padding:15px;}#reportes .alianzas-etiquetas {letter-spacing:.5px;}}
+
+#reportes .alianzas-fila:nth-child(1) { --alianza-orden: 0; }
+#reportes .alianzas-fila:nth-child(2) { --alianza-orden: 1; }
+#reportes .alianzas-fila:nth-child(3) { --alianza-orden: 2; }
+#reportes .alianzas-fila:nth-child(4) { --alianza-orden: 3; }
+#reportes .alianzas-fila:nth-child(5) { --alianza-orden: 4; }
+#reportes .alianzas-fila:nth-child(6) { --alianza-orden: 5; }
+#reportes .alianzas-fila:nth-child(7) { --alianza-orden: 6; }
+#reportes .alianzas-fila:nth-child(8) { --alianza-orden: 7; }
+#reportes .alianzas-fila:nth-child(9) { --alianza-orden: 8; }

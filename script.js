@@ -6086,3 +6086,58 @@ let historialDespuesDeNavegar = () => {};
    frame=requestAnimationFrame(animar);
  };
 })();
+
+
+/* Directorio de alianzas: utiliza el mismo criterio que los reportes. */
+(() => {
+    const original = actualizarIndicadores;
+    const objetivos = new WeakMap();
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function contador(el, n) {
+        if (!el) return;
+        const previo = objetivos.get(el);
+        if (previo && previo.n === n) {
+            if (!previo.frame) el.textContent = String(n).padStart(2, '0');
+            return;
+        }
+        if (previo) cancelAnimationFrame(previo.frame);
+        const estado = {n, frame: 0};
+        objetivos.set(el, estado);
+        const pintar = v => { el.textContent = String(v).padStart(2, '0'); };
+        if (reducir.matches || seccionActual !== 'reportes' || n === 0) { pintar(n); return; }
+        const inicio = performance.now();
+        pintar(0);
+        function paso(t) {
+            const p = Math.min(1, (t - inicio) / 650);
+            pintar(Math.round(n * (1 - Math.pow(1-p, 3))));
+            estado.frame = p < 1 ? requestAnimationFrame(paso) : 0;
+        }
+        estado.frame = requestAnimationFrame(paso);
+    }
+    actualizarIndicadores = function() {
+        original();
+        const registros = convenios.filter(incluirEnReportes);
+        contador(elemento('alianzas-total'), registros.length);
+        for (const [clave, categoria] of Object.entries(CATEGORIAS)) {
+            const el = elemento(categoria.contador);
+            const fila = el?.closest('.alianzas-fila');
+            if (!fila) continue;
+            const n = registros.filter(c => c.categoria === clave).length;
+            fila.classList.toggle('con-registros', n > 0);
+            const detalle = fila.querySelector('.alianzas-detalle');
+            if (detalle) detalle.textContent = n === 0 ? 'Sin convenios registrados en esta categoría.' : `${n} ${n === 1 ? 'convenio registrado' : 'convenios registrados'} en esta categoría.`;
+            contador(el, n);
+        }
+    };
+    const navegar = cambiarSeccion;
+    cambiarSeccion = function(id) {
+        if (id === 'reportes' && seccionActual !== 'reportes') {
+            document.querySelectorAll('#reportes .alianzas-contador, #alianzas-total').forEach(el => {
+                const anterior = objetivos.get(el);
+                if (anterior) cancelAnimationFrame(anterior.frame);
+                objetivos.delete(el);
+            });
+        }
+        return navegar(id);
+    };
+})();
