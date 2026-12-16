@@ -325,7 +325,7 @@
 <button type="button" class="inicio-acceso" data-ir="ubicaciones-general"><span class="inicio-acceso-icono"><i class="fa-solid fa-map-location-dot"></i></span><strong>Convenios por ubicación</strong><span>Consulta por zona geográfica.</span><i class="fa-solid fa-arrow-right inicio-acceso-flecha" aria-hidden="true"></i></button>
 <button type="button" class="inicio-acceso" data-ir="catalogos"><span class="inicio-acceso-icono"><i class="fa-solid fa-landmark"></i></span><strong>Instituciones</strong><span>Directorio institucional.</span><i class="fa-solid fa-arrow-right inicio-acceso-flecha" aria-hidden="true"></i></button>
 <button type="button" class="inicio-acceso" data-ir="consulta"><span class="inicio-acceso-icono"><i class="fa-solid fa-magnifying-glass"></i></span><strong>Consulta</strong><span>Encuentra un convenio.</span><i class="fa-solid fa-arrow-right inicio-acceso-flecha" aria-hidden="true"></i></button>
-</div><article class="inicio-ayuda"><div class="inicio-ayuda-icono"><i class="fa-solid fa-robot"></i></div><div><h2>¿Necesitas ayuda?</h2><p>Conoce al Asistente Virtual UMP. Encuentra convenios y recibe orientación para navegar por nuestra plataforma.</p><button type="button" id="inicio-abrir-bot"><i class="fa-solid fa-comments"></i> Iniciar conversación</button></div></article>
+</div><article class="inicio-ayuda"><div class="inicio-ayuda-icono"><i class="fa-solid fa-robot"></i></div><div><h2>¿Necesitas ayuda?</h2><p>Conoce a MOTOLINÍA AI, nuestro asistente de vinculación. Encuentra convenios y recibe orientación para navegar por nuestra plataforma.</p><button type="button" id="inicio-abrir-bot"><i class="fa-solid fa-comments"></i> Iniciar conversación</button></div></article>
 <div class="inicio-lema"><strong>Humanamente Motolinía</strong><em>Ardens et Lucens</em><span>Universidad Motolinía del Pedregal</span></div></section>
 <section class="seccion seccion-ubicacion alcaldias-horizontal" id="ubicaciones-general" hidden><div class="encabezado-seccion"><div><h2>Convenios por ubicación</h2><span class="linea-dorada"></span><p>Selecciona una ubicación para consultar convenios de todas las categorías.</p></div></div><div class="ubicaciones-grid" id="ubicaciones-general-grid"><button type="button" class="ubicacion-card alcaldia-card" data-ubicacion-general="alvaro-obregon">
 <div class="ubicacion-icono alcaldia-logo">
@@ -5129,7 +5129,37 @@
 
     </template>
 
-<div class="ump-bot" id="ump-bot"><section class="ump-bot-panel" id="ump-bot-panel" aria-labelledby="ump-bot-titulo" hidden><header class="ump-bot-header"><i class="fa-solid fa-robot"></i><div><h2 id="ump-bot-titulo">Asistente Virtual UMP</h2><small>Orientación institucional</small></div><button type="button" id="ump-bot-cerrar" aria-label="Minimizar asistente"><i class="fa-solid fa-minus"></i></button></header><div class="ump-bot-mensajes" id="ump-bot-mensajes" role="log" aria-live="polite"><p class="ump-bot-respuesta">¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte?</p></div><div class="ump-bot-opciones"><button type="button" data-bot-pregunta="Consultar convenios">Consultar convenios</button><button type="button" data-bot-pregunta="Buscar por ubicación">Buscar por ubicación</button><button type="button" data-bot-pregunta="Consultar vigencias">Consultar vigencias</button><button type="button" data-bot-pregunta="Contacto institucional">Contacto institucional</button></div><form id="ump-bot-form"><input id="ump-bot-pregunta" type="text" maxlength="300" aria-label="Pregunta al asistente" placeholder="Escribe tu pregunta..." required><button type="submit" aria-label="Enviar pregunta"><i class="fa-solid fa-paper-plane"></i></button></form><small class="ump-bot-pie">Asistente automatizado · No compartas datos personales.</small></section><button type="button" id="ump-bot-toggle" aria-label="Abrir asistente virtual" aria-expanded="false" aria-controls="ump-bot-panel"><i class="fa-solid fa-robot"></i></button></div>
+<div class="ump-bot motolinia-ai" id="ump-bot">
+    <section class="ump-bot-panel" id="ump-bot-panel" aria-labelledby="ump-bot-titulo" hidden>
+        <header class="ump-bot-header">
+            <svg class="motolinia-robot" viewBox="0 0 120 120" aria-hidden="true" width="48" height="48"><circle class="motolinia-orbita" cx="60" cy="60" r="55" fill="none" stroke="#d8b343" stroke-dasharray="3 7"/><g class="motolinia-robot-cuerpo"><path d="M60 32V18" stroke="#e9ca70" stroke-width="4"/><circle cx="60" cy="17" r="5" fill="#e9ca70"/><rect x="25" y="32" width="70" height="57" rx="17" fill="#e6c467"/><rect x="33" y="40" width="54" height="41" rx="11" fill="#0c2b60"/><g class="motolinia-ojos" fill="#ffe49a"><circle cx="47" cy="54" r="5"/><circle cx="73" cy="54" r="5"/></g><path class="motolinia-boca" d="M49 67Q60 77 71 67" fill="none" stroke="#e6c467" stroke-width="3" stroke-linecap="round"/><rect x="17" y="49" width="6" height="23" rx="3" fill="#e6c467"/><rect x="97" y="49" width="6" height="23" rx="3" fill="#e6c467"/></g></svg>
+            <div class="motolinia-identidad"><h2 id="ump-bot-titulo">MOTOLINÍA AI</h2><small><span class="motolinia-estado-luz" aria-hidden="true"></span> Asistente de vinculación</small></div>
+            <button type="button" id="ump-bot-voz" aria-label="Activar respuestas por voz" aria-pressed="false" title="Activar voz" disabled><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
+            <button type="button" id="ump-bot-reiniciar" aria-label="Reiniciar conversación" title="Reiniciar conversación" disabled><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+            <button type="button" id="ump-bot-cerrar" aria-label="Minimizar asistente"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+        </header>
+        <div class="ump-bot-mensajes" id="ump-bot-mensajes" role="log" aria-live="polite" aria-relevant="additions text">
+            <p class="ump-bot-respuesta">¡Hola! Soy tu asistente de vinculación. Puedo ayudarte a encontrar convenios, instituciones y beneficios. ¿Qué deseas consultar?</p>
+        </div>
+        <div id="ump-bot-escribiendo" class="motolinia-escribiendo" role="status" hidden><span></span><span></span><span></span><small>Procesando tu consulta…</small></div>
+        <div class="ump-bot-opciones" aria-label="Consultas sugeridas">
+            <button type="button" data-bot-pregunta="Buscar institución"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar institución</button>
+            <button type="button" data-bot-pregunta="Consultar convenios"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Consultar convenios</button>
+            <button type="button" data-bot-pregunta="Buscar por ubicación"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Buscar por ubicación</button>
+            <button type="button" data-bot-pregunta="Consultar vigencias"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Consultar vigencias</button>
+            <button type="button" data-bot-pregunta="Consultar beneficios"><i class="fa-solid fa-gift" aria-hidden="true"></i> Beneficios</button>
+            <button type="button" data-bot-pregunta="Contacto institucional"><i class="fa-solid fa-headset" aria-hidden="true"></i> Contacto institucional</button>
+        </div>
+        <form id="ump-bot-form">
+            <button type="button" id="ump-bot-microfono" aria-label="Dictar pregunta" aria-pressed="false" title="Dictar pregunta" disabled><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
+            <input id="ump-bot-pregunta" type="text" maxlength="300" aria-label="Pregunta al asistente" placeholder="Escribe tu pregunta..." autocomplete="off" required>
+            <button type="submit" aria-label="Enviar pregunta"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+        <p id="ump-bot-estado" class="motolinia-estado" role="status" hidden></p>
+        <small class="ump-bot-pie">Asistente automatizado · No compartas datos personales.<br><em>Ardens et Lucens</em></small>
+    </section>
+    <button type="button" id="ump-bot-toggle" aria-label="Abrir asistente virtual" aria-expanded="false" aria-controls="ump-bot-panel"><svg class="motolinia-robot" viewBox="0 0 120 120" aria-hidden="true" width="48" height="48"><circle class="motolinia-orbita" cx="60" cy="60" r="55" fill="none" stroke="#d8b343" stroke-dasharray="3 7"/><g class="motolinia-robot-cuerpo"><path d="M60 32V18" stroke="#e9ca70" stroke-width="4"/><circle cx="60" cy="17" r="5" fill="#e9ca70"/><rect x="25" y="32" width="70" height="57" rx="17" fill="#e6c467"/><rect x="33" y="40" width="54" height="41" rx="11" fill="#0c2b60"/><g class="motolinia-ojos" fill="#ffe49a"><circle cx="47" cy="54" r="5"/><circle cx="73" cy="54" r="5"/></g><path class="motolinia-boca" d="M49 67Q60 77 71 67" fill="none" stroke="#e6c467" stroke-width="3" stroke-linecap="round"/><rect x="17" y="49" width="6" height="23" rx="3" fill="#e6c467"/><rect x="97" y="49" width="6" height="23" rx="3" fill="#e6c467"/></g></svg></button>
+</div>
 </body>
 
 </html>

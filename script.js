@@ -6028,28 +6028,55 @@ document.addEventListener('DOMContentLoaded',()=>{
  setInterval(()=>{if(!pausa&&!encima&&!document.hidden&&seccionActual==='inicio'&&!banner?.contains(document.activeElement))pintarSlide(slide+1);},5000);
  $$('[data-ubicacion-general]').forEach(b=>b.addEventListener('click',()=>{ubicacionGeneral=b.dataset.ubicacionGeneral;asignarValor('ubicaciones-resultados-buscar','');cambiarSeccion('ubicaciones-resultados');}));
  escuchar('ubicaciones-resultados-buscar','input',pintarUbicacionGeneral);
- const panel=elemento('ump-bot-panel'), toggle=elemento('ump-bot-toggle'), log=elemento('ump-bot-mensajes'), input=elemento('ump-bot-pregunta');
- if(!panel||!toggle||!log||!input)return;
- function abrirBot(abierto){panel.hidden=!abierto;toggle.setAttribute('aria-expanded',String(abierto));toggle.setAttribute('aria-label',abierto?'Minimizar asistente':'Abrir asistente virtual');if(abierto)input.focus();else toggle.focus();}
- function mensaje(texto,usuario=false){const p=document.createElement('p');p.className=usuario?'ump-bot-usuario':'ump-bot-respuesta';p.textContent=texto;log.append(p);return p;}
- function acceso(texto,accion){const b=document.createElement('button');b.type='button';b.textContent=texto;b.onclick=()=>{accion();abrirBot(false);};log.append(b);}
- function responder(texto){const t=normalizar(texto.trim());if(!t)return;mensaje(texto,true);input.value='';
- const items=registrosConsultaInicio();
- const encontrados=items.filter(c=>{const nombre=normalizar(c.institucion), siglas=normalizar(c.siglas||'');return (nombre.length>3&&(t.includes(nombre)||(t.length>=4&&nombre.includes(t))))||(siglas.length>=2&&t.split(/[^a-z0-9]+/).includes(siglas));});
- const ubi=Object.entries(UBICACIONES).find(([k,n])=>k!=='todos'&&normalizar(n).length>3&&t.includes(normalizar(n)));
- if(encontrados.length){mensaje('Encontré '+encontrados.length+' convenio(s).');for(const c of encontrados.slice(0,6)){const estado=ESTADOS[obtenerEstado(c)]?.nombre||'';let detalle=c.institucion+' — '+nombreCategoria(c.categoria)+'. '+estado+'. Vencimiento: '+fechaVencimiento(c)+(c.demostracion?' (Registro de prueba)':'');if(/beneficio|descuento/.test(t)){detalle+='\n'+(c.beneficios||[]).map(x=>typeof x==='string'?x:[x.porcentaje,x.titulo||x.nombre,x.descripcion].filter(Boolean).join(' ')).join('; ');}mensaje(detalle);acceso('Consultar '+c.institucion,()=>abrirDetalle(c.id));}}
- else if(ubi){mensaje('Consulta los convenios registrados en '+ubi[1]+'.');acceso('Ver ubicación',()=>{ubicacionGeneral=ubi[0];asignarValor('ubicaciones-resultados-buscar','');cambiarSeccion('ubicaciones-resultados');});}
- else if(/contact|correo|telefono/.test(t)){mensaje('Puedes comunicarte con los responsables institucionales desde Contacto.');acceso('Ir a Contacto',()=>cambiarSeccion('contacto'));}
- else if(/vigencia|vence|vencimiento|vencido/.test(t)){mensaje('Escribe el nombre o las siglas de una institución para consultar su vigencia. También puedes utilizar los filtros de Consulta.');acceso('Ir a Consulta',()=>cambiarSeccion('consulta'));}
- else if(/ubicacion|alcaldia|zona/.test(t)){mensaje('Selecciona una ubicación para consultar convenios de todas las categorías.');acceso('Ver ubicaciones',()=>cambiarSeccion('ubicaciones-general'));}
- else if(/documento|pdf/.test(t)){mensaje('Consulta los documentos disponibles en el sistema.');acceso('Ver documentos',()=>cambiarSeccion('documentos'));}
- else {const cat=Object.entries(CATEGORIAS).find(([k,v])=>t.includes(normalizar(v.nombre))||t.includes(normalizar(k.replaceAll('-',' '))));if(cat){mensaje('Puedes explorar esta categoría desde el sistema.');acceso(cat[1].nombre,()=>seleccionarCategoria(cat[0]));}else if(/convenio|categoria/.test(t)){mensaje('Disponemos de nueve categorías de convenios.');acceso('Ver categorías',()=>cambiarSeccion('dashboard'));}else{mensaje('No encontré una coincidencia. Escribe el nombre o las siglas de una institución, una alcaldía o pregunta por convenios, documentos o contacto.');acceso('Buscar en Consulta',()=>cambiarSeccion('consulta'));}}
- log.scrollTop=log.scrollHeight;
+ const panel=elemento('ump-bot-panel'), toggle=elemento('ump-bot-toggle'), log=elemento('ump-bot-mensajes'), input=elemento('ump-bot-pregunta'), root=elemento('ump-bot');
+ if(!panel||!toggle||!log||!input||!root)return;
+ const voz=elemento('ump-bot-voz'), mic=elemento('ump-bot-microfono'), reset=elemento('ump-bot-reiniciar'), form=elemento('ump-bot-form');
+ const saludo='¡Hola! Soy MOTOLINÍA AI, tu asistente de vinculación. ¿Qué deseas consultar?';
+ let contexto=[], filtro={}, modo='', hablar=false, ocupado=false, tarea=0, reconocimiento=null, escuchando=false;
+ const estado=s=>{root.dataset.estado=s;mostrar('ump-bot-escribiendo',s==='procesando');};
+ const aviso=t=>{escribir('ump-bot-estado',t);mostrar('ump-bot-estado',!!t);};
+ function detenerVoz(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
+ function abrirBot(abierto){panel.hidden=!abierto;toggle.setAttribute('aria-expanded',String(abierto));toggle.setAttribute('aria-label',abierto?'Minimizar asistente':'Abrir asistente virtual');if(abierto)input.focus();else{detenerVoz();if(escuchando)reconocimiento?.abort();toggle.focus();}}
+ function bajar(){log.scrollTop=log.scrollHeight;}
+ function mensaje(t,u=false){const p=document.createElement('p');p.className=u?'ump-bot-usuario':'ump-bot-respuesta';p.textContent=t;log.append(p);bajar();}
+ function boton(t,accion,padre=log){const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',accion);padre.append(b);return b;}
+ function acceso(t,accion,padre=log){boton(t,()=>{accion();abrirBot(false);},padre);}
+ function decir(t){mensaje(t);if(!hablar||panel.hidden||!('speechSynthesis' in window))return;detenerVoz();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.95;u.onstart=()=>estado('hablando');u.onend=u.onerror=()=>{if(!ocupado&&!escuchando)estado('disponible');};window.speechSynthesis.speak(u);}
+ const palabras=t=>normalizar(t).replace(/[^a-z0-9]+/g,' ').trim();
+ const contiene=(t,x)=>!!x&&(' '+t+' ').includes(' '+palabras(x)+' ');
+ const registros=()=>registrosConsultaInicio().filter(c=>c.publicado!==false&&c.activo!==false&&normalizar(c.visibilidad||'publico')==='publico');
+ function resultados(items,t){contexto=items.map(c=>String(c.id));decir(items.length?`Encontré ${items.length} convenio(s)${items.length>6?'. Te muestro los primeros seis':''}.`:'No encontré convenios con esos criterios. Puedes intentar otra búsqueda.');for(const c of items.slice(0,6)){const card=document.createElement('div');card.className='motolinia-resultado';const nombre=document.createElement('strong');nombre.textContent=c.institucion+(c.demostracion?' · Registro de prueba':'');card.append(nombre);const info=document.createElement('small');info.textContent=`${nombreCategoria(c.categoria)} · ${nombreUbicacion(c.ubicacion)} · ${ESTADOS[obtenerEstado(c)]?.nombre||''} · Vencimiento: ${fechaVencimiento(c)}`;card.append(info);if(/beneficio|descuento|requisito/.test(t)){const p=document.createElement('small');const arr=/requisito/.test(t)?c.requisitos:c.beneficios;p.textContent=(arr||[]).map(x=>typeof x==='string'?x:[x.porcentaje,x.titulo||x.nombre,x.descripcion].filter(Boolean).join(' ')).join('; ')||'Sin información registrada.';card.append(p);}acceso('Consultar ficha',()=>abrirDetalle(c.id),card);log.append(card);}bajar();}
+ function resolver(texto){const t=palabras(texto), items=registros();if(!datosCargados){decir('Los convenios todavía no están disponibles. Intenta nuevamente en unos momentos.');return;}
+ if(/^(hola|buenos dias|buenas tardes|buenas noches|menu|inicio|gracias)$/.test(t)){contexto=[];filtro={};modo='';decir('¡Con gusto! Puedo consultar instituciones, convenios, beneficios y vigencias.');return;}
+ if(t==='buscar institucion'){modo='institucion';filtro={};contexto=[];decir('Escribe el nombre o las siglas de la institución.');return;}
+ if(t==='buscar por ubicacion'){modo='';filtro={};contexto=[];decir('Selecciona una alcaldía o escribe su nombre.');for(const [k,n] of Object.entries(UBICACIONES))if(k!=='todos')boton(n,()=>responder(n));return;}
+ if(t==='consultar convenios'){modo='';filtro={};contexto=[];decir('Selecciona una categoría.');for(const [k,v] of Object.entries(CATEGORIAS))boton(v.nombre,()=>responder(k.replaceAll('-',' ')));return;}
+ if(t==='consultar vigencias'){modo='';filtro={};contexto=[];decir('¿Qué estado deseas consultar?');for(const v of ['Vigentes','Por vencer','Vencidos','Pendientes','Indefinidos'])boton(v,()=>responder(v));return;}
+ if(/contacto institucional|^contacto$/.test(t)){decir('Consulta los canales de contacto institucional.');acceso('Ir a Contacto',()=>cambiarSeccion('contacto'));return;}
+ if(/como registrar|como agregar|nuevo convenio/.test(t)){decir('En Registro, selecciona una institución existente o registra una nueva, elige la categoría y completa los campos. El registro actual es local al navegador.');return;}
+ const ubi=Object.entries(UBICACIONES).find(([k,n])=>k!=='todos'&&contiene(t,n));
+ const aliases={'prepas-semillero':/\b(prepa\w*|preparatoria\w*)\b/,'gubernamentales':/gubernamental\w*/,'empresariales':/empresarial\w*/,'beneficios':/beneficio\w*|descuento\w*/,'academico':/academico\w*/,'intercambio':/intercambio/,'servicio-social':/servicio social/,'practicas-profesionales':/practica\w*/,'bolsa-de-trabajo':/bolsa de trabajo/};
+ const cat=Object.keys(aliases).find(k=>aliases[k].test(t));
+ const est=/por vencer|proxim\w* a vencer/.test(t)?'por-vencer':/\bvencid\w*/.test(t)?'vencido':/\bpendiente\w*/.test(t)?'pendiente':/\bindefinid\w*/.test(t)?'indefinido':/\bvigentes?\b/.test(t)?'vigente':'';
+ const nombres=items.filter(c=>contiene(t,c.institucion)||contiene(t,c.siglas)||(t.length>=3&&palabras(c.institucion).includes(t)));
+ const seguimiento=/^(y |tambien |cuando |que beneficios|que requisitos|cual es|cuantos |cuantas |tiene )/.test(t)||/^(vigencia|vencimiento|beneficios|requisitos)$/.test(t);
+ if(nombres.length){modo='';filtro={ids:nombres.map(c=>String(c.id))};if(ubi)filtro.ubi=ubi[0];if(est)filtro.est=est; if(cat&&cat!=='beneficios')filtro.cat=cat;}
+ else if(seguimiento&&contexto.length){filtro={ids:contexto};if(ubi)filtro.ubi=ubi[0];if(est)filtro.est=est;if(cat&&cat!=='beneficios')filtro.cat=cat;}
+ else if(ubi||cat||est){modo='';filtro={ubi:ubi?.[0],cat,est};}
+ else if(/documento|pdf/.test(t)){decir('Puedes consultar los documentos disponibles.');acceso('Ver documentos',()=>cambiarSeccion('documentos'));return;}
+ else {contexto=[];filtro={};decir(modo==='institucion'?'No encontré esa institución. Prueba con sus siglas o nombre completo.':'No pude identificar tu consulta. Escribe una institución, alcaldía, categoría o estado de vigencia.');return;}
+ const encontrados=items.filter(c=>(!filtro.ids||filtro.ids.includes(String(c.id)))&&(!filtro.ubi||c.ubicacion===filtro.ubi)&&(!filtro.cat||c.categoria===filtro.cat)&&(!filtro.est||obtenerEstado(c)===filtro.est));resultados(encontrados,t);
  }
+ function responder(texto){texto=String(texto||'').trim().slice(0,300);if(!texto||ocupado)return;detenerVoz();if(escuchando)reconocimiento?.abort();mensaje(texto,true);input.value='';ocupado=true;estado('procesando');const token=++tarea;setTimeout(()=>{if(token!==tarea)return;ocupado=false;estado('disponible');try{resolver(texto);}catch(e){console.error('MOTOLINÍA AI:',e);decir('No fue posible completar la consulta. Intenta nuevamente.');}},350);}
  toggle.onclick=()=>abrirBot(panel.hidden);escuchar('ump-bot-cerrar','click',()=>abrirBot(false));escuchar('inicio-abrir-bot','click',()=>abrirBot(true));
  $$('[data-bot-pregunta]').forEach(b=>b.addEventListener('click',()=>responder(b.dataset.botPregunta)));
- elemento('ump-bot-form').addEventListener('submit',e=>{e.preventDefault();responder(input.value);});
- panel.addEventListener('keydown',e=>{if(e.key==='Escape')abrirBot(false);});
+ form?.addEventListener('submit',e=>{e.preventDefault();responder(input.value);});panel.addEventListener('keydown',e=>{if(e.key==='Escape')abrirBot(false);});
+ if(reset){reset.disabled=false;reset.onclick=()=>{++tarea;ocupado=false;detenerVoz();if(escuchando)reconocimiento?.abort();contexto=[];filtro={};modo='';log.replaceChildren();input.value='';aviso('');estado('disponible');mensaje(saludo);};}
+ if(voz&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){voz.disabled=false;voz.onclick=()=>{hablar=!hablar;voz.setAttribute('aria-pressed',String(hablar));voz.setAttribute('aria-label',hablar?'Desactivar voz':'Activar voz');voz.querySelector('i').className='fa-solid '+(hablar?'fa-volume-high':'fa-volume-xmark');if(!hablar){detenerVoz();if(!ocupado&&!escuchando)estado('disponible');}aviso(hablar?'Respuestas por voz activadas.':'Respuestas por voz desactivadas.');};}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(mic&&SR){mic.disabled=false;mic.onclick=()=>{if(ocupado)return;if(escuchando){reconocimiento.stop();return;}detenerVoz();reconocimiento=new SR();reconocimiento.lang='es-MX';reconocimiento.interimResults=false;reconocimiento.onstart=()=>{escuchando=true;mic.setAttribute('aria-pressed','true');estado('escuchando');aviso('Escuchando…');};reconocimiento.onresult=e=>{input.value=e.results[0][0].transcript;aviso('Revisa tu pregunta y pulsa Enviar.');};reconocimiento.onerror=()=>aviso('No se pudo usar el micrófono. Revisa los permisos o escribe tu pregunta.');reconocimiento.onend=()=>{escuchando=false;mic.setAttribute('aria-pressed','false');if(!ocupado)estado('disponible');};try{reconocimiento.start();}catch(e){aviso('No se pudo iniciar el micrófono.');}};}
+ else if(mic)mic.title='Dictado no compatible con este navegador';
+ estado('disponible');
 });
 /* HISTORIAL GLOBAL DE NAVEGACIÓN DEL PORTAL — History API */
 let historialDespuesDeNavegar = () => {};

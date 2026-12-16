@@ -5675,3 +5675,82 @@ button.prepa-opcion:focus-visible {
 #reportes .alianzas-fila:nth-child(7) { --alianza-orden: 6; }
 #reportes .alianzas-fila:nth-child(8) { --alianza-orden: 7; }
 #reportes .alianzas-fila:nth-child(9) { --alianza-orden: 8; }
+
+/* ==================================================
+   MOTOLINÍA AI — ASISTENTE INTERACTIVO
+================================================== */
+.motolinia-ai .ump-bot-panel {
+    width: min(410px, calc(100vw - 32px));
+    max-height: calc(100dvh - 110px);
+    border-radius: 20px;
+    box-shadow: 0 18px 55px #071d4340;
+    animation: motolinia-entrada .25s ease-out;
+}
+.motolinia-ai .ump-bot-header {
+    gap: 7px;
+    padding: 12px;
+    background: radial-gradient(ellipse at 10% 0%, #254e80, #071d43 75%);
+}
+.motolinia-ai .motolinia-identidad { flex: 1; min-width: 0; }
+.motolinia-ai .ump-bot-header h2 { font-size: 16px; letter-spacing: .5px; color: #ffe49a; margin: 0; }
+.motolinia-ai .ump-bot-header small { font-size: 10px; }
+.motolinia-ai .ump-bot-header button {
+    flex: 0 0 32px; height: 32px; padding: 0; display: grid; place-items: center;
+    color: #fff; background: #ffffff12; border: 1px solid #ffffff25; border-radius: 9px;
+    transition: background .2s, color .2s;
+}
+.motolinia-ai .ump-bot-header button:hover:not(:disabled),
+.motolinia-ai .ump-bot-header button[aria-pressed="true"] { background: #e6c467; color: #071d43; }
+.motolinia-ai .motolinia-robot { flex-shrink: 0; overflow: visible; }
+.motolinia-ai .motolinia-orbita { transform-origin: 60px 60px; animation: motolinia-orbita 9s linear infinite; }
+.motolinia-ai .motolinia-robot-cuerpo { animation: motolinia-flotar 3s ease-in-out infinite; }
+.motolinia-ai .motolinia-ojos { transform-origin: 60px 54px; animation: motolinia-parpadear 4.7s infinite; }
+.motolinia-ai .motolinia-estado-luz { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #75d7a1; margin-right: 3px; box-shadow: 0 0 7px #75d7a188; }
+.motolinia-ai #ump-bot-toggle { background: radial-gradient(circle at 30% 20%, #244f87, #071d43); box-shadow: 0 6px 22px #071d4350, 0 0 0 4px #d8b34322; }
+.motolinia-ai #ump-bot-toggle svg { width: 90%; height: 90%; }
+.motolinia-ai .ump-bot-mensajes { height: 290px; min-height: 60px; flex: 1 1 290px; background: #f3f6fb; padding: 15px; }
+.motolinia-ai .ump-bot-mensajes > * { flex-shrink: 0; }
+.motolinia-ai .ump-bot-respuesta { background: #fff; border: 1px solid #dce2eb; border-radius: 4px 14px 14px 14px; box-shadow: 0 2px 7px #071d4309; }
+.motolinia-ai .ump-bot-usuario, .motolinia-ai .ump-bot-pregunta { border-radius: 14px 4px 14px 14px; }
+.motolinia-ai .ump-bot-opciones { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; padding: 10px 12px; flex-shrink: 0; }
+.motolinia-ai .ump-bot-opciones button { display: flex; align-items: center; gap: 7px; text-align: left; min-height: 36px; font-size: 11px; font-weight: 600; border-color: #dce2eb; transition: background .2s, border-color .2s; }
+.motolinia-ai .ump-bot-opciones button i { color: #9b7621; width: 16px; text-align: center; }
+.motolinia-ai #ump-bot-form { flex-shrink: 0; gap: 6px; }
+.motolinia-ai #ump-bot-microfono { background: #eaf0f8; color: #0c2b60; }
+.motolinia-ai #ump-bot-microfono[aria-pressed="true"] { background: #b93636; color: #fff; animation: motolinia-pulso 1.3s infinite; }
+.motolinia-ai #ump-bot-pregunta:focus { border-color: #b38d29; }
+.motolinia-ai .motolinia-escribiendo { display: flex; align-items: center; gap: 4px; padding: 8px 15px; background: #f3f6fb; color: #53647b; flex-shrink: 0; }
+.motolinia-ai .motolinia-escribiendo span { width: 6px; height: 6px; border-radius: 50%; background: #b38d29; animation: motolinia-puntos 1.2s infinite; }
+.motolinia-ai .motolinia-escribiendo span:nth-child(2) { animation-delay: .15s; }
+.motolinia-ai .motolinia-escribiendo span:nth-child(3) { animation-delay: .3s; }
+.motolinia-ai .motolinia-escribiendo small { margin-left: 5px; font-size: 11px; }
+.motolinia-ai .motolinia-estado { padding: 4px 12px; font-size: 11px; color: #53647b; overflow-wrap: anywhere; }
+.motolinia-ai .ump-bot-pie { flex-shrink: 0; line-height: 1.5; }
+.motolinia-ai .ump-bot-pie em { color: #8b681b; }
+/* Estados que activará JavaScript mediante data-estado en #ump-bot. */
+.motolinia-ai[data-estado="escuchando"] .motolinia-orbita,
+.motolinia-ai[data-estado="procesando"] .motolinia-orbita { animation-duration: 1.8s; stroke: #ffe49a; }
+.motolinia-ai[data-estado="hablando"] .motolinia-boca { transform-origin: 60px 70px; animation: motolinia-hablar .35s ease-in-out infinite alternate; }
+.motolinia-ai .motolinia-resultado { display: grid; gap: 5px; padding: 12px; background: white; border: 1px solid #dce2eb; border-left: 3px solid #d8b343; border-radius: 10px; overflow-wrap: anywhere; }
+.motolinia-ai .motolinia-resultado strong { color: #0c2b60; font-size: 13px; }
+.motolinia-ai .motolinia-resultado small { color: #53647b; }
+.motolinia-ai .motolinia-resultado button { text-align: center; background: #0c2b60; color: white; }
+.motolinia-ai .motolinia-resultado button:hover { background: #17447e; color: white; }
+@keyframes motolinia-entrada { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes motolinia-orbita { to { transform: rotate(360deg); } }
+@keyframes motolinia-flotar { 50% { transform: translateY(-3px); } }
+@keyframes motolinia-parpadear { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.12); } }
+@keyframes motolinia-puntos { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes motolinia-pulso { 50% { box-shadow: 0 0 0 5px #b9363625; } }
+@keyframes motolinia-hablar { to { transform: scaleY(1.65); } }
+@media (max-width: 480px) {
+    .motolinia-ai .ump-bot-panel { width: calc(100vw - 32px); max-height: calc(100dvh - 96px); }
+    .motolinia-ai .ump-bot-header { gap: 5px; padding: 9px; }
+    .motolinia-ai .ump-bot-header .motolinia-robot { width: 38px; height: 38px; }
+    .motolinia-ai .ump-bot-header button { flex-basis: 29px; }
+    .motolinia-ai .ump-bot-header h2 { font-size: 14px; }
+}
+@media (max-height: 520px) { .motolinia-ai .ump-bot-opciones { max-height: 84px; overflow-y: auto; } }
+@media (prefers-reduced-motion: reduce) {
+    .motolinia-ai *, .motolinia-ai *::before, .motolinia-ai *::after { animation: none !important; transition: none !important; }
+}
