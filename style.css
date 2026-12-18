@@ -5818,3 +5818,1248 @@ button.prepa-opcion:focus-visible {
 @media(prefers-reduced-motion:reduce) {
  .motolinia-ai *, .motolinia-ai *::before, .motolinia-ai *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* ==========================================================
+   FICHA EDITABLE · PREPAS SEMILLERO
+   Todos los selectores se limitan a la nueva ficha.
+   El JavaScript controla los modos consulta, alta y edición.
+========================================================== */
+
+#ficha-prepa {
+    --prepa-azul: #0b3975;
+    --prepa-texto: #10254b;
+    --prepa-borde: #cbd5e2;
+    --prepa-fondo: #f1f5fa;
+    --ficha-borde-campo: #bdcbe0;
+    --ficha-foco: #b38d29;
+    color: var(--prepa-texto);
+    min-width: 0;
+}
+
+#ficha-prepa [hidden] {
+    display: none !important;
+}
+
+#ficha-prepa .ficha-prepa-encabezado {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+#ficha-prepa .prepa-identidad {
+    flex: 1 1 270px;
+    min-width: 0;
+}
+
+#ficha-prepa .ficha-prepa-acciones,
+#ficha-prepa .ficha-prepa-acciones-final {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+#ficha-prepa .ficha-prepa-acciones .btn,
+#ficha-prepa .ficha-prepa-acciones-final .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#ficha-prepa #ficha-prepa-guardar {
+    background: linear-gradient(105deg,#0b3975,#164988);
+    border-color: #0b3975;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(12,43,96,.14);
+}
+
+#ficha-prepa #ficha-prepa-guardar:hover:not(:disabled) {
+    background: #071d43;
+}
+
+/* El fieldset agrupa la ficha completa y permite bloquear la captura en consulta. */
+#ficha-prepa .ficha-prepa-captura {
+    display: block;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+}
+
+#ficha-prepa .ficha-prepa-legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#ficha-prepa .ficha-prepa-panel {
+    margin-top: 7px;
+    background: linear-gradient(142deg,#fafbfd,#edf3fa);
+    border: 1px solid var(--prepa-borde);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(12,43,96,.045);
+    min-width: 0;
+}
+
+#ficha-prepa .ficha-prepa-panel > .prepa-panel-titulo {
+    min-height: 36px;
+    min-width: 190px;
+    max-width: 100%;
+    padding: 7px 18px;
+    gap: 10px;
+    top: -7px;
+    background: linear-gradient(105deg,#082d66,#0d407f);
+    border-radius: 8px 8px 8px 0;
+    box-shadow: 0 2px 5px rgba(12,43,96,.08);
+}
+
+#ficha-prepa .ficha-prepa-panel .prepa-panel-titulo h3 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#ficha-prepa .ficha-prepa-panel .prepa-panel-titulo i {
+    font-size: 18px;
+}
+
+#ficha-prepa .ficha-prepa-panel > .prepa-panel-contenido {
+    padding: 8px 18px 18px;
+}
+
+/* Campos amplios y agrupados como una ficha, no como un formulario largo. */
+#ficha-prepa .ficha-prepa-campos {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-items: start;
+    gap: 12px;
+    min-width: 0;
+}
+
+#ficha-prepa .ficha-prepa-datos {
+    grid-template-columns: minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);
+    gap: 12px 18px;
+}
+
+#ficha-prepa .ficha-prepa-vigencia {
+    display: grid;
+    grid-template-columns: minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);
+    align-items: end;
+    border-top: 1px solid #dce4ee;
+    margin-top: 14px;
+    padding-top: 13px;
+    gap: 12px 18px;
+}
+
+#ficha-prepa .ficha-prepa-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 41px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--prepa-texto);
+    cursor: pointer;
+}
+
+#ficha-prepa .ficha-prepa-check input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    accent-color: var(--prepa-azul);
+}
+
+#ficha-prepa .ficha-prepa-campo {
+    gap: 5px;
+    min-width: 0;
+}
+
+#ficha-prepa .ficha-prepa-campo > label,
+#ficha-prepa .ficha-prepa-campo > .prepa-etiqueta {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--prepa-texto);
+}
+
+#ficha-prepa .ficha-prepa-campo > input:not([type="checkbox"]):not([type="radio"]),
+#ficha-prepa .ficha-prepa-campo > select,
+#ficha-prepa .ficha-prepa-campo > textarea,
+#ficha-prepa .ficha-prepa-tabla input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    border: 1px solid var(--ficha-borde-campo);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--prepa-texto);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: border-color .18s,box-shadow .18s,background-color .18s;
+}
+
+#ficha-prepa #ficha-prepa-nombre {
+    font-weight: 700;
+}
+
+#ficha-prepa .ficha-prepa-campo > textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+#ficha-prepa .ficha-prepa-campo > input:focus-visible,
+#ficha-prepa .ficha-prepa-campo > select:focus-visible,
+#ficha-prepa .ficha-prepa-campo > textarea:focus-visible,
+#ficha-prepa .ficha-prepa-tabla input:focus-visible {
+    outline: 2px solid var(--ficha-foco);
+    outline-offset: 1px;
+    border-color: var(--ficha-foco);
+    background-color: #fffcf3;
+    box-shadow: 0 0 0 3px rgba(216,179,67,.16);
+}
+
+#ficha-prepa .ficha-prepa-campo > input:disabled,
+#ficha-prepa .ficha-prepa-campo > select:disabled,
+#ficha-prepa .ficha-prepa-campo > textarea:disabled,
+#ficha-prepa .ficha-prepa-tabla input:disabled,
+#ficha-prepa .ficha-prepa-campo > input[readonly] {
+    opacity: 1;
+    cursor: default;
+    color: var(--prepa-texto);
+    -webkit-text-fill-color: var(--prepa-texto);
+    background: #e7edf5;
+    border-color: #d4deea;
+}
+
+/* Indicador calculado de vigencia. */
+#ficha-prepa #ficha-prepa-estado {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    min-height: 41px;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: normal;
+    background: #e4ebf4;
+    color: #44556d;
+}
+
+#ficha-prepa #ficha-prepa-estado::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+#ficha-prepa #ficha-prepa-estado.vigente,
+#ficha-prepa #ficha-prepa-estado.activo,
+#ficha-prepa #ficha-prepa-estado[data-estado="vigente"] {
+    background: #dcf3e4;
+    border-color: #b5dfc3;
+    color: #176137;
+}
+
+#ficha-prepa #ficha-prepa-estado.por-vencer,
+#ficha-prepa #ficha-prepa-estado[data-estado="por-vencer"] {
+    background: #fff0c9;
+    border-color: #ebd18a;
+    color: #765504;
+}
+
+#ficha-prepa #ficha-prepa-estado.vencido,
+#ficha-prepa #ficha-prepa-estado[data-estado="vencido"] {
+    background: #fae0e0;
+    border-color: #eac3c3;
+    color: #9c3131;
+}
+
+#ficha-prepa #ficha-prepa-estado.indefinido,
+#ficha-prepa #ficha-prepa-estado[data-estado="indefinido"] {
+    background: #e0ecfc;
+    border-color: #bcd1ef;
+    color: #235489;
+}
+
+#ficha-prepa #ficha-prepa-estado.pendiente,
+#ficha-prepa #ficha-prepa-estado.sin-vigencia,
+#ficha-prepa #ficha-prepa-estado[data-estado="pendiente"],
+#ficha-prepa #ficha-prepa-estado[data-estado="sin-vigencia"] {
+    background: #e4ebf4;
+    border-color: #cad5e3;
+    color: #44556d;
+}
+
+/* Dos columnas de fichas, tal como en la vista de Prepas semillero. */
+#ficha-prepa .ficha-prepa-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+    gap: 22px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#ficha-prepa .prepa-columna {
+    gap: 20px;
+    min-width: 0;
+}
+
+#ficha-prepa .ficha-prepa-domicilio {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+}
+
+#ficha-prepa .ficha-prepa-domicilio .ficha-prepa-campo:first-child,
+#ficha-prepa .ficha-prepa-domicilio .ficha-prepa-campo:last-child {
+    grid-column: 1 / -1;
+}
+
+#ficha-prepa #ficha-prepa-ubicacion-adicional {
+    margin-top: 12px;
+}
+
+/* Sí / No: toda la pastilla es pulsable y el valor seleccionado queda dorado. */
+#ficha-prepa .ficha-prepa-actividad {
+    display: grid;
+    grid-template-columns: 25px minmax(0,1fr) auto;
+    gap: 10px;
+    min-height: 55px;
+    padding: 10px 0;
+}
+
+#ficha-prepa .ficha-prepa-actividad .prepa-actividad-nombre {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#ficha-prepa .ficha-prepa-opciones {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+#ficha-prepa .ficha-prepa-opciones .prepa-opcion {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 55px;
+    width: auto;
+    min-height: 35px;
+    padding: 6px 9px;
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid #bccbde;
+    color: var(--prepa-texto);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .18s,background-color .18s;
+}
+
+#ficha-prepa .ficha-prepa-opciones input {
+    accent-color: #0b3975;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    margin: 0;
+}
+
+#ficha-prepa .ficha-prepa-opciones .prepa-opcion:has(input:checked),
+#ficha-prepa .ficha-prepa-opciones .prepa-opcion.activo,
+#ficha-prepa .ficha-prepa-opciones .prepa-opcion.seleccionado {
+    background: linear-gradient(105deg,#ffeaa8,#ead078);
+    border-color: #c5a243;
+    font-weight: 700;
+}
+
+#ficha-prepa .ficha-prepa-opciones .prepa-opcion:has(input:focus-visible) {
+    outline: 2px solid var(--ficha-foco);
+    outline-offset: 3px;
+}
+
+#ficha-prepa .ficha-prepa-captura:disabled .prepa-opcion {
+    cursor: default;
+}
+
+/* Pláticas realizadas. */
+#ficha-prepa #ficha-prepa-agregar-platica {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 9px;
+    min-height: 37px;
+    border-radius: 7px;
+}
+
+#ficha-prepa #ficha-prepa-lista-platicas {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+}
+
+#ficha-prepa #ficha-prepa-lista-platicas > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #d6e0ec;
+    color: var(--prepa-texto);
+    font-size: 12px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+/* Alumnos inscritos: cantidades agregadas, tabla editable y total visible. */
+#ficha-prepa .ficha-prepa-alumnos-barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+#ficha-prepa .ficha-prepa-alumnos-barra .ficha-prepa-campo {
+    flex: 0 1 210px;
+}
+
+#ficha-prepa #ficha-prepa-total-alumnos {
+    color: #0b3975;
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: #fff;
+}
+
+#ficha-prepa #ficha-prepa-agregar-alumnos {
+    min-height: 39px;
+    border-radius: 7px;
+}
+
+#ficha-prepa .ficha-prepa-tabla {
+    width: 100%;
+    min-width: 510px;
+}
+
+#ficha-prepa .ficha-prepa-tabla th {
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#ficha-prepa .ficha-prepa-tabla th:first-child { width: 42%; }
+#ficha-prepa .ficha-prepa-tabla th:nth-child(2) { width: 30%; }
+#ficha-prepa .ficha-prepa-tabla th:nth-child(3) { width: 18%; }
+#ficha-prepa .ficha-prepa-tabla th:last-child { width: 10%; text-align: center; }
+#ficha-prepa .ficha-prepa-tabla td { padding: 8px 10px; }
+#ficha-prepa .ficha-prepa-tabla input { min-height: 37px; font-size: 13px; }
+#ficha-prepa .ficha-prepa-tabla td[colspan] { padding: 18px; text-align: center; }
+
+#ficha-prepa .ficha-prepa-quitar-alumno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #e7c2c3;
+    border-radius: 6px;
+    background: #fff;
+    color: #a52f38;
+}
+
+#ficha-prepa .ficha-prepa-quitar-alumno:hover:not(:disabled) {
+    background: #fae4e6;
+}
+#ficha-prepa .prepa-aviso-privacidad {
+    margin: 12px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #52627a;
+}
+
+/* Los campos menos frecuentes se mantienen disponibles sin saturar la ficha. */
+#ficha-prepa .ficha-prepa-adicional {
+    margin-top: 20px;
+}
+#ficha-prepa .ficha-prepa-adicional > summary {
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--prepa-azul);
+    cursor: pointer;
+}
+#ficha-prepa .ficha-prepa-adicional[open] > summary {
+    border-bottom: 1px solid var(--prepa-borde);
+    background: rgba(255,255,255,.55);
+}
+#ficha-prepa .ficha-prepa-adicional > .prepa-panel-contenido {
+    padding-top: 17px;
+}
+#ficha-prepa .ficha-prepa-adicional .ficha-prepa-campos {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+#ficha-prepa .ficha-prepa-adicional .ficha-prepa-campo:has(textarea) {
+    grid-column: 1 / -1;
+}
+#ficha-prepa .ficha-prepa-archivos {
+    margin-top: 16px;
+}
+#ficha-prepa .ficha-prepa-archivos input[type="file"] {
+    padding: 6px;
+    font-size: 12px;
+}
+#ficha-prepa .ficha-prepa-archivos input[type="file"]::file-selector-button {
+    padding: 6px 9px;
+    margin-right: 7px;
+    border: 0;
+    border-radius: 4px;
+    background: #e8eff9;
+    color: var(--prepa-azul);
+    font-weight: 700;
+    cursor: pointer;
+}
+#ficha-prepa #ficha-prepa-archivo-actual {
+    margin-top: 10px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#ficha-prepa #ficha-prepa-mensaje {
+    margin: 16px 0 0;
+    padding: 12px 15px;
+    color: #12365e;
+    background: #eaf1fc;
+    border: 1px solid #c7d8f0;
+    border-left: 4px solid #0b3975;
+    border-radius: 7px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+#ficha-prepa #ficha-prepa-mensaje.error,
+#ficha-prepa #ficha-prepa-mensaje[data-tipo="error"] {
+    background: #fff0f0;
+    border-color: #e9c1c1;
+    border-left-color: #b93636;
+    color: #952d2d;
+}
+#ficha-prepa #ficha-prepa-mensaje.exito,
+#ficha-prepa #ficha-prepa-mensaje[data-tipo="exito"] {
+    background: #eaf8ed;
+    border-color: #bddfc5;
+    border-left-color: #237b49;
+    color: #176137;
+}
+#ficha-prepa .ficha-prepa-acciones-final {
+    justify-content: flex-end;
+    padding: 16px 0 8px;
+}
+
+/* Ajustes por espacio de pantalla. */
+@media (max-width: 1250px) {
+    #ficha-prepa .ficha-prepa-datos,
+    #ficha-prepa .ficha-prepa-vigencia { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #ficha-prepa .ficha-prepa-grid { gap: 16px; }
+    #ficha-prepa .ficha-prepa-panel > .prepa-panel-contenido { padding: 8px 14px 15px; }
+    #ficha-prepa .ficha-prepa-actividad { grid-template-columns: 23px minmax(0,1fr); }
+    #ficha-prepa .ficha-prepa-opciones { grid-column: 2; }
+}
+@media (max-width: 850px) {
+    #ficha-prepa .ficha-prepa-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+    #ficha-prepa .ficha-prepa-actividad { grid-template-columns: 25px minmax(0,1fr) auto; }
+    #ficha-prepa .ficha-prepa-opciones { grid-column: auto; }
+    #ficha-prepa .prepa-identidad { flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+    #ficha-prepa .ficha-prepa-encabezado { gap: 13px; }
+    #ficha-prepa .prepa-identidad h2 { font-size: 26px; }
+    #ficha-prepa .prepa-identidad p { font-size: 13px; }
+    #ficha-prepa .prepa-icono-principal { width: 46px; height: 46px; }
+    #ficha-prepa .prepa-icono-principal i { font-size: 36px; }
+    #ficha-prepa .prepa-linea-dorada { height: 46px; }
+    #ficha-prepa .ficha-prepa-acciones { width: 100%; gap: 7px; }
+    #ficha-prepa .ficha-prepa-acciones .btn { flex: 1 1 120px; min-height: 43px; }
+    #ficha-prepa .ficha-prepa-datos,
+    #ficha-prepa .ficha-prepa-vigencia,
+    #ficha-prepa .ficha-prepa-adicional .ficha-prepa-campos { grid-template-columns: minmax(0,1fr); }
+    #ficha-prepa .ficha-prepa-check { min-height: 32px; }
+    #ficha-prepa .ficha-prepa-panel > .prepa-panel-contenido { padding: 8px 12px 14px; }
+    #ficha-prepa .ficha-prepa-campo > input:not([type="checkbox"]):not([type="radio"]),
+    #ficha-prepa .ficha-prepa-campo > select,
+    #ficha-prepa .ficha-prepa-campo > textarea { font-size: 16px; min-height: 44px; }
+    #ficha-prepa .ficha-prepa-actividad { grid-template-columns: 23px minmax(0,1fr); }
+    #ficha-prepa .ficha-prepa-opciones { grid-column: 2; }
+    #ficha-prepa .ficha-prepa-opciones .prepa-opcion { min-height: 40px; }
+    #ficha-prepa .ficha-prepa-alumnos-barra { align-items: stretch; }
+    #ficha-prepa .ficha-prepa-alumnos-barra .ficha-prepa-campo { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #ficha-prepa *, #ficha-prepa *::before, #ficha-prepa *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================
+   FICHA COMPACTA DE EDICIÓN · PREPAS SEMILLERO
+   Distribución de la referencia: pestañas azules, captura
+   directa, dos columnas y una tabla a todo lo ancho.
+========================================================== */
+
+#ficha-prepa .ficha-prepa-encabezado { margin-bottom: 18px; gap: 12px; }
+#ficha-prepa .ficha-prepa-acciones { gap: 10px; }
+#ficha-prepa .ficha-prepa-panel {
+    margin-top: 6px;
+    background: linear-gradient(130deg,#f8faff,#edf3fa);
+    box-shadow: none;
+}
+#ficha-prepa .ficha-prepa-panel > .prepa-panel-titulo {
+    min-height: 32px;
+    padding: 5px 17px;
+    border-radius: 8px 8px 8px 0;
+}
+#ficha-prepa .ficha-prepa-panel .prepa-panel-titulo h3 {font-size: 16px;}
+#ficha-prepa .ficha-prepa-panel > .prepa-panel-contenido {padding: 4px 15px 12px;}
+#ficha-prepa .ficha-prepa-campos {gap: 6px 12px;}
+#ficha-prepa .ficha-prepa-datos {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,.85fr);
+    align-items: start;
+    gap: 4px 16px;
+}
+#ficha-prepa .ficha-prepa-panel-completo > .prepa-panel-contenido > .ficha-prepa-datos > .ficha-prepa-campo:not(:last-child) {
+    padding-right: 14px;
+    border-right: 2px solid #e4c86d;
+}
+#ficha-prepa .ficha-prepa-campo {gap: 3px;}
+#ficha-prepa .ficha-prepa-campo > label,
+#ficha-prepa .ficha-prepa-campo > .prepa-etiqueta {font-size: 13px;}
+#ficha-prepa .ficha-prepa-campo > input:not([type="checkbox"]):not([type="radio"]),
+#ficha-prepa .ficha-prepa-campo > select,
+#ficha-prepa .ficha-prepa-tabla input {
+    min-height: 30px;
+    padding: 5px 9px;
+    background: #f0f4f9;
+    border-color: #bfccdc;
+    border-radius: 6px;
+    font-size: 13px;
+}
+#ficha-prepa .ficha-prepa-campo > input:not([type="checkbox"]):not([type="radio"]):not(:disabled):not([readonly]),
+#ficha-prepa .ficha-prepa-campo > select:not(:disabled),
+#ficha-prepa .ficha-prepa-tabla input:not(:disabled) {
+    background: #fff;
+}
+#ficha-prepa #ficha-prepa-nombre {font-weight: 800;font-size:15px;}
+#ficha-prepa #ficha-prepa-estado {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-height: 30px;
+}
+#ficha-prepa #ficha-prepa-estado::before {content: none;}
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 7px;
+    background: #f3f6fb;
+    border: 1px solid #cad4e2;
+    border-radius: 15px;
+    min-height: 27px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #223b61;
+}
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion.seleccionado {font-weight: 700;}
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion.seleccionado.vigente {background:#c8eccb;border-color:#b1debb;color:#205b2f;}
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion.seleccionado.vencido {background:#f7d6d8;border-color:#ebbdc0;color:#972e35;}
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion.seleccionado.indefinido {background:#dceafa;border-color:#c2d6f0;color:#225489;}
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion.seleccionado.por-vencer {background:#fff0bd;border-color:#e8cf7d;color:#79580c;}
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion.seleccionado.pendiente,
+#ficha-prepa #ficha-prepa-estado .ficha-estado-opcion.seleccionado.sin-vigencia {background:#e0e7f0;border-color:#c6d3e3;color:#465b76;}
+#ficha-prepa .ficha-prepa-grid {
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+    gap: 22px;
+    margin: 14px 0;
+}
+#ficha-prepa .prepa-columna {gap: 13px;}
+#ficha-prepa .ficha-prepa-contacto {gap: 4px;}
+#ficha-prepa .ficha-prepa-contacto .ficha-prepa-campo {
+    display: grid;
+    grid-template-columns: 84px minmax(0,1fr);
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+#ficha-prepa .ficha-prepa-contacto .ficha-prepa-campo > input {
+    grid-column: 2;
+    grid-row: 1;
+}
+#ficha-prepa .ficha-prepa-contacto .ficha-prepa-campo > label {
+    grid-column: 1;
+    grid-row: 1;
+}
+/* El icono comparte la celda del campo, sin invadir el texto. */
+#ficha-prepa .ficha-prepa-contacto .ficha-prepa-campo > .ficha-prepa-contacto-icono {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    align-self: center;
+    margin-inline-start: 10px;
+    width: 16px;
+    text-align: center;
+    pointer-events: none;
+    color: #0b3975;
+    font-size: 14px;
+    line-height: 1;
+    z-index: 1;
+}
+#ficha-prepa .ficha-prepa-contacto .ficha-prepa-campo > .ficha-prepa-contacto-icono + input {
+    padding-inline-start: 36px;
+}
+#ficha-prepa .ficha-prepa-direccion-linea {
+    display:grid;
+    grid-template-columns:22px minmax(0,1fr);
+    align-items:start;
+    gap:8px;
+}
+#ficha-prepa .ficha-prepa-direccion-linea > i {font-size:19px;color:var(--prepa-azul);padding-top:6px;}
+#ficha-prepa #ficha-prepa-domicilio-texto {
+    width:100%;
+    min-width:0;
+    min-height:74px;
+    padding:6px 8px;
+    border:1px solid #becbdb;
+    border-radius:6px;
+    background:#fff;
+    color:var(--prepa-texto);
+    font-size:13px;
+    line-height:1.4;
+    resize:vertical;
+}
+#ficha-prepa #ficha-prepa-domicilio-texto:disabled {
+    border-color:transparent;
+    background:transparent;
+    -webkit-text-fill-color:var(--prepa-texto);
+    opacity:1;
+    resize:none;
+}
+#ficha-prepa #ficha-prepa-domicilio-texto:focus-visible {
+    outline:2px solid var(--ficha-foco);
+    outline-offset:1px;
+}
+#ficha-prepa .ficha-prepa-ajustes {
+    margin-top:7px;
+    font-size:11px;
+    color:#365274;
+}
+#ficha-prepa .ficha-prepa-ajustes > summary {cursor:pointer;font-weight:600;padding:2px 0;}
+#ficha-prepa .ficha-prepa-ajustes[open] > summary {margin-bottom:7px;}
+#ficha-prepa .ficha-prepa-ajustes .ficha-prepa-datos {grid-template-columns:repeat(3,minmax(0,1fr));}
+#ficha-prepa .ficha-prepa-ajustes .ficha-prepa-vigencia {margin-top:8px;padding-top:7px;}
+#ficha-prepa .ficha-prepa-ajustes .ficha-prepa-check {min-height:29px;}
+#ficha-prepa .ficha-prepa-actividad {
+    grid-template-columns:24px minmax(0,1fr) auto;
+    min-height:36px;
+    gap:7px;
+    padding:3px 0;
+}
+#ficha-prepa .ficha-prepa-opciones {grid-column:auto;gap:7px;}
+#ficha-prepa .ficha-prepa-opciones .prepa-opcion {min-height:25px;min-width:65px;padding:3px 8px;}
+#ficha-prepa .ficha-prepa-opciones input {width:13px;height:13px;flex-basis:13px;}
+#ficha-prepa #ficha-prepa-lista-platicas {
+    margin:0;
+    max-height:120px;
+    overflow:auto;
+    padding:3px 9px;
+    background:#f2f5fa;
+    border:1px solid #c3cede;
+    border-radius:6px;
+}
+#ficha-prepa #ficha-prepa-lista-platicas > li {
+    padding:4px 1px;
+    font-size:12px;
+    border:0;
+    background:none;
+    margin:0;
+    border-bottom:1px solid #dce4ed;
+}
+#ficha-prepa #ficha-prepa-lista-platicas > li:last-child {border:0;}
+#ficha-prepa #ficha-prepa-lista-platicas > li .btn {padding:2px 6px;min-height:25px;font-size:11px;}
+#ficha-prepa #ficha-prepa-agregar-platica {min-height:30px;margin-top:7px;margin-bottom:1px;}
+#ficha-prepa .prepa-panel-alumnos {margin-top:15px;}
+#ficha-prepa .ficha-prepa-alumnos-barra {
+    position:absolute;
+    top:3px;
+    right:12px;
+    align-items:center;
+    gap:8px;
+    margin:0;
+}
+#ficha-prepa .ficha-prepa-alumnos-barra .ficha-prepa-campo {
+    display:flex;
+    align-items:center;
+    flex-direction:row;
+    gap:5px;
+    padding:3px 8px;
+    border-radius:8px;
+    background:#e0ebf7;
+    flex:0 0 auto;
+}
+#ficha-prepa .ficha-prepa-alumnos-barra .ficha-prepa-campo > label {white-space:nowrap;}
+#ficha-prepa #ficha-prepa-total-alumnos {
+    width:70px;
+    min-height:25px;
+    padding:2px 5px;
+    font-size:17px;
+    font-weight:800;
+}
+#ficha-prepa #ficha-prepa-agregar-alumnos {min-height:30px;font-size:12px;padding:5px 9px;}
+#ficha-prepa .ficha-prepa-tabla {min-width:510px;table-layout:auto;}
+#ficha-prepa .ficha-prepa-tabla th {padding:6px 10px;text-align:center;width:auto;}
+#ficha-prepa .ficha-prepa-tabla td {padding:2px 8px;}
+#ficha-prepa .ficha-prepa-tabla input {min-height:30px;padding:4px 8px;}
+#ficha-prepa .ficha-prepa-tabla input:disabled {background:transparent;border-color:transparent;}
+#ficha-prepa .ficha-prepa-tabla .ficha-prepa-col-nombre {width:30%;font-weight:600;}
+#ficha-prepa .ficha-prepa-tabla .ficha-prepa-col-cantidad {width:15%;}
+#ficha-prepa .ficha-prepa-tabla .ficha-prepa-col-acciones {width:10%;text-align:center;}
+#ficha-prepa .ficha-prepa-quitar-alumno {width:29px;height:29px;}
+#ficha-prepa .ficha-prepa-tabla td[colspan] {padding:12px;}
+#ficha-prepa .ficha-prepa-adicional {margin-top:13px;}
+#ficha-prepa .ficha-prepa-adicional > summary {padding:10px 15px;}
+#ficha-prepa #ficha-prepa-nota {margin:0 0 12px;font-size:11px;}
+#ficha-prepa .ficha-prepa-acciones-final {padding:8px 0;}
+
+@media(max-width:1200px) {
+    #ficha-prepa .ficha-prepa-datos {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.85fr);gap:8px;}
+    #ficha-prepa .ficha-prepa-panel-completo > .prepa-panel-contenido > .ficha-prepa-datos > .ficha-prepa-campo:not(:last-child) {padding-right:7px;}
+    #ficha-prepa .ficha-prepa-alumnos-barra {position:static;justify-content:flex-end;margin:0 0 8px;}
+    #ficha-prepa .ficha-prepa-actividad {grid-template-columns:21px minmax(0,1fr);}
+    #ficha-prepa .ficha-prepa-opciones {grid-column:2;}
+}
+@media(max-width:850px) {
+    #ficha-prepa .ficha-prepa-grid {grid-template-columns:minmax(0,1fr);}
+    #ficha-prepa .ficha-prepa-datos {grid-template-columns:minmax(0,1fr);}
+    #ficha-prepa .ficha-prepa-panel-completo > .prepa-panel-contenido > .ficha-prepa-datos > .ficha-prepa-campo:not(:last-child) {border-right:0;padding-right:0;}
+    #ficha-prepa .ficha-prepa-ajustes .ficha-prepa-datos {grid-template-columns:repeat(2,minmax(0,1fr));}
+    #ficha-prepa .ficha-prepa-actividad {grid-template-columns:24px minmax(0,1fr) auto;}
+    #ficha-prepa .ficha-prepa-opciones {grid-column:auto;}
+}
+@media(max-width:560px) {
+    #ficha-prepa .ficha-prepa-panel > .prepa-panel-contenido {padding:5px 10px 12px;}
+    #ficha-prepa .ficha-prepa-campo > input:not([type="checkbox"]):not([type="radio"]),
+    #ficha-prepa .ficha-prepa-campo > select, #ficha-prepa #ficha-prepa-domicilio-texto {font-size:16px;min-height:40px;}
+    #ficha-prepa .ficha-prepa-contacto .ficha-prepa-campo {grid-template-columns:64px minmax(0,1fr);}
+    #ficha-prepa .ficha-prepa-ajustes .ficha-prepa-datos {grid-template-columns:minmax(0,1fr);}
+    #ficha-prepa .ficha-prepa-actividad {grid-template-columns:22px minmax(0,1fr);}
+    #ficha-prepa .ficha-prepa-opciones {grid-column:2;}
+    #ficha-prepa .ficha-prepa-opciones .prepa-opcion {min-height:35px;}
+    #ficha-prepa .ficha-prepa-alumnos-barra {justify-content:space-between;}
+}
+
+/* Acciones de la ficha y edición desde la tabla de Prepas semillero. */
+.acciones-listado .btn-editar:not(:disabled) {background:#fff5d7;border-color:#dec67d;color:#123564;}
+.acciones-listado .btn-editar:not(:disabled):hover {background:#eac866;color:#123564;}
+.acciones-listado .btn-editar:disabled {opacity:.45;cursor:not-allowed;}
+.acciones-listado .btn-editar:focus-visible {outline:3px solid #b48b25;outline-offset:2px;}
+
+/* Edición directa de convenios en todas las categorías */
+.acciones-listado {flex-wrap:wrap;}
+.convenio-card-footer {display:flex;gap:8px;flex-wrap:wrap;}
+.registro-encabezado-acciones {display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;}
+#registro [hidden] {display:none!important;}
+#registro .registro-edicion-info {margin:0 0 12px;padding:10px 14px;border-left:3px solid #d7b34d;background:#fef9e9;border-radius:5px;color:#193862;font-size:13px;}
+#registro.registro-edicion-activa .registro-panel {background:linear-gradient(130deg,#fbfcff,#edf3fa);border:1px solid #d2dfed;border-radius:10px;box-shadow:none;}
+#registro.registro-edicion-activa .registro-panel-titulo {background:linear-gradient(105deg,#082d66,#0d407f);color:#fff;padding:6px 15px;min-height:32px;}
+#registro.registro-edicion-activa .registro-panel-contenido {padding:12px 16px;}
+#registro.registro-edicion-activa .registro-campo input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#registro.registro-edicion-activa .registro-campo select,
+#registro.registro-edicion-activa .registro-campo textarea {background:#fff;border:1px solid #b9c8dc;border-radius:6px;}
+#registro.registro-edicion-activa .registro-campo input[readonly],
+#registro.registro-edicion-activa .registro-campo select:disabled {background:#e6edf6;opacity:1;}
+#registro.registro-edicion-activa .registro-encabezado {gap:12px;flex-wrap:wrap;}
+#registro.registro-edicion-activa #registro-guardar {min-width:180px;}
+@media(max-width:700px){.registro-encabezado-acciones {justify-content:flex-start;}}
+
+/* Ficha gubernamental compacta y editable. */
+#detalle-gubernamental {font-size:13px;color:#102e58;}
+#detalle-gubernamental [hidden] {display:none!important;}
+#detalle-gubernamental .gub-encabezado {gap:12px;margin-bottom:12px;}
+#detalle-gubernamental .gub-identidad {gap:12px;}
+#detalle-gubernamental .gub-identidad > i {font-size:clamp(36px,4vw,58px);}
+#detalle-gubernamental .gub-identidad h2 {font-size:clamp(23px,2.15vw,32px);}
+#detalle-gubernamental .gub-identidad p {font-size:14px;}
+#detalle-gubernamental .gub-acciones {gap:8px;}
+#detalle-gubernamental .gub-acciones .btn {white-space:nowrap;min-height:36px;padding:7px 13px;}
+#detalle-gubernamental .gub-resumen {grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);padding:10px 4px;margin-bottom:12px;}
+#detalle-gubernamental .gub-resumen .gub-campo {padding:0 12px;gap:3px;margin:0;min-width:0;}
+#detalle-gubernamental .gub-resumen .gub-campo:nth-child(2) {border-right:2px solid var(--dorado);}
+#detalle-gubernamental .gub-resumen .gub-campo:last-child {border-right:0;}
+#detalle-gubernamental .gub-resumen label:first-child {font-weight:700;}
+#detalle-gubernamental #gub-institucion {font-size:15px;font-weight:800;}
+#detalle-gubernamental #gub-estado {min-height:30px;background:transparent;display:flex;align-items:center;justify-content:center;}
+#detalle-gubernamental #gub-estado .estado {width:100%;justify-content:center;white-space:normal;min-height:29px;}
+#detalle-gubernamental .gub-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:13px;}
+#detalle-gubernamental .gub-grid-inferior {grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);}
+#detalle-gubernamental .gub-panel {background:linear-gradient(180deg,#d9e9fa 0,#eaf3fb 30px,#fbfdff 75px);border:1px solid #c3d3e4;border-radius:10px;box-shadow:none;}
+#detalle-gubernamental .gub-panel-titulo {font-size:17px;padding:7px 12px;gap:8px;min-height:32px;max-width:100%;width:fit-content;}
+#detalle-gubernamental .gub-panel-titulo i {font-size:19px;}
+#detalle-gubernamental .gub-panel-contenido {padding:9px 12px 11px;}
+#detalle-gubernamental .gub-campo {grid-template-columns:minmax(100px,30%) minmax(0,1fr);align-items:center;gap:7px;margin-bottom:5px;min-width:0;}
+#detalle-gubernamental .gub-campo:last-child {margin-bottom:0;}
+#detalle-gubernamental .gub-campo > label,#detalle-gubernamental .gub-campo > span:first-child {font-weight:700;font-size:13px;color:#102e58;padding:0;line-height:1.25;}
+#detalle-gubernamental .gub-valor {box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:29px;padding:5px 9px;font:inherit;font-weight:500;line-height:1.25;color:#102e58;background:#fff;border:1px solid #bccce0;border-radius:6px;box-shadow:none;}
+#detalle-gubernamental .gub-valor:disabled,#detalle-gubernamental .gub-valor[readonly] {opacity:1;background:#edf2f8;color:#102e58;-webkit-text-fill-color:#102e58;cursor:default;}
+#detalle-gubernamental .gub-valor:focus-visible {outline:2px solid #c5a03a;outline-offset:1px;border-color:#c5a03a;background:#fffefa;}
+#detalle-gubernamental textarea.gub-valor {resize:vertical;min-height:46px;}
+#detalle-gubernamental .gub-contactos .gub-campo {grid-template-columns:78px minmax(0,1fr);}
+#detalle-gubernamental .gub-input-icono {position:relative;display:grid;min-width:0;grid-template-columns:minmax(0,1fr);}
+#detalle-gubernamental .gub-input-icono > i {grid-row:1;grid-column:1;align-self:center;justify-self:start;margin-inline-start:10px;width:16px;text-align:center;color:#0b3975;z-index:1;pointer-events:none;font-size:14px;}
+#detalle-gubernamental .gub-input-icono > input.gub-valor {grid-row:1;grid-column:1;padding-inline-start:36px;}
+#detalle-gubernamental .gub-domicilio .gub-panel-contenido {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px 12px;}
+#detalle-gubernamental .gub-domicilio .gub-campo {grid-template-columns:minmax(42px,31%) minmax(0,1fr);margin:0;}
+#detalle-gubernamental .gub-domicilio .gub-campo:first-child {grid-column:1/-1;grid-template-columns:86px minmax(0,1fr);}
+#detalle-gubernamental #gub-municipio-fila {grid-column:1/-1;}
+#detalle-gubernamental #gub-municipio-fila .gub-campo {grid-template-columns:86px minmax(0,1fr);}
+#detalle-gubernamental .gub-indefinido {display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:0;}
+#detalle-gubernamental input[type="checkbox"],#detalle-gubernamental input[type="radio"] {width:16px;height:16px;min-height:0;margin:0;accent-color:#0e4a8d;flex-shrink:0;cursor:pointer;}
+#detalle-gubernamental input[type="checkbox"]:disabled,#detalle-gubernamental input[type="radio"]:disabled {cursor:default;}
+#detalle-gubernamental .gub-tabla {table-layout:fixed;width:100%;min-width:430px;}
+#detalle-gubernamental .gub-tabla th {padding:6px 4px;}
+#detalle-gubernamental .gub-tabla th:first-child {width:36%;}
+#detalle-gubernamental .gub-tabla th:nth-child(2) {width:29%;}
+#detalle-gubernamental .gub-tabla td {padding:3px 4px;vertical-align:middle;}
+#detalle-gubernamental .gub-tabla td .gub-valor {font-size:12px;padding:4px 5px;min-height:28px;}
+#detalle-gubernamental .gub-check-actividad {display:flex;align-items:center;gap:6px;line-height:1.2;font-size:12px;}
+#detalle-gubernamental #gub-otra-fila {margin-top:7px;}
+#detalle-gubernamental .gub-inscritos {gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);}
+#detalle-gubernamental .gub-inscritos .gub-campo {grid-template-columns:minmax(0,1fr) minmax(52px,32%);}
+#detalle-gubernamental .gub-inscritos input.gub-valor {text-align:right;font-weight:700;}
+#detalle-gubernamental .gub-total {padding:12px;}
+#detalle-gubernamental .gub-otros {padding:9px 12px;gap:9px;margin-bottom:12px;}
+#detalle-gubernamental .gub-otros > i {width:34px;height:34px;font-size:18px;flex-shrink:0;}
+#detalle-gubernamental .gub-otros > strong {font-size:17px;}
+#detalle-gubernamental #gub-otros-estado {display:flex;gap:6px;background:transparent;padding:0;}
+#detalle-gubernamental #gub-otros-estado label,#detalle-gubernamental #gub-otros-lista label {display:flex;align-items:center;gap:5px;border:1px solid #c2d1e4;border-radius:8px;padding:5px 8px;background:#f4f7fb;font-size:12px;}
+#detalle-gubernamental #gub-otros-estado label:has(input:checked) {background:#f8df83;border-color:#e8c35f;}
+#detalle-gubernamental #gub-otros-lista label:has(input:checked) {background:#e1efff;border-color:#91b3df;}
+#detalle-gubernamental #gub-otros-lista.gub-adicionales-inactivos {opacity:.65;}
+#detalle-gubernamental:not(.gub-editando) #gub-otros-lista label:not(:has(input:checked)) {display:none;}
+#detalle-gubernamental .gub-complementario summary {font-weight:700;padding:12px 14px;cursor:pointer;}
+#detalle-gubernamental .gub-complementario .gub-panel-contenido {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;}
+#detalle-gubernamental .gub-complementario .gub-campo {grid-column:auto;grid-template-columns:1fr;gap:4px;}
+#detalle-gubernamental .gub-complementario input[type="file"] {max-width:100%;min-width:0;}
+#detalle-gubernamental .gub-archivo-acciones {grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+#detalle-gubernamental .gub-archivo-acciones label {display:flex;align-items:center;gap:5px;}
+#detalle-gubernamental .gub-modo {background:#fff9df;border-left:3px solid #d0a843;padding:8px 12px;border-radius:5px;margin:0 0 10px;font-size:12px;}
+#detalle-gubernamental #gub-mensaje {margin-top:10px;padding:10px 12px;background:#edf3fc;border:1px solid #ceddeb;border-radius:6px;}
+#detalle-gubernamental #gub-mensaje.exito {color:#1f683d;background:#e8f7ed;border-color:#aad5b6;}
+#detalle-gubernamental #gub-mensaje.error {color:#8f2a2a;background:#fff1f1;border-color:#e6b7b7;}
+#detalle-gubernamental .gub-acciones-final {margin:10px 0;display:flex;justify-content:flex-end;}
+@media(max-width:1150px){
+    #detalle-gubernamental .gub-grid-inferior {grid-template-columns:minmax(0,1fr);}
+    #detalle-gubernamental .gub-resumen {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    #detalle-gubernamental .gub-resumen .gub-campo:nth-child(2) {border-right:0;}
+    #detalle-gubernamental .gub-domicilio .gub-panel-contenido {grid-template-columns:minmax(0,1fr);}
+    #detalle-gubernamental .gub-domicilio .gub-campo,#detalle-gubernamental .gub-domicilio .gub-campo:first-child {grid-template-columns:86px minmax(0,1fr);}
+}
+@media(max-width:850px){
+    #detalle-gubernamental .gub-grid,#detalle-gubernamental .gub-complementario .gub-panel-contenido {grid-template-columns:minmax(0,1fr);}
+    #detalle-gubernamental .gub-identidad h2 {font-size:24px;}
+}
+@media(max-width:560px){
+    #detalle-gubernamental .gub-resumen {grid-template-columns:minmax(0,1fr);padding:10px;}
+    #detalle-gubernamental .gub-resumen .gub-campo {padding:0;border-right:0;}
+    #detalle-gubernamental .gub-valor {font-size:16px;min-height:40px;}
+    #detalle-gubernamental .gub-campo {grid-template-columns:minmax(0,1fr);gap:4px;}
+    #detalle-gubernamental .gub-contactos .gub-campo {grid-template-columns:70px minmax(0,1fr);}
+    #detalle-gubernamental .gub-inscritos {grid-template-columns:minmax(0,1fr);}
+    #detalle-gubernamental .gub-inscritos > div:last-child {border-left:0;padding-left:0;}
+    #detalle-gubernamental .gub-panel-contenido {padding:8px;}
+}
+
+/* Ficha empresarial compacta y editable. */
+#detalle-empresarial {font-size:13px;color:#102e58;}
+#detalle-empresarial [hidden] {display:none!important;}
+#detalle-empresarial .emp-encabezado {gap:12px;margin-bottom:12px;}
+#detalle-empresarial .emp-identidad {gap:12px;}
+#detalle-empresarial .emp-identidad > i {font-size:clamp(36px,4vw,58px);}
+#detalle-empresarial .emp-identidad h2 {font-size:clamp(23px,2.15vw,32px);}
+#detalle-empresarial .emp-identidad p {font-size:14px;}
+#detalle-empresarial .emp-acciones {gap:8px;}
+#detalle-empresarial .emp-acciones .btn {white-space:nowrap;min-height:36px;padding:7px 13px;}
+#detalle-empresarial .emp-resumen {grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);padding:10px 4px;margin-bottom:12px;}
+#detalle-empresarial .emp-resumen .emp-campo {padding:0 12px;gap:3px;margin:0;min-width:0;}
+#detalle-empresarial .emp-resumen .emp-campo:nth-child(2) {border-right:2px solid var(--dorado);}
+#detalle-empresarial .emp-resumen .emp-campo:last-child {border-right:0;}
+#detalle-empresarial .emp-resumen label:first-child {font-weight:700;}
+#detalle-empresarial #emp-institucion {font-size:15px;font-weight:800;}
+#detalle-empresarial #emp-estado {min-height:30px;background:transparent;display:flex;align-items:center;justify-content:center;}
+#detalle-empresarial #emp-estado .estado {width:100%;justify-content:center;white-space:normal;min-height:29px;}
+#detalle-empresarial .emp-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:13px;}
+#detalle-empresarial .emp-grid-inferior {grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);}
+#detalle-empresarial .emp-panel {background:linear-gradient(180deg,#d9e9fa 0,#eaf3fb 30px,#fbfdff 75px);border:1px solid #c3d3e4;border-radius:10px;box-shadow:none;}
+#detalle-empresarial .emp-panel-titulo {font-size:17px;padding:7px 12px;gap:8px;min-height:32px;max-width:100%;width:fit-content;}
+#detalle-empresarial .emp-panel-titulo i {font-size:19px;}
+#detalle-empresarial .emp-panel-contenido {padding:9px 12px 11px;}
+#detalle-empresarial .emp-campo {grid-template-columns:minmax(100px,30%) minmax(0,1fr);align-items:center;gap:7px;margin-bottom:5px;min-width:0;}
+#detalle-empresarial .emp-campo:last-child {margin-bottom:0;}
+#detalle-empresarial .emp-campo > label,#detalle-empresarial .emp-campo > span:first-child {font-weight:700;font-size:13px;color:#102e58;padding:0;line-height:1.25;}
+#detalle-empresarial .emp-valor {box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:29px;padding:5px 9px;font:inherit;font-weight:500;line-height:1.25;color:#102e58;background:#fff;border:1px solid #bccce0;border-radius:6px;box-shadow:none;}
+#detalle-empresarial .emp-valor:disabled,#detalle-empresarial .emp-valor[readonly] {opacity:1;background:#edf2f8;color:#102e58;-webkit-text-fill-color:#102e58;cursor:default;}
+#detalle-empresarial .emp-valor:focus-visible {outline:2px solid #c5a03a;outline-offset:1px;border-color:#c5a03a;background:#fffefa;}
+#detalle-empresarial textarea.emp-valor {resize:vertical;min-height:46px;}
+#detalle-empresarial .emp-contactos .emp-campo {grid-template-columns:78px minmax(0,1fr);}
+#detalle-empresarial .emp-input-icono {position:relative;display:grid;min-width:0;grid-template-columns:minmax(0,1fr);}
+#detalle-empresarial .emp-input-icono > i {grid-row:1;grid-column:1;align-self:center;justify-self:start;margin-inline-start:10px;width:16px;text-align:center;color:#0b3975;z-index:1;pointer-events:none;font-size:14px;}
+#detalle-empresarial .emp-input-icono > input.emp-valor {grid-row:1;grid-column:1;padding-inline-start:36px;}
+#detalle-empresarial .emp-domicilio .emp-panel-contenido {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px 12px;}
+#detalle-empresarial .emp-domicilio .emp-campo {grid-template-columns:minmax(42px,31%) minmax(0,1fr);margin:0;}
+#detalle-empresarial .emp-domicilio .emp-campo:first-child {grid-column:1/-1;grid-template-columns:86px minmax(0,1fr);}
+#detalle-empresarial #emp-municipio-fila {grid-column:1/-1;}
+#detalle-empresarial #emp-municipio-fila .emp-campo {grid-template-columns:86px minmax(0,1fr);}
+#detalle-empresarial .emp-indefinido {display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:0;}
+#detalle-empresarial input[type="checkbox"],#detalle-empresarial input[type="radio"] {width:16px;height:16px;min-height:0;margin:0;accent-color:#0e4a8d;flex-shrink:0;cursor:pointer;}
+#detalle-empresarial input[type="checkbox"]:disabled,#detalle-empresarial input[type="radio"]:disabled {cursor:default;}
+#detalle-empresarial .emp-tabla {table-layout:fixed;width:100%;min-width:430px;}
+#detalle-empresarial .emp-tabla th {padding:6px 4px;}
+#detalle-empresarial .emp-tabla th:first-child {width:36%;}
+#detalle-empresarial .emp-tabla th:nth-child(2) {width:29%;}
+#detalle-empresarial .emp-tabla td {padding:3px 4px;vertical-align:middle;}
+#detalle-empresarial .emp-tabla td .emp-valor {font-size:12px;padding:4px 5px;min-height:28px;}
+#detalle-empresarial .emp-check-actividad {display:flex;align-items:center;gap:6px;line-height:1.2;font-size:12px;}
+#detalle-empresarial #emp-otra-fila {margin-top:7px;}
+#detalle-empresarial .emp-inscritos {gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);}
+#detalle-empresarial .emp-inscritos .emp-campo {grid-template-columns:minmax(0,1fr) minmax(52px,32%);}
+#detalle-empresarial .emp-inscritos input.emp-valor {text-align:right;font-weight:700;}
+#detalle-empresarial .emp-total {padding:12px;}
+#detalle-empresarial .emp-otros {padding:9px 12px;gap:9px;margin-bottom:12px;}
+#detalle-empresarial .emp-otros > i {width:34px;height:34px;font-size:18px;flex-shrink:0;}
+#detalle-empresarial .emp-otros > strong {font-size:17px;}
+#detalle-empresarial #emp-otros-estado {display:flex;gap:6px;background:transparent;padding:0;}
+#detalle-empresarial #emp-otros-estado label,#detalle-empresarial #emp-otros-lista label {display:flex;align-items:center;gap:5px;border:1px solid #c2d1e4;border-radius:8px;padding:5px 8px;background:#f4f7fb;font-size:12px;}
+#detalle-empresarial #emp-otros-estado label:has(input:checked) {background:#f8df83;border-color:#e8c35f;}
+#detalle-empresarial #emp-otros-lista label:has(input:checked) {background:#e1efff;border-color:#91b3df;}
+#detalle-empresarial #emp-otros-lista.emp-adicionales-inactivos {opacity:.65;}
+#detalle-empresarial:not(.emp-editando) #emp-otros-lista label:not(:has(input:checked)) {display:none;}
+#detalle-empresarial .emp-complementario summary {font-weight:700;padding:12px 14px;cursor:pointer;}
+#detalle-empresarial .emp-complementario .emp-panel-contenido {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;}
+#detalle-empresarial .emp-complementario .emp-campo {grid-column:auto;grid-template-columns:1fr;gap:4px;}
+#detalle-empresarial .emp-complementario input[type="file"] {max-width:100%;min-width:0;}
+#detalle-empresarial .emp-archivo-acciones {grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+#detalle-empresarial .emp-archivo-acciones label {display:flex;align-items:center;gap:5px;}
+#detalle-empresarial .emp-modo {background:#fff9df;border-left:3px solid #d0a843;padding:8px 12px;border-radius:5px;margin:0 0 10px;font-size:12px;}
+#detalle-empresarial #emp-mensaje {margin-top:10px;padding:10px 12px;background:#edf3fc;border:1px solid #ceddeb;border-radius:6px;}
+#detalle-empresarial #emp-mensaje.exito {color:#1f683d;background:#e8f7ed;border-color:#aad5b6;}
+#detalle-empresarial #emp-mensaje.error {color:#8f2a2a;background:#fff1f1;border-color:#e6b7b7;}
+#detalle-empresarial .emp-acciones-final {margin:10px 0;display:flex;justify-content:flex-end;}
+@media(max-width:1150px){
+    #detalle-empresarial .emp-grid-inferior {grid-template-columns:minmax(0,1fr);}
+    #detalle-empresarial .emp-resumen {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    #detalle-empresarial .emp-resumen .emp-campo:nth-child(2) {border-right:0;}
+    #detalle-empresarial .emp-domicilio .emp-panel-contenido {grid-template-columns:minmax(0,1fr);}
+    #detalle-empresarial .emp-domicilio .emp-campo,#detalle-empresarial .emp-domicilio .emp-campo:first-child {grid-template-columns:86px minmax(0,1fr);}
+}
+@media(max-width:850px){
+    #detalle-empresarial .emp-grid,#detalle-empresarial .emp-complementario .emp-panel-contenido {grid-template-columns:minmax(0,1fr);}
+    #detalle-empresarial .emp-identidad h2 {font-size:24px;}
+}
+@media(max-width:560px){
+    #detalle-empresarial .emp-resumen {grid-template-columns:minmax(0,1fr);padding:10px;}
+    #detalle-empresarial .emp-resumen .emp-campo {padding:0;border-right:0;}
+    #detalle-empresarial .emp-valor {font-size:16px;min-height:40px;}
+    #detalle-empresarial .emp-campo {grid-template-columns:minmax(0,1fr);gap:4px;}
+    #detalle-empresarial .emp-contactos .emp-campo {grid-template-columns:70px minmax(0,1fr);}
+    #detalle-empresarial .emp-inscritos {grid-template-columns:minmax(0,1fr);}
+    #detalle-empresarial .emp-inscritos > div:last-child {border-left:0;padding-left:0;}
+    #detalle-empresarial .emp-panel-contenido {padding:8px;}
+}
+
+/* Registro guiado por fichas: dos pasos, los mismos datos y el mismo almacén. */
+#registro .registro-progreso-guiado {display:flex;align-items:center;gap:14px;margin:16px 0;color:#7890aa;}
+#registro .registro-paso {display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;}
+#registro .registro-paso span {display:grid;place-items:center;width:30px;height:30px;border:1px solid #a9bdd3;border-radius:50%;background:#f1f5fa;color:#426180;}
+#registro .registro-paso.actual {color:#092e60;}
+#registro .registro-paso.actual span {background:#0b3168;color:white;border-color:#0b3168;box-shadow:0 0 0 3px #e9d37f;}
+#registro.registro-edicion-activa .registro-progreso-guiado {display:none;}
+#registro .registro-seleccion-guiada {max-width:1100px;margin:0 auto;}
+#registro .registro-seleccion-guiada .registro-panel {border-radius:12px;border:1px solid #c3d3e5;background:linear-gradient(145deg,#fff,#f1f6fc);box-shadow:none;margin-bottom:12px;}
+#registro .registro-seleccion-guiada .registro-panel-contenido {padding:16px 20px;}
+#registro .registro-seleccion-guiada .institucion-modo {gap:10px;}
+#registro .registro-seleccion-guiada .institucion-modo label {min-height:54px;font-weight:600;}
+#registro .registro-seleccion-guiada .registro-campo :is(select,input) {min-height:45px;background:#fff;}
+#registro .registro-paso-acciones {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;color:#426180;font-size:13px;}
+#registro .registro-paso-acciones button {min-height:45px;white-space:nowrap;}
+#registro .registro-convenios-asociados {margin:8px 0 0;padding-left:21px;font-size:12px;line-height:1.6;color:#355675;}
+#registro .registro-resumen-guiado {display:flex;align-items:center;gap:14px;border:1px solid #c5d6e8;border-left:4px solid #d8b345;background:linear-gradient(110deg,#fff,#eff5fc);border-radius:9px;padding:12px 16px;margin:0 0 14px;}
+#registro .registro-resumen-guiado h3 {font-size:clamp(18px,2vw,26px);line-height:1.15;color:#092b60;}
+#registro .registro-resumen-guiado p {font-size:13px;color:#426180;margin-top:5px;}
+#registro .registro-resumen-icono {font-size:30px;color:#0b386d;}
+#registro .registro-resumen-guiado button {margin-left:auto;white-space:nowrap;}
+#registro.registro-ficha-activa .registro-captura-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;}
+#registro.registro-ficha-activa .registro-captura-grid > :is(#registro-datos-gubernamental,#registro-datos-empresarial,#registro-datos-academico,#registro-datos-intercambio,#registro-datos-generales,#registro-datos-prepa):not([hidden]) {display:contents;}
+#registro.registro-ficha-activa .registro-captura-grid > :is(#registro-datos-gubernamental,#registro-datos-empresarial,#registro-datos-academico,#registro-datos-intercambio,#registro-datos-prepa) > .registro-grid {display:contents;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel {margin:0;border:1px solid #c5d6e8;border-radius:9px;box-shadow:none;background:linear-gradient(145deg,#fff,#eff4fa);min-width:0;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel-titulo {padding:7px 13px;gap:8px;background:linear-gradient(110deg,#092e63,#104680);min-height:34px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel-titulo h3 {font-size:14px;line-height:1.3;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel-titulo i {font-size:15px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel-contenido {padding:12px 14px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-grid {gap:8px 12px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-grid-3 {grid-template-columns:repeat(2,minmax(0,1fr));}
+#registro.registro-ficha-activa .registro-captura-grid .registro-campo {gap:4px;margin-bottom:9px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-campo label {font-size:12px;line-height:1.25;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-campo :is(input,select,textarea) {min-height:34px;padding:7px 9px;border-radius:5px;background:#fff;border:1px solid #b9c9dc;font-size:13px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-campo textarea {min-height:58px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-campo input[readonly] {background:#e6edf6;}
+#registro.registro-ficha-activa .registro-captura-grid :is(.registro-ruta,#registro-gestion-prepas,.registro-aviso) {display:none!important;}
+#registro.registro-ficha-activa .registro-captura-grid > #registro-ubicacion-adicional {grid-column:1/-1;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-nombre), 
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-fecha-inicio),
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(table),
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-pdf),
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-observaciones),
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has([name="gub-otros"]),
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has([name="emp-otros"]) {grid-column:1/-1;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-nombre) .registro-grid,
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-fecha-inicio) .registro-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+#registro.registro-ficha-activa .registro-captura-grid .registro-zona-archivo {min-height:88px;padding:10px;gap:8px;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-zona-archivo i {font-size:20px;}
+#registro .registro-acciones-guardado {margin-top:16px;background:#f6f9fd;border:1px solid #c9d8e7;border-radius:8px;padding:12px;}
+#registro .registro-acciones-guardado #registro-guardar {min-width:180px;min-height:42px;}
+#registro #registro-mensaje {margin-top:12px;}
+#registro #registro-mensaje button,#ficha-prepa #ficha-prepa-mensaje button {margin:6px 0 0 8px;}
+#registro .motolinia-registro-invitacion {display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border:1px solid #d4dfeb;background:#f5f8fc;border-radius:8px;}
+#registro .motolinia-registro-invitacion > div {flex:1;min-width:0;}
+#registro .motolinia-registro-invitacion h3 {font-size:14px;margin:0;}
+#registro .motolinia-registro-invitacion p {font-size:12px;}
+#registro .motolinia-registro-invitacion > i {color:#0d3970;}
+#registro .motolinia-registro-invitacion button {white-space:nowrap;}
+@media(max-width:900px) {
+ #registro.registro-ficha-activa .registro-captura-grid {grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:600px) {
+ #registro .registro-resumen-guiado,#registro .registro-paso-acciones,#registro .motolinia-registro-invitacion {flex-wrap:wrap;}
+ #registro .registro-resumen-guiado button {margin-left:0;width:100%;}
+ #registro .registro-paso-acciones button {width:100%;}
+ #registro .registro-progreso-guiado {gap:8px;}
+ #registro .registro-paso {font-size:12px;}
+ #registro.registro-ficha-activa .registro-captura-grid .registro-grid-3,
+ #registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-nombre) .registro-grid,
+ #registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-fecha-inicio) .registro-grid {grid-template-columns:minmax(0,1fr);}
+ #registro .registro-seleccion-guiada .registro-panel-contenido {padding:12px;}
+}
+
+/* El orden visual empieza por la identidad y la vigencia, como en las fichas de consulta. */
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-nombre) {order:-4;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-fecha-inicio) {order:-3;}
+#registro.registro-ficha-activa .registro-captura-grid > #registro-ubicacion-adicional {order:-2;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-calle) {order:-1;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-pdf) {order:1;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel:has(#registro-observaciones) {order:2;}
+/* REGISTRO: FICHAS EDITABLES Y CONVENIOS ADICIONALES */
+#registro .registro-fichas-layout { min-width:0; }
+#registro .registro-ficha-activa, #registro .registro-ficha-especifica { min-width:0; }
+#registro .registro-multiple { grid-column:1/-1; order:3; }
+#registro .registro-multiple fieldset { border:0; padding:8px 0; }
+#registro .registro-multiple fieldset label { display:inline-flex; align-items:center; gap:7px; margin:6px 18px 6px 0; cursor:pointer; }
+#registro input[type=radio], #registro input[type=checkbox] { accent-color:var(--azul-marino); width:16px; height:16px; flex-shrink:0; }
+#registro-multiple-opciones { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin:12px 0; }
+#registro-multiple-opciones label { padding:9px; border:1px solid #c5d6e8; border-radius:7px; background:white; cursor:pointer; }
+#registro-multiple-opciones label:has(input:checked) { background:var(--dorado-claro); border-color:var(--dorado); }
+#registro-fichas-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:12px 0; border-bottom:1px solid var(--borde); }
+#registro-fichas-tabs button { padding:9px 15px; border:1px solid #bdcde0; border-radius:7px; background:white; color:var(--azul-marino); font-weight:600; }
+#registro-fichas-tabs button:is(.activo,.active,.seleccionado,[aria-selected=true]) { background:var(--azul-marino); color:white; border-color:var(--azul-marino); }
+#registro-fichas-adicionales { display:grid; gap:14px; margin-top:12px; }
+#registro .registro-ficha-adicional { border:1px solid #bdcde0; border-radius:9px; background:#f5f8fc; overflow:hidden; padding:0 14px 14px; min-width:0; }
+#registro .registro-ficha-adicional > h3 { margin:0 -14px 14px; padding:10px 15px; background:linear-gradient(110deg,#092e63,#104680); color:white; font-size:16px; }
+#registro .registro-ficha-adicional label:not(.registro-check) { display:flex; flex-direction:column; gap:5px; font-weight:600; color:var(--azul-marino); min-width:0; }
+#registro .registro-ficha-adicional :is(input:not([type=radio]):not([type=checkbox]),select,textarea) { width:100%; min-width:0; min-height:35px; padding:7px 9px; border:1px solid #b9c9dc; border-radius:5px; background:white; color:var(--texto); }
+#registro .registro-ficha-adicional [data-ficha-especifica] { margin-top:14px; }
+#registro .registro-archivos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+#registro .registro-zona-archivo { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; min-height:110px; border:1px dashed #91a9c8; border-radius:8px; background:#f4f8fd; color:var(--azul-marino); padding:12px; cursor:pointer; }
+#registro .registro-zona-archivo input[type=file] { display:block; position:static; opacity:1; width:100%; max-width:100%; font-size:12px; cursor:pointer; }
+#registro input[type=file]::file-selector-button { background:var(--azul-marino); color:white; border:0; border-radius:5px; padding:7px 10px; margin-right:8px; cursor:pointer; }
+#registro #registro-logo-imagen { width:110px; height:90px; object-fit:contain; background:white; border:1px solid var(--borde); border-radius:7px; }
+#registro .registro-captura-grid :is(.registro-emp-tabla,.registro-gub-tabla,.registro-acad-tabla) :is(input,select,textarea) { max-width:100%; min-width:0; }
+#registro .registro-captura-grid :is(.emp-tabla-scroll,.gub-tabla-scroll,.acad-tabla-scroll) { overflow-x:auto; max-width:100%; }
+#registro :is(input,select,textarea):focus-visible { outline:2px solid var(--dorado); outline-offset:1px; }
+@media(max-width:700px) { #registro .registro-archivos, #registro .registro-ficha-adicional .registro-grid { grid-template-columns:minmax(0,1fr); } #registro-fichas-tabs button { flex:1 1 130px; } }
+
+/* Desactivación de interfaz de asistencia anterior */
+#ump-bot, .inicio-ayuda, .motolinia-registro-invitacion { display: none !important; }
+
+/* Registro: encabezados permanentes, sin controles de despliegue */
+details[data-registro-permanente] > summary { list-style:none; cursor:default !important; }
+details[data-registro-permanente] > summary::-webkit-details-marker { display:none; }
+details[data-registro-permanente] > summary::marker { content:""; }
+
+/* Registro: distribución equilibrada en todas las categorías */
+#registro.registro-ficha-activa .registro-captura-grid {
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-auto-flow:row;
+ align-items:stretch;
+ gap:16px;
+}
+#registro.registro-ficha-activa .registro-captura-grid > :is(#registro-datos-gubernamental,#registro-datos-empresarial,#registro-datos-academico,#registro-datos-intercambio,#registro-datos-prepa,#registro-datos-generales,#registro-datos-practicas,#registro-datos-servicio,#registro-datos-bolsa):not([hidden]) {
+ display:grid; grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:stretch; min-width:0;
+}
+#registro.registro-ficha-activa .registro-captura-grid > [id^="registro-datos-"] > .registro-grid {display:contents;}
+#registro.registro-ficha-activa .registro-captura-grid > [id^="registro-datos-"] > .registro-panel:has(table) {grid-column:1/-1;}
+#registro.registro-ficha-activa .registro-captura-grid > .registro-panel:has(#registro-calle) {grid-column:1/-1;}
+#registro.registro-ficha-activa .registro-captura-grid > [id^="registro-datos-"] > .registro-panel:last-child:nth-child(odd) {grid-column:1/-1;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel {min-width:0; max-width:100%;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel-contenido {min-width:0; overflow-wrap:anywhere;}
+#registro.registro-ficha-activa .registro-captura-grid .registro-panel-titulo {max-width:100%; white-space:normal;}
+#registro.registro-ficha-activa .registro-captura-grid :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {min-width:0;max-width:100%;}
+#registro.registro-ficha-activa .registro-captura-grid > .registro-panel:has(#registro-pdf),
+#registro.registro-ficha-activa .registro-captura-grid > .registro-panel:has(#registro-observaciones) {grid-column:1/-1;}
+@media(max-width:900px){
+ #registro.registro-ficha-activa .registro-captura-grid,
+ #registro.registro-ficha-activa .registro-captura-grid > [id^="registro-datos-"]:not([hidden]) {grid-template-columns:minmax(0,1fr);}
+}
+
+/* Ficha editable de prepas: distribución explícita de paneles */
+@media (min-width: 901px) {
+ #ficha-prepa .ficha-prepa-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+ #ficha-prepa .ficha-prepa-grid > .prepa-columna {display:contents;}
+ #ficha-prepa .ficha-prepa-grid > .prepa-columna > .prepa-panel {grid-column:1;grid-row:1 / 3;min-width:0;margin:0;}
+ #ficha-prepa .ficha-prepa-grid .prepa-panel:has(#ficha-prepa-director-nombre) {grid-column:2;grid-row:1;}
+ #ficha-prepa .ficha-prepa-grid .prepa-panel:has(.ficha-prepa-actividad) {grid-column:2;grid-row:2;}
+ #ficha-prepa .ficha-prepa-grid .prepa-panel:has(#ficha-prepa-orientador-nombre) {grid-column:1;grid-row:3;}
+ #ficha-prepa .ficha-prepa-grid .prepa-panel:has(#ficha-prepa-lista-platicas) {grid-column:2;grid-row:3;}
+}
