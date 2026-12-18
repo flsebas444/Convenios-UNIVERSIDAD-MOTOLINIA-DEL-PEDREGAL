@@ -5573,8 +5573,7 @@ abrirDetallePrepa = function(convenio) {
         }
         actualizar();
 
-        // El bot continúa con los mismos campos originales, mientras la captura manual
-        // de preparatorias se abre en la ficha específica que ya existe.
+        // La captura manual de preparatorias se abre en la ficha específica existente.
         if(v('categoria')==='prepas-semillero'&&formFicha()){
             abrirNuevaFicha();return true;
         }
@@ -6731,7 +6730,7 @@ abrirDetallePrepa = function(convenio) {
             const prepa=v('categoria')==='prepas-semillero';
             iniciar.hidden=!prepa;iniciar.disabled=!fichaDBDisponible;
             if(!prepa||!automatico||seccionActual!=='registro')return;
-            // El asistente conserva su captura guiada original; el usuario puede abrir la ficha con el botón.
+            // El usuario puede abrir la ficha de preparatorias con el botón.
     
 
             const existente=document.querySelector('[name="modoInstitucion"]:checked')?.value==='existente';
@@ -7180,7 +7179,7 @@ function abrirDetalleIntercambio(c){
 }
 
 
-/* INICIO, CONSULTA GEOGRÁFICA Y ASISTENTE VIRTUAL */
+/* INICIO Y CONSULTA GEOGRÁFICA */
 let ubicacionGeneral = 'todos';
 const registrosConsultaInicio = () => convenios.filter(c => !c.demostracion || c.registroLocal === true);
 function pintarUbicacionGeneral(){

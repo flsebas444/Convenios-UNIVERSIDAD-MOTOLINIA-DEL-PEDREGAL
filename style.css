@@ -5193,7 +5193,7 @@ button.prepa-opcion:focus-visible {
  #registro-datos-intercambio .int-areas-grid { grid-template-columns:1fr; }
 }
 
-/* INICIO INSTITUCIONAL Y ASISTENTE VIRTUAL */
+/* INICIO INSTITUCIONAL */
 .seccion-inicio { --inicio-azul:#0c2b60; --inicio-oro:#d8b343; }
 .inicio-banner { position:relative; isolation:isolate; overflow:hidden; border-radius:16px; background:linear-gradient(120deg,#071d43,#17447e); color:#fff; min-height:310px; padding:clamp(24px,5vw,58px); box-shadow:0 10px 30px #071d4320; border-bottom:5px solid #d8b343; }
 .inicio-banner-texto { position:relative; z-index:1; max-width:75%; }
@@ -5215,8 +5215,8 @@ button.prepa-opcion:focus-visible {
 .inicio-puntos button { width:10px; height:10px; padding:0; border:0; background:#8498b4; }
 .inicio-puntos button[aria-pressed="true"] { background:#d8b343; box-shadow:0 0 0 3px #d8b34333; }
 .inicio-presentacion { margin:32px 0 18px; }
-.inicio-presentacion h2,.inicio-ayuda h2 { color:#0c2b60; font-size:24px; margin:0 0 7px; }
-.inicio-presentacion p,.inicio-ayuda p { color:#68758a; margin:0; line-height:1.6; }
+.inicio-presentacion h2 { color:#0c2b60; font-size:24px; margin:0 0 7px; }
+.inicio-presentacion p { color:#68758a; margin:0; line-height:1.6; }
 .inicio-accesos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
 .inicio-acceso { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:9px; text-align:left; padding:24px; border:1px solid #dce2eb; border-radius:12px; background:#fff; color:#68758a; cursor:pointer; min-width:0; transition:transform .22s,box-shadow .22s,border-color .22s; font:inherit; }
 .inicio-acceso:hover { transform:translateY(-5px); border-color:#d8b343; box-shadow:0 12px 24px #0c2b6018; }
@@ -5224,10 +5224,6 @@ button.prepa-opcion:focus-visible {
 .inicio-acceso-icono { display:grid; place-items:center; width:52px; height:52px; border-radius:12px; background:#eaf0f8; color:#0c2b60; font-size:24px; }
 .inicio-acceso-flecha { position:absolute; right:22px; top:30px; color:#b38d29; transition:transform .22s; }
 .inicio-acceso:hover .inicio-acceso-flecha { transform:translateX(5px); }
-.inicio-ayuda { display:flex; align-items:center; gap:24px; padding:28px; margin-top:26px; border:1px solid #dce2eb; border-radius:14px; background:linear-gradient(110deg,#fff,#edf3fb); }
-.inicio-ayuda-icono { flex:0 0 90px; height:90px; display:grid; place-items:center; background:#e0eaf8; border-radius:50%; color:#0c2b60; font-size:40px; }
-#inicio-abrir-bot { margin-top:16px; padding:12px 20px; border:0; border-radius:8px; background:#0c2b60; color:#fff; cursor:pointer; font:inherit; font-weight:600; }
-#inicio-abrir-bot:hover { background:#17447e; }
 .inicio-lema { margin-top:26px; padding:30px 16px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; background:#0c2b60; border-radius:12px; color:#fff; }
 .inicio-lema::before { content:""; width:55px; height:2px; background:#d8b343; margin-bottom:6px; }
 .inicio-lema strong { font-size:clamp(20px,3vw,30px); font-style:italic; }
@@ -5239,30 +5235,9 @@ button.prepa-opcion:focus-visible {
 #ubicaciones-resultados-buscar { width:min(100%,480px); padding:12px; border:1px solid #dce2eb; border-radius:8px; font:inherit; margin-bottom:20px; }
 #ubicaciones-resultados .tabla-contenedor { overflow-x:auto; background:#fff; border-radius:10px; }
 #ubicaciones-resultados [data-ir="ubicaciones-general"] { background:#fff; border:1px solid #0c2b60; color:#0c2b60; border-radius:8px; padding:10px 16px; cursor:pointer; }
-.ump-bot { position:fixed; bottom:22px; right:24px; z-index:1100; display:flex; flex-direction:column; align-items:flex-end; gap:12px; font:inherit; }
-#ump-bot-toggle { width:62px; height:62px; display:grid; place-items:center; border:2px solid #d8b343; border-radius:50%; background:#0c2b60; color:#fff; font-size:26px; cursor:pointer; box-shadow:0 6px 22px #071d4340; transition:transform .2s; }
-#ump-bot-toggle:hover { transform:scale(1.08); }
-.ump-bot-panel { width:min(380px,calc(100vw - 32px)); max-height:calc(100dvh - 115px); display:flex; flex-direction:column; background:#fff; border:1px solid #dce2eb; border-radius:16px; overflow:hidden; box-shadow:0 14px 48px #071d4338; }
-.ump-bot-header { display:flex; align-items:center; gap:12px; padding:16px; background:#0c2b60; color:#fff; border-bottom:3px solid #d8b343; flex-shrink:0; }
-.ump-bot-header > i { color:#e6c65c; font-size:27px; }
-.ump-bot-header > div { flex:1; min-width:0; }
-.ump-bot-header h2 { color:#fff; font-size:17px; margin:0 0 4px; }
-.ump-bot-header small { color:#dce6f4; font-size:12px; }
-#ump-bot-cerrar { border:0; background:transparent; color:#fff; cursor:pointer; padding:8px; }
-.ump-bot-mensajes { min-height:80px; height:245px; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; overscroll-behavior:contain; }
-.ump-bot-mensajes p { margin:0; padding:11px 13px; border-radius:12px; font-size:14px; line-height:1.5; overflow-wrap:anywhere; max-width:90%; }
-.ump-bot-respuesta { align-self:flex-start; background:#eaf0f8; color:#0c2b60; }
-.ump-bot-usuario,.ump-bot-pregunta { align-self:flex-end; background:#0c2b60; color:#fff; }
-.ump-bot-opciones { display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px; border-top:1px solid #edf0f5; }
-.ump-bot-opciones button,.ump-bot-mensajes button { font:inherit; font-size:12px; padding:7px 10px; background:#fff; color:#0c2b60; border:1px solid #b8c9df; border-radius:8px; cursor:pointer; }
-.ump-bot-opciones button:hover,.ump-bot-mensajes button:hover { background:#eaf0f8; border-color:#d8b343; }
-#ump-bot-form { display:flex; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid #dce2eb; }
-#ump-bot-pregunta { flex:1; min-width:0; border:1px solid #dce2eb; border-radius:20px; padding:10px 12px; font:inherit; font-size:14px; }
-#ump-bot-form button { flex:0 0 40px; height:40px; border:0; border-radius:50%; background:#0c2b60; color:#fff; cursor:pointer; }
-.ump-bot-pie { display:block; text-align:center; padding:0 10px 10px; font-size:10px; color:#68758a; }
-.seccion-inicio button:focus-visible,.ump-bot button:focus-visible,.ump-bot input:focus-visible,#ubicaciones-resultados button:focus-visible { outline:3px solid #d8b343; outline-offset:3px; }
-@media(max-width:700px){.inicio-banner{min-height:260px;padding:25px 20px}.inicio-banner-texto{max-width:100%}.inicio-banner-decoracion i{opacity:.12}.inicio-accesos{grid-template-columns:1fr;gap:12px}.inicio-ayuda{padding:20px;gap:15px;align-items:flex-start}.inicio-ayuda-icono{flex-basis:54px;height:54px;font-size:25px}.ump-bot{right:16px;bottom:16px}#ump-bot-toggle{width:54px;height:54px}.inicio-lema{margin-bottom:65px}}
-@media(prefers-reduced-motion:reduce){.inicio-banner-decoracion i{animation:none}.inicio-acceso,.inicio-acceso-flecha,#ump-bot-toggle{transition:none}.inicio-acceso:hover,#ump-bot-toggle:hover{transform:none}}
+.seccion-inicio button:focus-visible,#ubicaciones-resultados button:focus-visible { outline:3px solid #d8b343; outline-offset:3px; }
+@media(max-width:700px){.inicio-banner{min-height:260px;padding:25px 20px}.inicio-banner-texto{max-width:100%}.inicio-banner-decoracion i{opacity:.12}.inicio-accesos{grid-template-columns:1fr;gap:12px}.inicio-lema{margin-bottom:65px}}
+@media(prefers-reduced-motion:reduce){.inicio-banner-decoracion i{animation:none}.inicio-acceso,.inicio-acceso-flecha{transition:none}.inicio-acceso:hover{transform:none}}
 
 /* ==============================================
    ALCALDÍAS: TARJETAS HORIZONTALES
@@ -5675,150 +5650,6 @@ button.prepa-opcion:focus-visible {
 #reportes .alianzas-fila:nth-child(7) { --alianza-orden: 6; }
 #reportes .alianzas-fila:nth-child(8) { --alianza-orden: 7; }
 #reportes .alianzas-fila:nth-child(9) { --alianza-orden: 8; }
-
-/* ==================================================
-   MOTOLINÍA AI — ASISTENTE INTERACTIVO
-================================================== */
-.motolinia-ai .ump-bot-panel {
-    width: min(410px, calc(100vw - 32px));
-    max-height: calc(100dvh - 110px);
-    border-radius: 20px;
-    box-shadow: 0 18px 55px #071d4340;
-    animation: motolinia-entrada .25s ease-out;
-}
-.motolinia-ai .ump-bot-header {
-    gap: 7px;
-    padding: 12px;
-    background: radial-gradient(ellipse at 10% 0%, #254e80, #071d43 75%);
-}
-.motolinia-ai .motolinia-identidad { flex: 1; min-width: 0; }
-.motolinia-ai .ump-bot-header h2 { font-size: 16px; letter-spacing: .5px; color: #ffe49a; margin: 0; }
-.motolinia-ai .ump-bot-header small { font-size: 10px; }
-.motolinia-ai .ump-bot-header button {
-    flex: 0 0 32px; height: 32px; padding: 0; display: grid; place-items: center;
-    color: #fff; background: #ffffff12; border: 1px solid #ffffff25; border-radius: 9px;
-    transition: background .2s, color .2s;
-}
-.motolinia-ai .ump-bot-header button:hover:not(:disabled),
-.motolinia-ai .ump-bot-header button[aria-pressed="true"] { background: #e6c467; color: #071d43; }
-.motolinia-ai .motolinia-robot { flex-shrink: 0; overflow: visible; }
-.motolinia-ai .motolinia-orbita { transform-origin: 60px 60px; animation: motolinia-orbita 9s linear infinite; }
-.motolinia-ai .motolinia-robot-cuerpo { animation: motolinia-flotar 3s ease-in-out infinite; }
-.motolinia-ai .motolinia-ojos { transform-origin: 60px 54px; animation: motolinia-parpadear 4.7s infinite; }
-.motolinia-ai .motolinia-estado-luz { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #75d7a1; margin-right: 3px; box-shadow: 0 0 7px #75d7a188; }
-.motolinia-ai #ump-bot-toggle { background: radial-gradient(circle at 30% 20%, #244f87, #071d43); box-shadow: 0 6px 22px #071d4350, 0 0 0 4px #d8b34322; }
-.motolinia-ai #ump-bot-toggle svg { width: 90%; height: 90%; }
-.motolinia-ai .ump-bot-mensajes { height: 290px; min-height: 60px; flex: 1 1 290px; background: #f3f6fb; padding: 15px; }
-.motolinia-ai .ump-bot-mensajes > * { flex-shrink: 0; }
-.motolinia-ai .ump-bot-respuesta { background: #fff; border: 1px solid #dce2eb; border-radius: 4px 14px 14px 14px; box-shadow: 0 2px 7px #071d4309; }
-.motolinia-ai .ump-bot-usuario, .motolinia-ai .ump-bot-pregunta { border-radius: 14px 4px 14px 14px; }
-.motolinia-ai .ump-bot-opciones { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; padding: 10px 12px; flex-shrink: 0; }
-.motolinia-ai .ump-bot-opciones button { display: flex; align-items: center; gap: 7px; text-align: left; min-height: 36px; font-size: 11px; font-weight: 600; border-color: #dce2eb; transition: background .2s, border-color .2s; }
-.motolinia-ai .ump-bot-opciones button i { color: #9b7621; width: 16px; text-align: center; }
-.motolinia-ai #ump-bot-form { flex-shrink: 0; gap: 6px; }
-.motolinia-ai #ump-bot-pregunta:focus { border-color: #b38d29; }
-.motolinia-ai .motolinia-escribiendo { display: flex; align-items: center; gap: 4px; padding: 8px 15px; background: #f3f6fb; color: #53647b; flex-shrink: 0; }
-.motolinia-ai .motolinia-escribiendo span { width: 6px; height: 6px; border-radius: 50%; background: #b38d29; animation: motolinia-puntos 1.2s infinite; }
-.motolinia-ai .motolinia-escribiendo span:nth-child(2) { animation-delay: .15s; }
-.motolinia-ai .motolinia-escribiendo span:nth-child(3) { animation-delay: .3s; }
-.motolinia-ai .motolinia-escribiendo small { margin-left: 5px; font-size: 11px; }
-.motolinia-ai .motolinia-estado { padding: 4px 12px; font-size: 11px; color: #53647b; overflow-wrap: anywhere; }
-.motolinia-ai .ump-bot-pie { flex-shrink: 0; line-height: 1.5; }
-.motolinia-ai .ump-bot-pie em { color: #8b681b; }
-/* Estados que activará JavaScript mediante data-estado en #ump-bot. */
-.motolinia-ai[data-estado="procesando"] .motolinia-orbita { animation-duration: 1.8s; stroke: #ffe49a; }
-.motolinia-ai[data-estado="hablando"] .motolinia-boca { transform-origin: 60px 70px; animation: motolinia-hablar .35s ease-in-out infinite alternate; }
-.motolinia-ai .motolinia-resultado { display: grid; gap: 5px; padding: 12px; background: white; border: 1px solid #dce2eb; border-left: 3px solid #d8b343; border-radius: 10px; overflow-wrap: anywhere; }
-.motolinia-ai .motolinia-resultado strong { color: #0c2b60; font-size: 13px; }
-.motolinia-ai .motolinia-resultado small { color: #53647b; }
-.motolinia-ai .motolinia-resultado button { text-align: center; background: #0c2b60; color: white; }
-.motolinia-ai .motolinia-resultado button:hover { background: #17447e; color: white; }
-@keyframes motolinia-entrada { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes motolinia-orbita { to { transform: rotate(360deg); } }
-@keyframes motolinia-flotar { 50% { transform: translateY(-3px); } }
-@keyframes motolinia-parpadear { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.12); } }
-@keyframes motolinia-puntos { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
-@keyframes motolinia-pulso { 50% { box-shadow: 0 0 0 5px #b9363625; } }
-@keyframes motolinia-hablar { to { transform: scaleY(1.65); } }
-@media (max-width: 480px) {
-    .motolinia-ai .ump-bot-panel { width: calc(100vw - 32px); max-height: calc(100dvh - 96px); }
-    .motolinia-ai .ump-bot-header { gap: 5px; padding: 9px; }
-    .motolinia-ai .ump-bot-header .motolinia-robot { width: 38px; height: 38px; }
-    .motolinia-ai .ump-bot-header button { flex-basis: 29px; }
-    .motolinia-ai .ump-bot-header h2 { font-size: 14px; }
-}
-@media (max-height: 520px) { .motolinia-ai .ump-bot-opciones { max-height: 84px; overflow-y: auto; } }
-@media (prefers-reduced-motion: reduce) {
-    .motolinia-ai *, .motolinia-ai *::before, .motolinia-ai *::after { animation: none !important; transition: none !important; }
-}
-
-
-/* ==================================================
-   MOTOLINÍA AI 2.0 — COPILOTO INSTITUCIONAL
-================================================== */
-#registro-iniciar-asistente {
-    background: linear-gradient(115deg,#10294c,#17447e);
-    color: #ffe49a; border: 1px solid #d8b343;
-    box-shadow: 0 4px 14px #071d4320; white-space: normal;
-}
-#registro-iniciar-asistente:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 18px #071d4330; }
-.motolinia-ai .ump-bot-panel { width: min(460px,calc(100vw - 24px)); max-height: calc(100dvh - 100px); }
-.motolinia-ai .ump-bot-header { flex-shrink: 0; }
-.motolinia-ai .ump-bot-header button { flex-shrink: 0; }
-.motolinia-ai .motolinia-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 9px 12px; background: #0b2346; flex-shrink: 0; }
-.motolinia-ai .motolinia-modos button { border: 1px solid #ffffff35; background: #18395f; color: #fff; border-radius: 9px; padding: 9px 5px; font-weight: 600; }
-.motolinia-ai .motolinia-modos button[aria-pressed="true"] { background: linear-gradient(115deg,#ffe49a,#d8b343); color: #071d43; border-color: #d8b343; }
-.motolinia-ai .motolinia-contexto { padding: 8px 14px; background: #faf5e7; color: #6d5219; border-bottom: 1px solid #e8d8a5; font-size: 12px; flex-shrink: 0; overflow-wrap: anywhere; }
-.motolinia-ai .motolinia-gestion { background: linear-gradient(150deg,#fff,#edf3fa); padding: 14px; border-bottom: 1px solid #dce2eb; overflow-y: auto; min-height: 80px; max-height: 46dvh; flex: 0 1 auto; overscroll-behavior: contain; }
-.motolinia-ai .motolinia-gestion h3 { font-size: 17px; color: #0c2b60; }
-.motolinia-ai .motolinia-gestion > small { display: block; font-size: 11px; color: #68758a; margin: 3px 0 12px; }
-.motolinia-ai #ump-bot-gestion-opciones { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.motolinia-ai .motolinia-gestion button { border: 1px solid #c9d5e5; border-radius: 9px; padding: 9px 11px; background: white; color: #0c2b60; font-size: 12px; font-weight: 600; min-height: 38px; white-space: normal; overflow-wrap: anywhere; transition: background .2s,border-color .2s,transform .2s; }
-.motolinia-ai .motolinia-gestion button:hover:not(:disabled) { background: #faf5e7; border-color: #b38d29; transform: translateY(-1px); }
-.motolinia-ai #ump-bot-gestion-opciones button { min-height: 58px; text-align: left; border-left: 3px solid #d8b343; }
-.motolinia-ai #ump-bot-progreso-panel, .motolinia-ai #ump-bot-pdf-panel, .motolinia-ai #ump-bot-revision { margin-top: 12px; padding: 12px; border: 1px solid #dce2eb; border-radius: 12px; background: white; }
-.motolinia-ai #ump-bot-progreso-panel > label { display: flex; justify-content: space-between; color: #0c2b60; font-size: 12px; font-weight: 700; }
-.motolinia-ai #ump-bot-progreso { display: block; width: 100%; height: 9px; margin: 9px 0 12px; appearance: none; border: 0; border-radius: 20px; overflow: hidden; background: #e3e9f2; accent-color: #b38d29; }
-.motolinia-ai #ump-bot-progreso::-webkit-progress-bar { background: #e3e9f2; }
-.motolinia-ai #ump-bot-progreso::-webkit-progress-value { background: linear-gradient(90deg,#b38d29,#ffe49a); transition: width .3s; }
-.motolinia-ai #ump-bot-progreso::-moz-progress-bar { background: #b38d29; }
-.motolinia-ai #ump-bot-paso { font-weight: 600; color: #10294c; margin-bottom: 10px; overflow-wrap: anywhere; }
-.motolinia-ai #ump-bot-controles-paso { display: grid; gap: 8px; margin-bottom: 10px; }
-.motolinia-ai .motolinia-gestion input:not([type=checkbox]):not([type=radio]), .motolinia-ai .motolinia-gestion select, .motolinia-ai .motolinia-gestion textarea { width: 100%; min-width: 0; padding: 10px; border: 1px solid #c9d5e5; border-radius: 8px; background: #f8fafd; color: #10294c; font-size: 13px; }
-.motolinia-ai .motolinia-gestion textarea { resize: vertical; min-height: 70px; }
-.motolinia-ai #ump-bot-progreso-panel > button { margin: 3px 2px; }
-.motolinia-ai #ump-bot-guardar-borrador, .motolinia-ai #ump-bot-extraer-pdf, .motolinia-ai #ump-bot-revisar-formulario { background: #10294c; color: #fff; border-color: #10294c; }
-.motolinia-ai #ump-bot-pdf-panel > label { display: block; font-weight: 600; margin-bottom: 7px; }
-.motolinia-ai #ump-bot-extraer-pdf { margin-top: 8px; }
-.motolinia-ai #ump-bot-pdf-estado, .motolinia-ai #ump-bot-validacion { font-size: 12px; color: #53647b; margin: 8px 0; overflow-wrap: anywhere; }
-.motolinia-ai #ump-bot-pdf-resultados, .motolinia-ai #ump-bot-resumen-registro { display: grid; gap: 7px; font-size: 12px; overflow-wrap: anywhere; }
-.motolinia-ai #ump-bot-revision h4 { color: #0c2b60; margin-bottom: 8px; }
-.motolinia-ai[data-modo="gestion"] .ump-bot-opciones { display: none; }
-.motolinia-ai[data-modo="gestion"] .ump-bot-mensajes { flex: 1 1 110px; height: 110px; min-height: 65px; }
-.motolinia-ai[data-estado="encontrado"] .motolinia-robot-cuerpo, .motolinia-ai[data-estado="celebrando"] .motolinia-robot-cuerpo { animation: motolinia-celebrar .65s ease-in-out 2; }
-.motolinia-ai[data-estado="dormido"] .motolinia-ojos { animation: none; transform: scaleY(.15); }
-@keyframes motolinia-celebrar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.motolinia-ai .ump-bot-mensajes > * { animation: motolinia-entrada .22s ease-out; }
-.motolinia-ai .motolinia-sugerencias, .motolinia-ai .motolinia-favoritos, .motolinia-ai .motolinia-acciones-respuesta { display: flex; flex-wrap: wrap; gap: 6px; }
-.motolinia-ai .motolinia-sugerencias button, .motolinia-ai .motolinia-acciones-respuesta button { font-size: 11px; }
-.motolinia-ai[data-expandido="true"] .ump-bot-panel, .motolinia-ai .ump-bot-panel.expandido { position: fixed; inset: 12px; width: auto; max-width: 1100px; height: auto; max-height: none; margin: auto; z-index: 10001; }
-.motolinia-ai[data-expandido="true"] .motolinia-gestion, .motolinia-ai .ump-bot-panel.expandido .motolinia-gestion { max-height: 52dvh; }
-.motolinia-ai[data-expandido="true"] .ump-bot-mensajes, .motolinia-ai .ump-bot-panel.expandido .ump-bot-mensajes { flex: 1 1 180px; }
-.motolinia-campo-activo { outline: 3px solid #d8b343 !important; outline-offset: 3px; box-shadow: 0 0 0 6px #d8b34322 !important; scroll-margin: 100px; }
-.motolinia-campo-completado { border-color: #b38d29 !important; background-color: #fffaf0 !important; }
-@media(max-width:480px) {
- .motolinia-ai .ump-bot-panel { width: calc(100vw - 24px); max-height: calc(100dvh - 88px); }
- .motolinia-ai .ump-bot-header { gap: 4px; padding: 8px; }
- .motolinia-ai .ump-bot-header button { flex-basis: 28px; width: 28px; }
- .motolinia-ai .ump-bot-header h2 { font-size: 13px; }
- .motolinia-ai .motolinia-gestion { padding: 9px; max-height: 42dvh; }
- .motolinia-ai #ump-bot-gestion-opciones button { font-size: 11px; }
- .motolinia-ai[data-expandido="true"] .ump-bot-panel, .motolinia-ai .ump-bot-panel.expandido { inset: 5px; width: auto; max-height: none; }
-}
-@media(prefers-reduced-motion:reduce) {
- .motolinia-ai *, .motolinia-ai *::before, .motolinia-ai *::after { animation: none !important; transition: none !important; }
-}
-
 
 /* ==========================================================
    FICHA EDITABLE · PREPAS SEMILLERO
@@ -6963,17 +6794,11 @@ button.prepa-opcion:focus-visible {
 #registro .registro-acciones-guardado #registro-guardar {min-width:180px;min-height:42px;}
 #registro #registro-mensaje {margin-top:12px;}
 #registro #registro-mensaje button,#ficha-prepa #ficha-prepa-mensaje button {margin:6px 0 0 8px;}
-#registro .motolinia-registro-invitacion {display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border:1px solid #d4dfeb;background:#f5f8fc;border-radius:8px;}
-#registro .motolinia-registro-invitacion > div {flex:1;min-width:0;}
-#registro .motolinia-registro-invitacion h3 {font-size:14px;margin:0;}
-#registro .motolinia-registro-invitacion p {font-size:12px;}
-#registro .motolinia-registro-invitacion > i {color:#0d3970;}
-#registro .motolinia-registro-invitacion button {white-space:nowrap;}
 @media(max-width:900px) {
  #registro.registro-ficha-activa .registro-captura-grid {grid-template-columns:minmax(0,1fr);}
 }
 @media(max-width:600px) {
- #registro .registro-resumen-guiado,#registro .registro-paso-acciones,#registro .motolinia-registro-invitacion {flex-wrap:wrap;}
+ #registro .registro-resumen-guiado,#registro .registro-paso-acciones {flex-wrap:wrap;}
  #registro .registro-resumen-guiado button {margin-left:0;width:100%;}
  #registro .registro-paso-acciones button {width:100%;}
  #registro .registro-progreso-guiado {gap:8px;}
@@ -7020,8 +6845,6 @@ button.prepa-opcion:focus-visible {
 #registro :is(input,select,textarea):focus-visible { outline:2px solid var(--dorado); outline-offset:1px; }
 @media(max-width:700px) { #registro .registro-archivos, #registro .registro-ficha-adicional .registro-grid { grid-template-columns:minmax(0,1fr); } #registro-fichas-tabs button { flex:1 1 130px; } }
 
-/* Desactivación de interfaz de asistencia anterior */
-#ump-bot, .inicio-ayuda, .motolinia-registro-invitacion { display: none !important; }
 
 /* Registro: encabezados permanentes, sin controles de despliegue */
 details[data-registro-permanente] > summary { list-style:none; cursor:default !important; }
